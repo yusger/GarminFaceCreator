@@ -46,7 +46,7 @@
         "SkyRing-README.md"
       ],
       "path": "/default-watchfaces/skyring/project.json",
-      "sha256": "3a44316c4a71d60e2b2f8c857f3806f0868b655031df72c5db895386f8bff317"
+      "sha256": "56fb0a7169aab049b161cdfa9907bcf51bcf02e370962be9f143268d7cd605db"
     },
     {
       "id": "00000000-0000-4000-8000-000000000003",
@@ -340,7 +340,7 @@
         "trail-Rajdhani-OFL.txt"
       ],
       "path": "/default-watchfaces/trail/project.json",
-      "sha256": "049f7f3e5a536a720107bc0135d9ddbfeaa2a13b64df7e1897c77834b03d18d2"
+      "sha256": "ffc98ab481a162ecd11492a8cc42cbcda9c5e341942c9cdf3834507cb7f93c47"
     }
   ],
   "generators": [

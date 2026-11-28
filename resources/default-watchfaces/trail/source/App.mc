@@ -253,7 +253,7 @@ if(true){if(cfgTheme==0){{var gfcSlotText=null;if(cfg_apex_value_apex_br.equals(
 function render_active_9(dc as Graphics.Dc) as Void {var clock=frameContext[:clock];var databattery=frameContext[:databattery];var cfgTheme=frameContext[:cfgTheme] as Toybox.Lang.Number;var cfg_apex_battery_color=frameContext[:cfg_apex_battery_color] as Toybox.Lang.Number;var cfg_apex_time_color=frameContext[:cfg_apex_time_color] as Toybox.Lang.Number;var cfg_apex_show_seconds=frameContext[:cfg_apex_show_seconds] as Toybox.Lang.Boolean;
 
 // GFC_LAYER_BEGIN %7B%22layerId%22%3A%22apex_battery_value%22%2C%22partId%22%3A%22apex_battery_value%22%2C%22capabilityId%22%3A%22core.metric%22%2C%22mode%22%3A%22active%22%7D
-if(true){if(cfgTheme==0){{var value=databattery;var ink=0x738594;if(metricValid(value,"battery")){if(true && value<10){ink=0xFF4D5E;}else if(value>=10 && value<30){ink=0xFFC04A;}else if(value>=30 && true){ink=cfg_apex_battery_color;}}textPaint(dc,ink,255);GfcBitmapText.drawDetailed(dc,px(167),px(403),px(120),px(22),fontFor(Rez.Fonts.GfcBitmap_bitmap_ca1d6afbdda74fe1f2e4052000000000),"bitmap_ca1d6afbdda74fe1f2e4052000000000",metricText(value,"battery","","%",0,"--",false),"center",0,false,2,0);}}}
+if(true){if(cfgTheme==0){{var value=databattery;var ink=0x738594;if(metricValid(value,"battery")){if(true && value<10){ink=0xFF4D5E;}else if(value>=10 && value<30){ink=0xFFC04A;}else if(value>=30 && true){ink=cfg_apex_battery_color;}}textPaint(dc,ink,255);GfcBitmapText.drawDetailed(dc,px(167),px(397),px(120),px(34),fontFor(Rez.Fonts.GfcBitmap_bitmap_ca1d6afbdda74fe1f2e4052000000000),"bitmap_ca1d6afbdda74fe1f2e4052000000000",metricText(value,"battery","","%",0,"--",false),"center",0,false,2,0);}}}
 // GFC_LAYER_END
 
 
@@ -488,7 +488,7 @@ if(true){if(cfgTheme==1){{var gfcSlotText=null;if(cfg_trail_value_trail_br.equal
 
 
 // GFC_LAYER_BEGIN %7B%22layerId%22%3A%22trail_battery_value%22%2C%22partId%22%3A%22trail_battery_value%22%2C%22capabilityId%22%3A%22core.metric%22%2C%22mode%22%3A%22active%22%7D
-if(true){if(cfgTheme==1){{var value=databattery;var ink=0x6E6A62;if(metricValid(value,"battery")){if(true && value<10){ink=0xFF4D5E;}else if(value>=10 && value<30){ink=0xFFC04A;}else if(value>=30 && true){ink=cfg_trail_battery_color;}}textPaint(dc,ink,255);GfcBitmapText.drawDetailed(dc,px(167),px(403),px(120),px(22),fontFor(Rez.Fonts.GfcBitmap_bitmap_ca1d6afbdda74fe1f2e4052000000000),"bitmap_ca1d6afbdda74fe1f2e4052000000000",metricText(value,"battery","","%",0,"--",false),"center",0,false,2,0);}}}
+if(true){if(cfgTheme==1){{var value=databattery;var ink=0x6E6A62;if(metricValid(value,"battery")){if(true && value<10){ink=0xFF4D5E;}else if(value>=10 && value<30){ink=0xFFC04A;}else if(value>=30 && true){ink=cfg_trail_battery_color;}}textPaint(dc,ink,255);GfcBitmapText.drawDetailed(dc,px(167),px(397),px(120),px(34),fontFor(Rez.Fonts.GfcBitmap_bitmap_ca1d6afbdda74fe1f2e4052000000000),"bitmap_ca1d6afbdda74fe1f2e4052000000000",metricText(value,"battery","","%",0,"--",false),"center",0,false,2,0);}}}
 // GFC_LAYER_END
 
 }
@@ -676,7 +676,7 @@ if(true){if(cfgTheme==2){{var gfcSlotText=null;if(cfg_vital_value_vital_br.equal
 
 
 // GFC_LAYER_BEGIN %7B%22layerId%22%3A%22vital_battery_value%22%2C%22partId%22%3A%22vital_battery_value%22%2C%22capabilityId%22%3A%22core.metric%22%2C%22mode%22%3A%22active%22%7D
-if(true){if(cfgTheme==2){{var value=databattery;var ink=0x54736F;if(metricValid(value,"battery")){if(true && value<10){ink=0xFF4D5E;}else if(value>=10 && value<30){ink=0xFFC04A;}else if(value>=30 && true){ink=cfg_vital_battery_color;}}textPaint(dc,ink,255);GfcBitmapText.drawDetailed(dc,px(167),px(403),px(120),px(22),fontFor(Rez.Fonts.GfcBitmap_bitmap_ca1d6afbdda74fe1f2e4052000000000),"bitmap_ca1d6afbdda74fe1f2e4052000000000",metricText(value,"battery","","%",0,"--",false),"center",0,false,2,0);}}}
+if(true){if(cfgTheme==2){{var value=databattery;var ink=0x54736F;if(metricValid(value,"battery")){if(true && value<10){ink=0xFF4D5E;}else if(value>=10 && value<30){ink=0xFFC04A;}else if(value>=30 && true){ink=cfg_vital_battery_color;}}textPaint(dc,ink,255);GfcBitmapText.drawDetailed(dc,px(167),px(397),px(120),px(34),fontFor(Rez.Fonts.GfcBitmap_bitmap_ca1d6afbdda74fe1f2e4052000000000),"bitmap_ca1d6afbdda74fe1f2e4052000000000",metricText(value,"battery","","%",0,"--",false),"center",0,false,2,0);}}}
 // GFC_LAYER_END
 
 

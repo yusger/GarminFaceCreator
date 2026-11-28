@@ -1,6 +1,6 @@
 # 可读性检查与基线对齐
 
-版本：readability-1-rendered-cases；AI 提示词 design-22-readability-cases。内部 Project Schema50、旧创建响应与冻结第三方格式不变。
+版本：readability-2-svg-baselines；AI 提示词 design-24-svg-baseline-readability。内部 Project Schema50、旧创建响应与冻结第三方格式不变。
 
 ## 检查状态与测量
 
@@ -27,3 +27,5 @@
 基线对齐复用编辑器多选和主选层，支持至少两个未锁定、未旋转、未关联主样式的独立时间/日期/指标/文字。主选层不动，只改其他层 y，按目标物理像素取整；不改文字、绑定、字号或字体。当前模式不可见、越圆屏或新增问题时整次拒绝；一次对齐对应一次撤销，设计变化时异步结果拒绝。数值/单位拆层继续复用既有数据槽与精度设置，不另造平行绑定体系。
 
 这些结果属于网页字体与固定读数检查；Garmin 原生字体、真实生命周期、户外阅读和真机续航仍独立验收。
+
+SVG dominant-baseline="central" 的字符起点并非字母基线；当前检查器用同节点在central/alphabetic之间的实际平移求字母基线，再合成Canvas墨迹，避免粉笔字体发生垂直误报。旧草稿检查版本失效，需重新检查。

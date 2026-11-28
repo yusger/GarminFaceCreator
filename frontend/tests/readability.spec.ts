@@ -554,3 +554,56 @@ test("113 creation exposes state-based readability preview before adoption and i
     inspector.getByRole("button", { name: "对齐文字基线", exact: true }),
   ).toBeDisabled();
 });
+
+test("chalk central-baseline dates stay separate from the lower clock as rendered by Scene", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.addScriptTag({ content: harness });
+  const r = await page.evaluate(async () => {
+    const h = (window as any).gfcIntent,
+      p = h.project("Chalk baselines", true);
+    p.backgroundColor = "#000000";
+    p.layers = [
+      {
+        ...h.layer("date"),
+        id: "date",
+        x: 102,
+        y: 318,
+        w: 250,
+        h: 25,
+        size: 16,
+        garminFont: "chalk",
+        dateLocale: "en",
+        aod: false,
+        color: "#8A93A0",
+      },
+      {
+        ...h.layer("time"),
+        id: "clock",
+        x: 87,
+        y: 335,
+        w: 280,
+        h: 69,
+        size: 62,
+        garminFont: "chalk",
+        aod: true,
+        aodSize: 54,
+        aodColor: "#888888",
+        color: "#E8ECF1",
+      },
+    ];
+    const report = await h.inspectReadability(p, {
+      time: "12:34",
+      seconds: 30,
+      calendarDate: "2026-11-29",
+      heartRate: 80,
+      steps: 4500,
+      battery: 50,
+    });
+    return { errors: report.errors, baselines: report.baselines };
+  });
+  expect(r.errors).toEqual([]);
+  expect(r.baselines.date.active).toBeGreaterThan(330.5);
+  expect(r.baselines.clock.active).toBeGreaterThan(369.5);
+});

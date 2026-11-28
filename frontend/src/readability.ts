@@ -19,7 +19,7 @@ import {
   chartSummary,
   chartTitle,
 } from "./charts";
-export const READABILITY_VERSION = "readability-1-rendered-cases";
+export const READABILITY_VERSION = "readability-2-svg-baselines";
 export type ReadabilityScenario =
   "current" | "zero" | "missing" | "long" | "negative" | "timeWide";
 export const readabilityScenarioLabels: Record<ReadabilityScenario, string> = {
@@ -464,8 +464,17 @@ export async function inspectReadability(
         node.setAttribute("letter-spacing", String(spacing));
         node.textContent = text;
         svg.append(node);
-        const start = node.getStartPositionOfChar(0),
-          baseline = start.y;
+        const start = node.getStartPositionOfChar(0);
+        // SVG reports the requested dominant baseline in getStartPositionOfChar,
+        // not necessarily the alphabetic baseline expected by Canvas ink metrics.
+        // Measure its translation with the same node/font/text, avoiding guessed
+        // font ascents (chalk and device fonts have very different central shifts).
+        let baseline = start.y;
+        if (!alphabetic) {
+          const centralTop = node.getBBox().y;
+          node.setAttribute("dominant-baseline", "alphabetic");
+          baseline += centralTop - node.getBBox().y;
+        }
         ctx.font = `${weight} ${size}px ${family}`;
         ctx.textAlign = "left";
         ctx.textBaseline = "alphabetic";
