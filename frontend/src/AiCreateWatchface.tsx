@@ -1,3 +1,5 @@
+import ReadabilityPanel from "./ReadabilityPanel";
+import {READABILITY_VERSION,readabilityCases} from "./readability";
 import {proposeLayoutCorrections,applyLayoutCorrection} from "./layoutCorrections";
 import DesignDraftPanel from "./DesignDraftPanel";
 import {analyzeDesignDraft,listDesignDrafts,saveDesignDraft,validateDesignDraft,describeDraftPatch,patchDraft,removeOptionalDraftLayer,type DesignDraft} from "./designDrafts";
@@ -54,6 +56,7 @@ export default function AiCreateWatchface({
     sources: ["heartRate", "steps", "battery"],
     instruction: "简洁清晰，时间突出，青色点缀，保留独立可编辑的数据控件。",
   });
+  const [resultPreview,setResultPreview]=useState<Preview|null>(null),[resultAod,setResultAod]=useState(false),[resultSelected,setResultSelected]=useState("");
   const [draftHistory,setDraftHistory]=useState<DesignDraft["history"]>([]);
   const [draftLosses,setDraftLosses]=useState<DesignDraft["losses"]>([]);
   const [savedDraftId,setSavedDraftId]=useState<string|undefined>();
@@ -136,7 +139,7 @@ export default function AiCreateWatchface({
     }
     const c = new AbortController();
     controller.current = c;
-    setResult(null);setDraftHistory([]);setDraftLosses([]);setSavedDraftId(undefined);setDraftMessage("");
+    setResult(null);setResultPreview(null);setResultAod(false);setResultSelected("");setDraftHistory([]);setDraftLosses([]);setSavedDraftId(undefined);setDraftMessage("");
     setBusy(true);
     setError("");
     setRaw("");setLayoutProblems([]);setWorkingRaw("");setRepairRounds(0);setRepairChanges([]);setRepairResponses([]);setNormalizations([]);
@@ -155,7 +158,7 @@ export default function AiCreateWatchface({
       const effectiveRaw=instantiated?.raw||text;
       if(instantiated)setWorkingRaw(effectiveRaw);
       const candidate = await prepareVisualKit(instantiated?.project||parseDesign(text, safe, refs),instantiated?.intent.templateId||choices.layoutTemplateId);
-      const layout=await measuredDesignLayout(candidate,effectiveRaw,preview);if(layout.length)throw new DesignValidationError(layout);
+      const layout=await measuredDesignLayout(applyBackground(candidate,background),effectiveRaw,preview);if(layout.length)throw new DesignValidationError(layout);
       if(!alive.current||c.signal.aborted)return;
       setResult(applyBackground(candidate,background));
     } catch (e) {
@@ -180,7 +183,7 @@ export default function AiCreateWatchface({
     try{
       const safe={...choices,instruction:profile?.key?choices.instruction.replaceAll(profile.key,"[REDACTED]"):choices.instruction};
       const p=await prepareVisualKit(parseDesign(proposal.raw,safe,refs),choices.layoutTemplateId);
-      const layout=await measuredDesignLayout(p,proposal.raw,preview);if(layout.length)throw new DesignValidationError(layout);setLayoutProblems([]);
+      const layout=await measuredDesignLayout(applyBackground(p,background),proposal.raw,preview);if(layout.length)throw new DesignValidationError(layout);setLayoutProblems([]);
       if(!alive.current||c.signal.aborted)return;
       p.designBrief=JSON.stringify({...JSON.parse(p.designBrief||"{}"),normalizations:[...normalizations,...proposal.edits],designRepair:{rounds:repairRounds,changes:repairChanges}});setResult(applyBackground(p,background));setError("");
     }catch(e){if(e instanceof DesignValidationError)setLayoutProblems(e.issues);if(alive.current&&!c.signal.aborted)setError("格式修正后仍未通过校验：\n"+(e as Error).message);}
@@ -190,13 +193,13 @@ export default function AiCreateWatchface({
   const localProposal=error&&currentRaw?normalizeDesignResponse(currentRaw):{raw:currentRaw,edits:[]};
   const repairScope=error&&currentRaw&&!result?designRepairScope(currentRaw,choices,refs,layoutProblems):null;
   const draftAnalysis=error&&currentRaw&&!result?analyzeDesignDraft(currentRaw,choices,refs,layoutProblems.length?layoutProblems:[{index:-1,layerId:"$design",field:"design",code:"PENDING_VALIDATION",message:error}]):null;
-  const draftRecord=()=>({mapping:draftAnalysis?.kind==="draft"?draftAnalysis.entries.map(({index,id,safeLayerId})=>({index,id,safeLayerId})):[],id:savedDraftId,choices:{...choices,instruction:profile?.key?choices.instruction.replaceAll(profile.key,"[REDACTED]"):choices.instruction},references:refs,background,originalRaw:raw,currentRaw,history:draftHistory,losses:draftLosses,normalizations,repair:{rounds:repairRounds,changes:repairChanges,responses:repairResponses}});
+  const draftRecord=()=>({issues:layoutProblems,validationVersion:READABILITY_VERSION,mapping:draftAnalysis?.kind==="draft"?draftAnalysis.entries.map(({index,id,safeLayerId})=>({index,id,safeLayerId})):[],id:savedDraftId,choices:{...choices,instruction:profile?.key?choices.instruction.replaceAll(profile.key,"[REDACTED]"):choices.instruction},references:refs,background,originalRaw:raw,currentRaw,history:draftHistory,losses:draftLosses,normalizations,repair:{rounds:repairRounds,changes:repairChanges,responses:repairResponses}});
   async function persistDraft(){
     try{const saved=await saveDesignDraft(draftRecord());setSavedDraftId(saved.id);setSavedDrafts(await listDesignDrafts());setDraftMessage("待修复草稿已保存在当前浏览器；未创建正常项目。");}catch(e){setDraftMessage("草稿保存失败："+(e as Error).message+"；页面内容保留，可下载备份。");}
   }
   function restoreDraft(id:string){
     try{const d=savedDrafts.find(d=>d.id===id);if(!d)return;const checked=validateDesignDraft(d);if(checked.kind==="fatal")throw Error(checked.message);
-      setChoices(d.choices);setRefs(d.references);setBackground(d.background);setRaw(d.originalRaw);setWorkingRaw(d.currentRaw);setDraftHistory(d.history);setDraftLosses(d.losses);setNormalizations(d.normalizations);setRepairRounds(d.repair.rounds);setRepairChanges(d.repair.changes);setRepairResponses(d.repair.responses);setSavedDraftId(d.id);setResult(null);setLayoutProblems([]);setStep(2);setError("已恢复待修复草稿，请检查并修复后再采用。");setDraftMessage("原始响应、素材、修改历史及修复轮数已恢复。");
+      setChoices(d.choices);setRefs(d.references);setBackground(d.background);setRaw(d.originalRaw);setWorkingRaw(d.currentRaw);setDraftHistory(d.history);setDraftLosses(d.losses);setNormalizations(d.normalizations);setRepairRounds(d.repair.rounds);setRepairChanges(d.repair.changes);setRepairResponses(d.repair.responses);setSavedDraftId(d.id);setResult(null);setLayoutProblems(d.validationVersion===READABILITY_VERSION?d.issues||[]:[]);setStep(2);setError("已恢复待修复草稿，请检查并修复后再采用。");setDraftMessage("原始响应、素材、修改历史及修复轮数已恢复。");
     }catch(e){setDraftMessage("无法载入该草稿："+(e as Error).message);}
   }
   async function applyDraftRaw(nextRaw:string,loss?:DesignDraft["losses"][number],undo=false){
@@ -204,12 +207,12 @@ export default function AiCreateWatchface({
     nextRaw=profile?.key?nextRaw.replaceAll(profile.key,"[REDACTED]"):nextRaw;
     if(!undo&&draftHistory.length>=20){setDraftMessage("草稿撤销历史已到20步，请先保存或下载备份。");return;}
     const c=new AbortController();controller.current=c;setBusy(true);setResult(null);setLayoutProblems([]);
-    if(undo)setDraftHistory(h=>h.slice(0,-1));else setDraftHistory(h=>[...h,{raw:currentRaw,lossCount:draftLosses.length}]);
+    if(undo)setDraftHistory(h=>h.slice(0,-1));else if(nextRaw!==currentRaw||loss)setDraftHistory(h=>[...h,{raw:currentRaw,lossCount:draftLosses.length}]);
     const losses=undo?draftLosses.slice(0,draftHistory.at(-1)?.lossCount??0):loss?[...draftLosses,loss]:draftLosses;setDraftLosses(losses);setWorkingRaw(nextRaw);
     try{
       const safe={...choices,instruction:profile?.key?choices.instruction.replaceAll(profile.key,"[REDACTED]"):choices.instruction};
       const p=await prepareVisualKit(parseDesign(nextRaw,safe,refs),choices.layoutTemplateId);
-      const issues=await measuredDesignLayout(p,nextRaw,preview);if(issues.length)throw new DesignValidationError(issues);
+      const issues=await measuredDesignLayout(applyBackground(p,background),nextRaw,resultPreview||preview);if(issues.length)throw new DesignValidationError(issues);
       if(!alive.current||c.signal.aborted)return;
       p.designBrief=JSON.stringify({...JSON.parse(p.designBrief||"{}"),draftRecovery:{edits:draftHistory.length+(undo?-1:1),contentWaivers:losses.map(l=>({id:l.id,reason:l.reason}))},designRepair:{rounds:repairRounds,changes:repairChanges}});
       setResult(applyBackground(p,background));setError("");setDraftMessage("草稿已通过完整校验，可检查预览后采用；尚未生成工程。");
@@ -230,7 +233,7 @@ export default function AiCreateWatchface({
       setWorkingRaw(proposal.raw);setRepairChanges(previous=>[...previous,...proposal.changes]);
       setPreparingFonts(!!choices.layoutTemplateId);
       const candidate=await prepareVisualKit(parseDesign(proposal.raw,choices,refs),choices.layoutTemplateId);
-      const layout=await measuredDesignLayout(candidate,proposal.raw,preview);if(layout.length)throw new DesignValidationError(layout);setLayoutProblems([]);
+      const layout=await measuredDesignLayout(applyBackground(candidate,background),proposal.raw,preview);if(layout.length)throw new DesignValidationError(layout);setLayoutProblems([]);
       if(!alive.current||c.signal.aborted)return;
       candidate.designBrief=JSON.stringify({...JSON.parse(candidate.designBrief||"{}"),designRepair:{rounds:round,changes:[...repairChanges,...proposal.changes]},normalizations});
       setResult(applyBackground(candidate,background));setError("");
@@ -255,11 +258,13 @@ export default function AiCreateWatchface({
     setSaving(true);
     setError("");
     try {
+      const latestIssues=await measuredDesignLayout(result,currentRaw,resultPreview||preview);if(latestIssues.length)throw new DesignValidationError(latestIssues);
       await onCreate(result);
     } catch (e) {
+      if(e instanceof DesignValidationError){setResult(null);setLayoutProblems(e.issues);setError("采用前可读性检查未通过：\n"+e.message);return;}
       if (alive.current)
         setError(
-          "保存失败：" +
+          "采用或保存失败：" +
             (e as Error).message +
             "；有效设计仍保留，可重试或下载备份。",
         );
@@ -654,7 +659,9 @@ export default function AiCreateWatchface({
               <>
                 <h3>设计预览</h3>
                 {draftHistory.length>0&&<button disabled={busy||saving} onClick={()=>{const previous=draftHistory.at(-1);if(previous)void applyDraftRaw(previous.raw,undefined,true);}}>撤销草稿修改</button>}
-                <Scene project={result} preview={preview} />
+                <label><input type="checkbox" checked={resultAod} onChange={e=>setResultAod(e.target.checked)}/>查看息屏预览</label>
+                <Scene project={result} preview={resultPreview||preview} aod={resultAod} selected={resultSelected}/>
+                <ReadabilityPanel project={result} preview={resultPreview||preview} aod={resultAod} onLocate={id=>{setResultSelected(id);const node=document.querySelector(`[data-layer="${id}"]`);node?.scrollIntoView({block:"nearest"});}} onScenario={(next,mode)=>{setResultPreview(next);setResultAod(mode);}}/>
                 <p>
                   {result.layers.length}个独立图层 · {device.model}{" "}
                   {device.size}
@@ -680,7 +687,7 @@ export default function AiCreateWatchface({
                 </button>
               </>
             ) : (
-              draftAnalysis?.kind==="draft"?<DesignDraftPanel analysis={draftAnalysis} preview={preview} busy={busy||saving||loadingImages||backgroundBusy} canUndo={draftHistory.length>0} onPatch={editDraft} onUndo={()=>{const previous=draftHistory.at(-1);if(previous)void applyDraftRaw(previous.raw,undefined,true);}} onDescribePatch={(index,patch)=>describeDraftPatch(currentRaw,index,patch)} onPropose={index=>proposeLayoutCorrections(currentRaw,index,choices,refs,preview)} onApplyProposal={proposal=>{try{void applyDraftRaw(applyLayoutCorrection(currentRaw,proposal));}catch(e){setDraftMessage((e as Error).message);}}} onRemove={removeDraft} onSave={()=>void persistDraft()} onDownload={()=>download("ai-design-draft.json",{...draftRecord(),version:"gfc-design-draft-v1"})}/>:<div className="ai-design-placeholder">
+              draftAnalysis?.kind==="draft"?<DesignDraftPanel analysis={{...draftAnalysis,preview:applyBackground(draftAnalysis.preview,background)}} preview={resultPreview||preview} aod={resultAod} onMode={setResultAod} onInspectIssue={issue=>{const state=readabilityCases(preview,choices.sources).find(c=>c.id===issue.scenario);setResultPreview(state?.preview||preview);setResultAod(!!issue.aod);}} busy={busy||saving||loadingImages||backgroundBusy} canUndo={draftHistory.length>0} onRecheck={()=>void applyDraftRaw(currentRaw)} onPatch={editDraft} onUndo={()=>{const previous=draftHistory.at(-1);if(previous)void applyDraftRaw(previous.raw,undefined,true);}} onDescribePatch={(index,patch)=>describeDraftPatch(currentRaw,index,patch)} onPropose={index=>proposeLayoutCorrections(currentRaw,index,choices,refs,preview)} onApplyProposal={proposal=>{try{void applyDraftRaw(applyLayoutCorrection(currentRaw,proposal));}catch(e){setDraftMessage((e as Error).message);}}} onRemove={removeDraft} onSave={()=>void persistDraft()} onDownload={()=>download("ai-design-draft.json",{...draftRecord(),version:"gfc-design-draft-v1"})}/>:<div className="ai-design-placeholder">
                 <Sparkles size={42} />
                 <h3>从想法到可编辑表盘</h3>
                 <p>选择时间和数据，再用参考图与描述完成设计。</p>

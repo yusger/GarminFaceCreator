@@ -41,7 +41,7 @@ export function mergeDesignRepair(raw:string,reply:string,c:DesignChoices,refs:D
   if(!object(set)||!Array.isArray(unset)||unset.some(k=>typeof k!=='string')||new Set(unset).size!==unset.length)throw Error('局部补丁set/unset格式无效');
   const fields=[...Object.keys(set),...unset] as string[];
   if(!fields.length||fields.some(k=>!mutable.has(k))||unset.some(k=>Object.hasOwn(set,k)))throw Error('局部补丁包含未允许或冲突字段');
-  if(set.allowClip===true||set.exportIncluded===false||set.activeVisible===false||set.aod===false)throw Error('局部修复不能通过裁切或隐藏图层绕过校验');
+  if(set.opacity===0||set.allowClip===true||set.exportIncluded===false||set.activeVisible===false||set.aod===false)throw Error('局部修复不能通过裁切或隐藏图层绕过校验');
   const layer=data.layers.find(l=>l.id===p.id)!;const before=JSON.stringify(layer);
   for(const [k,v] of Object.entries(set))layer[k]=v;
   for(const k of unset)delete layer[k as string];

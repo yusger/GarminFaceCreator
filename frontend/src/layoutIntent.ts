@@ -89,6 +89,7 @@ export async function instantiateLayoutIntent(raw: string, c: DesignChoices, ref
   if (c.sources.length > 7) throw Error("程序排版当前最多7个数据项；请减少数据，或选择高级自由坐标模式");
   const p = project(c.name, true); p.target = c.target; p.deviceSize = c.deviceSize;
   const layers: any[] = [], decisions: string[] = [];
+  const backgroundColor=c.backgroundPreference?.mode==="solid"?c.backgroundPreference.color:intent.palette.background;
   const snap = (v: number) => Math.round(v * scale) / scale;
   const add = (kind: Layer["kind"], id: string, fields: Record<string, any>) => {
     const l: Record<string, any> = { id, kind, name: id, x: 0, y: 0, w: 1, h: 1, size: 1, color: intent.palette.primary, aod: false, ...fields };
@@ -112,10 +113,10 @@ export async function instantiateLayoutIntent(raw: string, c: DesignChoices, ref
     else {
       const group = { groupId: "subject", groupName: "太极主体", fillEnabled: true, strokeEnabled: false };
       add("circle", "motif_disc", { ...group, name: "太极外圆", x, y, w, h: w, color: intent.palette.primary });
-      add("rect", "motif_half", { ...group, name: "太极半面", x: x + w / 2, y, w: w / 2, h: w, color: intent.palette.background });
+      add("rect", "motif_half", { ...group, name: "太极半面", x: x + w / 2, y, w: w / 2, h: w, color: backgroundColor });
       add("circle", "motif_upper", { ...group, x: x + w / 4, y, w: w / 2, h: w / 2, color: intent.palette.primary });
-      add("circle", "motif_lower", { ...group, x: x + w / 4, y: y + w / 2, w: w / 2, h: w / 2, color: intent.palette.background });
-      add("circle", "motif_upper_eye", { ...group, x: x + w * .4375, y: y + w * .1875, w: w / 8, h: w / 8, color: intent.palette.background });
+      add("circle", "motif_lower", { ...group, x: x + w / 4, y: y + w / 2, w: w / 2, h: w / 2, color: backgroundColor });
+      add("circle", "motif_upper_eye", { ...group, x: x + w * .4375, y: y + w * .1875, w: w / 8, h: w / 8, color: backgroundColor });
       add("circle", "motif_lower_eye", { ...group, x: x + w * .4375, y: y + w * .6875, w: w / 8, h: w / 8, color: intent.palette.primary });
     }
   }
@@ -179,8 +180,8 @@ export async function instantiateLayoutIntent(raw: string, c: DesignChoices, ref
     if (!selected) throw Error(`信息区“${l.name}”无法容纳最长读数（最小${Math.ceil(minSize * scale)}物理像素）；请改用紧凑排版、减少数据或选择其他字体。未删除或替换该控件。`);
     l.size = selected;
   }
-  const response = JSON.stringify({ backgroundColor: intent.palette.background, layers });
-  const result = parseDesign(response, c, refs), issues = await measuredDesignLayout(result, response, { time: "23:59", seconds: 59, heartRate: 160, steps: 99999, battery: 100, calendarDate: "2026-12-31" });
+  const response = JSON.stringify({ backgroundColor, layers });
+  const result = parseDesign(response, c, refs), issues = await measuredDesignLayout(result, response, { time: "23:59", seconds: 59, heartRate: 160, steps: 99999, battery: 100, calendarDate: "2026-12-31" },{backgroundUnknown:c.backgroundPreference?.mode==="image"});
   signal?.throwIfAborted();
   if (issues.length) throw Error("程序排版检查未通过：" + issues.map(i => i.message).join("；"));
   const budget = designBudget(c); decisions.push(`454逻辑坐标；安全边距${inset}；${rows}行数据；全部${c.sources.length}个来源保留；上限${budget.maxLayers}层`);

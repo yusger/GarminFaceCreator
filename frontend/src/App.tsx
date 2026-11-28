@@ -1,3 +1,5 @@
+import ReadabilityPanel from "./ReadabilityPanel";
+import {alignReadoutBaselines} from "./baselineAlignment";
 import {restoreEditorFrame} from "./editorHistory";
 import {prepareVisualKit} from "./visualKits";
 import BitmapTypographyPanel from "./BitmapTypographyPanel";
@@ -2154,6 +2156,7 @@ export default function App() {
                 onBlurCapture={endProperty}
               >
                 <GenerationChecks project={p} onLocate={selectOne}/>
+                <ReadabilityPanel project={p} preview={preview} aod={aod} disabled={busy||batchBusy} onLocate={selectOne} onScenario={(next,mode)=>{setPreview(next);setAod(mode);}} canAlign={selection.length>=2} onAlign={async()=>{const fingerprint=chatFingerprint(p);const next=await alignReadoutBaselines(p,selection,selected,preview,aod);const latest=activeProject.current;if(!latest||chatFingerprint(latest)!==fingerprint)throw Error("等待期间设计发生变化，未应用基线对齐。");editLayers(next.layers,true,next);}}/>
                 <DiagnosticExport key={p.id} project={p} secrets={profiles.map(v=>v.key)} logs={buildSourceIdentity.current?.projectId===p.id ? logs : undefined} preview={preview} mode={aod?"aod":"active"}/>
                 {boundaryWarnings.length > 0 && (
                   <details className="boundary-warning">

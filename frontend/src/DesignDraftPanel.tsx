@@ -1,3 +1,4 @@
+import type { DesignIssue } from "./aiDesign";
 import type { LayoutCorrection } from "./layoutCorrections";
 import { useEffect, useState, useRef, useMemo } from "react";
 import type { Project, Layer } from "./domain";
@@ -16,7 +17,15 @@ export default function DesignDraftPanel({
   onPropose,
   onApplyProposal,
   onDescribePatch,
+  aod = false,
+  onMode,
+  onInspectIssue,
+  onRecheck,
 }: {
+  onRecheck: () => void;
+  aod?: boolean;
+  onMode?: (mode: boolean) => void;
+  onInspectIssue?: (issue: DesignIssue) => void;
   analysis: Extract<DraftAnalysis, { kind: "draft" }>;
   preview: Preview;
   busy: boolean;
@@ -65,7 +74,13 @@ export default function DesignDraftPanel({
   }
   const [dragPreview, setDragPreview] = useState<Project | null>(null),
     cleanup = useRef<(() => void) | null>(null);
-  useEffect(() => () => {cleanup.current?.();proposalRun.current++;}, []);
+  useEffect(
+    () => () => {
+      cleanup.current?.();
+      proposalRun.current++;
+    },
+    [],
+  );
   function drag(e: React.PointerEvent<SVGGElement>, l: Layer, resize?: number) {
     if (busy || checking || l.locked) return;
     const original = analysis.entries.find((item) => item.safeLayerId === l.id);
@@ -162,7 +177,18 @@ export default function DesignDraftPanel({
       <p>
         仅显示通过图层校验的部分；未画出的内容保留在待修复列表中，不代表已删除或设计完成。必需时间、数据和主体问题修复后才能采用。
       </p>
+      {onMode && (
+        <label>
+          <input
+            type="checkbox"
+            checked={aod}
+            onChange={(e) => onMode(e.target.checked)}
+          />
+          查看草稿息屏
+        </label>
+      )}
       <Scene
+        aod={aod}
         project={dragPreview || analysis.preview}
         preview={preview}
         selected={entry?.safeLayerId || ""}
@@ -176,7 +202,17 @@ export default function DesignDraftPanel({
             </button>
             {e.issues.map((i, j) => (
               <p key={j}>
-                {draftIssueCategory(i)} · {i.field} · {i.message}
+                {draftIssueCategory(i)} · {i.field} · {i.message}{" "}
+                {onInspectIssue && i.scenario && (
+                  <button
+                    onClick={() => {
+                      setIndex(e.index);
+                      onInspectIssue(i);
+                    }}
+                  >
+                    预览此问题状态
+                  </button>
+                )}
               </p>
             ))}
           </li>
@@ -288,6 +324,9 @@ export default function DesignDraftPanel({
         </fieldset>
       )}
       {error && <p role="alert">{error}</p>}
+      <button disabled={busy || checking} onClick={onRecheck}>
+        重新检查草稿
+      </button>
       <button disabled={busy || !canUndo} onClick={onUndo}>
         撤销草稿修改
       </button>

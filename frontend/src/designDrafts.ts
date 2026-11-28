@@ -29,6 +29,8 @@ export type DraftAnalysis =
   | { kind: "fatal"; message: string };
 export type DesignDraft = {
   version: "gfc-design-draft-v1";
+  issues?: DesignIssue[];
+  validationVersion?: string;
   mapping?: { index: number; id: string; safeLayerId?: string }[];
   id: string;
   updatedAt: number;
@@ -99,7 +101,9 @@ export function analyzeDesignDraft(
             i.index === v.index &&
             i.layerId === v.layerId &&
             i.field === v.field &&
-            i.code === v.code,
+            i.code === v.code &&
+            i.scenario === v.scenario &&
+            i.aod === v.aod,
         ) === index,
     );
     const data = decode(raw);
@@ -340,6 +344,22 @@ export function validateDesignDraft(d: DesignDraft) {
     )
   )
     throw Error("草稿修改记录无效");
+  if (
+    d.issues !== undefined &&
+    (!Array.isArray(d.issues) ||
+      d.issues.length > 5000 ||
+      d.issues.some(
+        (i) =>
+          !i ||
+          !Number.isInteger(i.index) ||
+          i.index < -1 ||
+          typeof i.layerId !== "string" ||
+          typeof i.field !== "string" ||
+          typeof i.code !== "string" ||
+          typeof i.message !== "string",
+      ))
+  )
+    throw Error("草稿诊断记录无效");
   validateDesignChoices(d.choices, d.references);
   return analyzeDesignDraft(d.currentRaw, d.choices, d.references);
 }

@@ -1,7 +1,7 @@
 import type { Layer } from "./domain";
 import { metricDisplayUnits, metricDecorations } from "./metricFormat";
 export const readoutSamples: Record<string, string> = {
-  oxygen:"100",phoneConnected:"1",moveBar:"5",precipitationChance:"100",windBearing:"359",sunrise:"23:59",sunset:"23:59",moonIllumination:"100",bodyBattery:"100",
+  oxygenSaturation:"100",phoneConnected:"1",moveBarLevel:"5",precipitationChance:"100",windBearing:"359",sunrise:"23:59",sunset:"23:59",moonIllumination:"100",
   heartRate: "199",
   steps: "99,999",
   battery: "100",

@@ -1,4 +1,4 @@
-import {designLayoutIssues} from "./designLayout";
+import {preflightLayoutIssues} from "./designLayout";
 import iconCatalog from "../../resources/default-imgs/icons/catalog.json" with {type:"json"};
 export const approvedDesignIcons=iconCatalog.icons.filter(i=>i.provider==="lucide").map(({id,name,provider,license})=>({id,name,provider,license}));
 import {libraryFonts,fontPatch} from "./fontLibrary";
@@ -128,7 +128,7 @@ export const designFields = [
 const object = (v: unknown): v is Record<string, any> =>
   !!v && typeof v === "object" && !Array.isArray(v);
 
-export type DesignIssue={index:number;layerId:string;field:string;code:string;message:string};
+export type DesignIssue={scenario?:string;aod?:boolean;index:number;layerId:string;field:string;code:string;message:string};
 export class DesignValidationError extends Error {
  constructor(public issues:DesignIssue[], public safePreview?:Project, public previewIndices:number[]=[]){super(issues.map(i=>`图层“${i.layerId}” ${i.field}：${i.message}`).join("\n"));this.name="DesignValidationError";}
 }
@@ -555,7 +555,7 @@ export function parseDesign(
     return item;
    }catch(e){issues.push({index,layerId:identity,field:"layer",code:"SEMANTIC_INVALID",message:(e as Error).message});return null;}
   });
-  issues.push(...designLayoutIssues(parsed));
+  issues.push(...preflightLayoutIssues(parsed));
   if(issues.length){
     let safePreview:Project|undefined;
     try{safePreview=validateProject({...result,layers:parsed.filter((l):l is Layer=>l!==null)});}catch{/* Invalid content never enters the preview. */}
