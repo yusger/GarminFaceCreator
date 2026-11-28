@@ -29,7 +29,7 @@ export type DraftAnalysis =
   | { kind: "fatal"; message: string };
 export type DesignDraft = {
   version: "gfc-design-draft-v1";
-  mapping?: {index:number;id:string;safeLayerId?:string}[];
+  mapping?: { index: number; id: string; safeLayerId?: string }[];
   id: string;
   updatedAt: number;
   choices: DesignChoices;
@@ -251,11 +251,13 @@ export async function saveDesignDraft(
         s = t.objectStore("drafts"),
         r = s.count();
       r.onsuccess = () => {
-        if (r.result >= 5 && !draft.id) {
-          t.abort();
-          return;
-        }
-        s.put(value);
+        if (r.result >= 5) {
+          const existing = s.get(value.id);
+          existing.onsuccess = () => {
+            if (existing.result) s.put(value);
+            else t.abort();
+          };
+        } else s.put(value);
       };
       t.oncomplete = () => resolve();
       t.onerror = () => reject(t.error);

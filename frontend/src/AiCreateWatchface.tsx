@@ -679,7 +679,7 @@ export default function AiCreateWatchface({
                 </button>
               </>
             ) : (
-              draftAnalysis?.kind==="draft"?<DesignDraftPanel analysis={draftAnalysis} preview={preview} busy={busy||saving} canUndo={draftHistory.length>0} onPatch={editDraft} onUndo={()=>{const previous=draftHistory.at(-1);if(previous)void applyDraftRaw(previous.raw,undefined,true);}} onRemove={removeDraft} onSave={()=>void persistDraft()} onDownload={()=>download("ai-design-draft.json",{...draftRecord(),version:"gfc-design-draft-v1"})}/>:<div className="ai-design-placeholder">
+              draftAnalysis?.kind==="draft"?<DesignDraftPanel analysis={draftAnalysis} preview={preview} busy={busy||saving||loadingImages||backgroundBusy} canUndo={draftHistory.length>0} onPatch={editDraft} onUndo={()=>{const previous=draftHistory.at(-1);if(previous)void applyDraftRaw(previous.raw,undefined,true);}} onRemove={removeDraft} onSave={()=>void persistDraft()} onDownload={()=>download("ai-design-draft.json",{...draftRecord(),version:"gfc-design-draft-v1"})}/>:<div className="ai-design-placeholder">
                 <Sparkles size={42} />
                 <h3>从想法到可编辑表盘</h3>
                 <p>选择时间和数据，再用参考图与描述完成设计。</p>

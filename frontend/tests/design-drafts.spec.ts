@@ -167,11 +167,18 @@ test("draft IndexedDB preserves source, materials, undo and paid-repair counts i
       const h = (window as any).gfcIntent;
       const d = await h.saveDesignDraft({
         choices,
-        references: [],
+        references: [
+          {
+            id: "local_asset",
+            name: "owned.png",
+            usage: "asset",
+            data: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a3ioAAAAASUVORK5CYII=",
+          },
+        ],
         background: { mode: "auto", color: "#000000" },
         originalRaw: raw,
         currentRaw: raw,
-        history: [],
+        history: [{ raw, lossCount: 0 }],
         losses: [],
         normalizations: [],
         repair: { rounds: 2, changes: [], responses: ["patch1", "patch2"] },
@@ -189,6 +196,8 @@ test("draft IndexedDB preserves source, materials, undo and paid-repair counts i
   expect(saved.kind).toBe("draft");
   expect(saved.draft.repair.rounds).toBe(2);
   expect(saved.draft.originalRaw).toBe(raw);
+  expect(saved.draft.references[0].data).toMatch(/^data:image\/png/);
+  expect(saved.draft.history[0].raw).toBe(raw);
   await page.reload();
   await page.addScriptTag({ content: harness });
   expect(
@@ -215,6 +224,7 @@ test("113 draft can save, reopen, repair an isolated shape and adopt without ano
           model: "mock-model",
           key: "",
           remember: false,
+          temperature: 0.2,
           tokens: 4096,
         },
       ]),
@@ -263,6 +273,24 @@ test("113 draft can save, reopen, repair an isolated shape and adopt without ano
   const restore = page.getByLabel("恢复待修复草稿", { exact: true });
   await expect(restore.locator("option")).toHaveCount(2);
   await restore.selectOption({ index: 1 });
+  await draft.getByRole("button", { name: /可预览 · 主时间/ }).click();
+  const handle = draft.getByLabel("右下缩放", { exact: true });
+  await handle.scrollIntoViewIfNeeded();
+  const box = await handle.boundingBox();
+  if (!box) throw Error("no resize handle");
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width / 2 + 9, box.y + box.height / 2 + 5, {
+    steps: 3,
+  });
+  await page.mouse.up();
+  await expect(draft).toBeVisible();
+  await expect(
+    draft.getByRole("button", { name: "撤销草稿修改", exact: true }),
+  ).toBeEnabled();
+  await draft
+    .getByRole("button", { name: "撤销草稿修改", exact: true })
+    .click();
   await draft.getByRole("button", { name: /待修复 · 太极主体/ }).click();
   await draft.getByLabel("草稿图层修改").fill(
     JSON.stringify({
@@ -288,4 +316,48 @@ test("113 draft can save, reopen, repair an isolated shape and adopt without ano
     page.getByRole("button", { name: "采用设计并编辑", exact: true }),
   ).toHaveCount(0);
   expect(calls).toBe(1);
+  await draft.getByRole("button", {name:/待修复 · 太极主体/}).click();
+  await draft.getByLabel("草稿图层修改").fill(JSON.stringify({polygonPoints:[[0,0],[1,0],[1,1],[0,1]]}));
+  await draft.getByRole("button", {name:"应用草稿字段修改",exact:true}).click();
+  await page.getByRole("button", {name:"采用设计并编辑",exact:true}).click();
+  await expect(page.locator(".ai-design-dialog")).toHaveCount(0);expect(calls).toBe(1);expect(builds).toBe(0);
+});
+
+test("draft storage cap cannot be bypassed by supplying a new explicit ID", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.addScriptTag({ content: harness });
+  const result = await page.evaluate(
+    async ({ raw, choices }) => {
+      const h = (window as any).gfcIntent,
+        input = {
+          choices,
+          references: [],
+          background: { mode: "auto", color: "#000000" },
+          originalRaw: raw,
+          currentRaw: raw,
+          history: [],
+          losses: [],
+          normalizations: [],
+          repair: { rounds: 0, changes: [], responses: [] },
+        };
+      let first: any;
+      for (let n = 0; n < 5; n++) {
+        const d = await h.saveDesignDraft(input);
+        if (!first) first = d;
+      }
+      let error = "";
+      try {
+        await h.saveDesignDraft({ ...input, id: "explicit-sixth" });
+      } catch (e) {
+        error = (e as Error).message;
+      }
+      await h.saveDesignDraft({ ...input, id: first.id });
+      return { error, count: (await h.listDesignDrafts()).length };
+    },
+    { raw: JSON.stringify(response(choices)), choices },
+  );
+  expect(result.error).toContain("5份");
+  expect(result.count).toBe(5);
 });
