@@ -1,0 +1,48 @@
+{
+  "date": "2026-11-28",
+  "promptVersion": "design-19-constrained-local-repair",
+  "stagingRevision": "d7c38801075ebfe4c8759e78bc15001f34ae82d5",
+  "local": {
+    "passed": 26,
+    "skipped": 2,
+    "reason": "deployed SDK required"
+  },
+  "stagingBeforeFinalSchemaEdge": {
+    "passed": 30,
+    "skipped": 0,
+    "realSdkTargets": [
+      "venu445mm",
+      "venu441mm"
+    ]
+  },
+  "finalSchemaEdgeLocal": {
+    "passed": 6,
+    "cases": [
+      "no selected sources",
+      "heart-rate only",
+      "font exclusivity",
+      "source required",
+      "circle overflow",
+      "polygon cleanup"
+    ]
+  },
+  "stagingAfterFinalSchemaEdge": {
+    "passed": 28,
+    "skipped": 0,
+    "scope": "affected tests; two unchanged SDK flows already verified"
+  },
+  "paidModelCalls": 0,
+  "modelResponses": "intercepted mock responses",
+  "nativeSimulatorRuns": 0,
+  "showcaseTouched": false,
+  "quotaOptOutPreserved": true,
+  "knownLimitations": [
+    "4 of 6 selected failure samples recovered after explicit local review; not overall generation success rate",
+    "Fixture choices reconstructed because original requests were absent",
+    "No live paid-model benchmark",
+    "No native strict-schema request mode or programmatic layout planner introduced"
+  ],
+  "testFailureHistory": [
+    "Earlier SDK UI flow timed out selecting a clock by text; no SDK job had started. Locator corrected to an explicitly named thumbnail and saved-project navigation updated. Final full suite passed."
+  ]
+}

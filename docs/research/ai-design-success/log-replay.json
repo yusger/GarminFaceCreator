@@ -1,0 +1,50 @@
+{
+  "date": "2026-11-28",
+  "samplePolicy": "Six selected failure responses; choices reconstructed from response, including ring bindings; original requests unavailable",
+  "paidModelCalls": 0,
+  "baselineFailures": 6,
+  "locallyRecoveredAfterReview": 4,
+  "unresolved": 2,
+  "globalSuccessRate": "not measured",
+  "sdkAcceptanceOfTheseSix": "not measured",
+  "results": [
+    {
+      "id": "log-1",
+      "originalPassed": false,
+      "afterReviewedLocalCorrection": true,
+      "localEdits": 1
+    },
+    {
+      "id": "log-2",
+      "originalPassed": false,
+      "afterReviewedLocalCorrection": false,
+      "localEdits": 0,
+      "remaining": "Four circular-boundary errors; no automatic movement"
+    },
+    {
+      "id": "log-3",
+      "originalPassed": false,
+      "afterReviewedLocalCorrection": false,
+      "localEdits": 8,
+      "remaining": "Missing explicit source on batt_meter; not guessed"
+    },
+    {
+      "id": "log-4",
+      "originalPassed": false,
+      "afterReviewedLocalCorrection": true,
+      "localEdits": 8
+    },
+    {
+      "id": "log-5",
+      "originalPassed": false,
+      "afterReviewedLocalCorrection": true,
+      "localEdits": 6
+    },
+    {
+      "id": "log-6",
+      "originalPassed": false,
+      "afterReviewedLocalCorrection": true,
+      "localEdits": 8
+    }
+  ]
+}
