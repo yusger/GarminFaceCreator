@@ -1,5 +1,5 @@
 import type { LayoutCorrection } from "./layoutCorrections";
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState, useRef, useMemo } from "react";
 import type { Project, Layer } from "./domain";
 import Scene, { type Preview } from "./Scene";
 import { draftIssueCategory, type DraftAnalysis } from "./designDrafts";
@@ -15,6 +15,7 @@ export default function DesignDraftPanel({
   onDownload,
   onPropose,
   onApplyProposal,
+  onDescribePatch,
 }: {
   analysis: Extract<DraftAnalysis, { kind: "draft" }>;
   preview: Preview;
@@ -27,6 +28,10 @@ export default function DesignDraftPanel({
   onDownload: () => void;
   onPropose: (index: number) => Promise<LayoutCorrection[]>;
   onApplyProposal: (proposal: LayoutCorrection) => void;
+  onDescribePatch: (
+    index: number,
+    patch: unknown,
+  ) => { field: string; before: unknown; after: unknown }[];
 }) {
   const [index, setIndex] = useState(analysis.entries[0]?.index ?? 0),
     [text, setText] = useState('{"x":100,"y":300}'),
@@ -60,7 +65,7 @@ export default function DesignDraftPanel({
   }
   const [dragPreview, setDragPreview] = useState<Project | null>(null),
     cleanup = useRef<(() => void) | null>(null);
-  useEffect(() => () => cleanup.current?.(), []);
+  useEffect(() => () => {cleanup.current?.();proposalRun.current++;}, []);
   function drag(e: React.PointerEvent<SVGGElement>, l: Layer, resize?: number) {
     if (busy || checking || l.locked) return;
     const original = analysis.entries.find((item) => item.safeLayerId === l.id);
@@ -138,6 +143,15 @@ export default function DesignDraftPanel({
   }
   const entry =
     analysis.entries.find((e) => e.index === index) || analysis.entries[0];
+  const manualChanges = useMemo(() => {
+    try {
+      return onDescribePatch(entry?.index ?? index, JSON.parse(text));
+    } catch {
+      return [];
+    }
+  }, [text, index, analysis]);
+  const valueText = (value: unknown) =>
+    value === undefined ? "（未设置）" : JSON.stringify(value).slice(0, 1000);
   useEffect(() => {
     setOptional(false);
     setError("");
@@ -188,6 +202,26 @@ export default function DesignDraftPanel({
             value={text}
             onChange={(e) => setText(e.target.value)}
           />
+          {manualChanges.length > 0 && (
+            <table aria-label="草稿字段变化">
+              <thead>
+                <tr>
+                  <th>字段</th>
+                  <th>原值</th>
+                  <th>修改后</th>
+                </tr>
+              </thead>
+              <tbody>
+                {manualChanges.map((change) => (
+                  <tr key={change.field}>
+                    <td>{change.field}</td>
+                    <td>{valueText(change.before)}</td>
+                    <td>{valueText(change.after)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
           <button
             onClick={() => {
               try {
@@ -209,7 +243,7 @@ export default function DesignDraftPanel({
           {proposals.map((proposal, i) => (
             <div key={i}>
               <p>{proposal.description}</p>
-              <table>
+              <table aria-label="分组位置变化">
                 <thead>
                   <tr>
                     <th>成员</th>

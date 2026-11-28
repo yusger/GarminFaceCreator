@@ -3,6 +3,7 @@ import { build } from "vite";
 import {
   analyzeDesignDraft,
   patchDraft,
+  describeDraftPatch,
   removeOptionalDraftLayer,
 } from "../src/designDrafts";
 const choices = {
@@ -128,6 +129,11 @@ test("one invalid polygon preserves the valid clock but keeps subject data quara
   });
   expect(analyzeDesignDraft(fixed, choices, []).kind).toBe("valid");
   expect(JSON.parse(raw).layers[1].polygonPoints).toHaveLength(3);
+  expect(
+    describeDraftPatch(raw, 0, { size: 40, garminFont: "small" }).map(
+      (change) => change.field,
+    ),
+  ).toEqual(["size", "garminFont"]);
   expect(() => patchDraft(raw, 0, { id: "replacement" })).toThrow();
   expect(() => removeOptionalDraftLayer(raw, 0)).toThrow("必需");
   const removed = removeOptionalDraftLayer(raw, 1);
@@ -316,11 +322,26 @@ test("113 draft can save, reopen, repair an isolated shape and adopt without ano
     page.getByRole("button", { name: "采用设计并编辑", exact: true }),
   ).toHaveCount(0);
   expect(calls).toBe(1);
-  await draft.getByRole("button", {name:/待修复 · 太极主体/}).click();
-  await draft.getByLabel("草稿图层修改").fill(JSON.stringify({polygonPoints:[[0,0],[1,0],[1,1],[0,1]]}));
-  await draft.getByRole("button", {name:"应用草稿字段修改",exact:true}).click();
-  await page.getByRole("button", {name:"采用设计并编辑",exact:true}).click();
-  await expect(page.locator(".ai-design-dialog")).toHaveCount(0);expect(calls).toBe(1);expect(builds).toBe(0);
+  await draft.getByRole("button", { name: /待修复 · 太极主体/ }).click();
+  await draft.getByLabel("草稿图层修改").fill(
+    JSON.stringify({
+      polygonPoints: [
+        [0, 0],
+        [1, 0],
+        [1, 1],
+        [0, 1],
+      ],
+    }),
+  );
+  await draft
+    .getByRole("button", { name: "应用草稿字段修改", exact: true })
+    .click();
+  await page
+    .getByRole("button", { name: "采用设计并编辑", exact: true })
+    .click();
+  await expect(page.locator(".ai-design-dialog")).toHaveCount(0);
+  expect(calls).toBe(1);
+  expect(builds).toBe(0);
 });
 
 test("draft storage cap cannot be bypassed by supplying a new explicit ID", async ({

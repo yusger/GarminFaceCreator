@@ -362,3 +362,13 @@ export function draftIssueCategory(issue: DesignIssue) {
     return "可修正格式";
   return "结构/能力";
 }
+
+export function describeDraftPatch(raw: string, index: number, patch: unknown) {
+  const before = decode(raw).layers[index],
+    after = decode(patchDraft(raw, index, patch)).layers[index];
+  return [...new Set([...Object.keys(before), ...Object.keys(after)])]
+    .filter(
+      (field) => JSON.stringify(before[field]) !== JSON.stringify(after[field]),
+    )
+    .map((field) => ({ field, before: before[field], after: after[field] }));
+}

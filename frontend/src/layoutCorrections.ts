@@ -93,7 +93,7 @@ export async function proposeLayoutCorrections(
         l.compound ||
         l.componentStyle ||
         l.kind === "widget" ||
-        !["x", "y", "w", "h"].every((k) => Number.isFinite(l[k])) ||
+        !["x", "y", "w", "h"].every((k) => Number.isFinite(l[k])) || l.w<1 || l.h<1 || !Number.isFinite(l.rotation??0) ||
         (l.kind === "polygon" && !validPolygon(l.polygonPoints)),
     )
   )

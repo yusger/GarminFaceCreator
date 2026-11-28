@@ -318,7 +318,9 @@ test("113 shows grouped position differences before explicit application and kee
   await expect(
     draft.getByRole("button", { name: "确认应用位置建议 1", exact: true }),
   ).toBeVisible({ timeout: 30000 });
-  await expect(draft.locator("table").first()).toContainText("电量图标");
+  await expect(
+    draft.getByRole("table", { name: "分组位置变化" }).first(),
+  ).toContainText("电量图标");
   await expect(
     page.getByRole("button", { name: "采用设计并编辑", exact: true }),
   ).toHaveCount(0);
