@@ -51,3 +51,5 @@
 - [程序排版阶段验证](layout-intent-validation.md)：独立意图协议、24 种固定设计、15 模板及 113 操作回归。
 
 - [待修复草稿验证](design-draft-validation.md)：隔离预览、身份映射、浏览器恢复、缩放/撤销、显式内容损失与存储上限。
+
+- [分组位置修正验证](layout-corrections-validation.md)：完整图标读数组、有界候选、显式差异与多边形等价清理。
