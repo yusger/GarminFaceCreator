@@ -32,7 +32,7 @@ export async function measuredDesignLayout(p:Project,raw:string,preview:Preview)
  const measure=(l:Layer,aod:boolean)=>{
   const value=(l.kind==="metric"&&l.metricDecoration!==false?metricDecorations[l.source]||"":"")+reading(l,aod?{...preview,seconds:0}:preview);
   if(l.bitmapFontId){
-   const font=p.bitmapFonts?.find(f=>f.id===l.bitmapFontId);if(!font)throw Error("?????????????");
+   const font=p.bitmapFonts?.find(f=>f.id===l.bitmapFontId);if(!font)throw Error('无法测量预览字体，请重试');
    const scale=generationDevice(p).screenWidth/454,layout=bitmapTextLayout(bitmapFontInfo(font),value,Math.trunc(l.x*scale),Math.trunc(l.y*scale),Math.trunc(l.w*scale),Math.trunc(l.h*scale),l.textAlign,l),b=layout.inkBounds;
    return b?{x:b.x/scale,y:b.y/scale,w:(b.right-b.x)/scale,h:(b.bottom-b.y)/scale}:{x:l.x,y:l.y,w:0,h:0};
   }
