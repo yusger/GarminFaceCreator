@@ -352,7 +352,8 @@ export function draftIssueCategory(issue: DesignIssue) {
     return "布局/可读性";
   if (
     /font|icon|reference|source|unit/i.test(issue.field) ||
-    /FONT|ICON|SOURCE/.test(issue.code)
+    /FONT|ICON|SOURCE/.test(issue.code) ||
+    /字体|字形|数据源|绑定|单位|图片|资源|来源/.test(issue.message)
   )
     return "绑定/资源";
   if (

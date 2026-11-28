@@ -1,3 +1,4 @@
+import type { LayoutCorrection } from "./layoutCorrections";
 import { useEffect, useState, useRef } from "react";
 import type { Project, Layer } from "./domain";
 import Scene, { type Preview } from "./Scene";
@@ -12,6 +13,8 @@ export default function DesignDraftPanel({
   onRemove,
   onSave,
   onDownload,
+  onPropose,
+  onApplyProposal,
 }: {
   analysis: Extract<DraftAnalysis, { kind: "draft" }>;
   preview: Preview;
@@ -22,16 +25,44 @@ export default function DesignDraftPanel({
   onRemove: (index: number) => void;
   onSave: () => void;
   onDownload: () => void;
+  onPropose: (index: number) => Promise<LayoutCorrection[]>;
+  onApplyProposal: (proposal: LayoutCorrection) => void;
 }) {
   const [index, setIndex] = useState(analysis.entries[0]?.index ?? 0),
     [text, setText] = useState('{"x":100,"y":300}'),
     [optional, setOptional] = useState(false),
     [error, setError] = useState("");
+  const [proposals, setProposals] = useState<LayoutCorrection[]>([]),
+    [checking, setChecking] = useState(false),
+    proposalRun = useRef(0);
+  useEffect(() => {
+    proposalRun.current++;
+    setProposals([]);
+    setChecking(false);
+  }, [index, analysis]);
+  async function propose() {
+    const run = ++proposalRun.current;
+    setChecking(true);
+    setError("");
+    try {
+      const options = await onPropose(entry?.index ?? index);
+      if (run !== proposalRun.current) return;
+      setProposals(options);
+      if (!options.length)
+        setError(
+          "没有找到不新增问题的位置；请手动调整分组、字号或信息区，不会删掉控件。",
+        );
+    } catch (e) {
+      if (run === proposalRun.current) setError((e as Error).message);
+    } finally {
+      if (run === proposalRun.current) setChecking(false);
+    }
+  }
   const [dragPreview, setDragPreview] = useState<Project | null>(null),
     cleanup = useRef<(() => void) | null>(null);
   useEffect(() => () => cleanup.current?.(), []);
   function drag(e: React.PointerEvent<SVGGElement>, l: Layer, resize?: number) {
-    if (busy || l.locked) return;
+    if (busy || checking || l.locked) return;
     const original = analysis.entries.find((item) => item.safeLayerId === l.id);
     if (!original) return;
     e.preventDefault();
@@ -169,6 +200,46 @@ export default function DesignDraftPanel({
           >
             应用草稿字段修改
           </button>
+          <button disabled={checking} onClick={() => void propose()}>
+            {checking ? "正在检查分组位置…" : "查找分组位置建议"}
+          </button>
+          <p className="hint">
+            仅在浏览器计算，优先移动显式分组；不调用模型，不换字体，不删除内容。确认前检查以下所有成员和剩余问题。
+          </p>
+          {proposals.map((proposal, i) => (
+            <div key={i}>
+              <p>{proposal.description}</p>
+              <table>
+                <thead>
+                  <tr>
+                    <th>成员</th>
+                    <th>原位置</th>
+                    <th>建议位置</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {proposal.changes.map((change) => (
+                    <tr key={change.id}>
+                      <td>{change.name}</td>
+                      <td>
+                        {change.before.x.toFixed(1)},{" "}
+                        {change.before.y.toFixed(1)}
+                      </td>
+                      <td>
+                        {change.after.x.toFixed(1)}, {change.after.y.toFixed(1)}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <button
+                disabled={checking}
+                onClick={() => onApplyProposal(proposal)}
+              >
+                确认应用位置建议 {i + 1}
+              </button>
+            </div>
+          ))}
           <label>
             <input
               type="checkbox"
