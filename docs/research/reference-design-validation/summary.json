@@ -1,0 +1,4798 @@
+{
+  "at": "2026-11-28T18:19:21.443Z",
+  "modelCalls": 0,
+  "records": [
+    {
+      "descriptor": {
+        "id": "00000000-0000-4000-8000-000000000001",
+        "name": "ClownWatch",
+        "slug": "clownwatch"
+      },
+      "controlCount": 0,
+      "settingsEntry": true,
+      "perTheme": [
+        {
+          "theme": "default",
+          "layers": 78,
+          "sources": [
+            "heartRate",
+            "steps",
+            "calories",
+            "temperature",
+            "battery"
+          ],
+          "aodClock": true,
+          "staticNumericText": [
+            {
+              "id": "clown-layer-69",
+              "text": "SPO2"
+            },
+            {
+              "id": "clown-layer-70",
+              "text": "98%"
+            },
+            {
+              "id": "clown-layer-72",
+              "text": "1,286"
+            },
+            {
+              "id": "clown-layer-78",
+              "text": "1013"
+            }
+          ],
+          "errors": [],
+          "warnings": [
+            {
+              "layerId": "clown-layer-62",
+              "name": "时间",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "current",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-63",
+              "name": "心率标签",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "current",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-64",
+              "name": "心率",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "current",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-65",
+              "name": "步数标签",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "current",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-66",
+              "name": "步数",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "current",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-67",
+              "name": "热量标签",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "current",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-68",
+              "name": "热量",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "current",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-69",
+              "name": "血氧标签",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "current",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-70",
+              "name": "血氧",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "current",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-71",
+              "name": "海拔标签",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "current",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-72",
+              "name": "海拔",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "current",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-73",
+              "name": "日期",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "current",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-74",
+              "name": "天气",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "current",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-75",
+              "name": "电量标签",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "current",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-76",
+              "name": "电量",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "current",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-77",
+              "name": "气压标签",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "current",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-78",
+              "name": "气压",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "current",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-62",
+              "name": "时间",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "zero",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-63",
+              "name": "心率标签",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "zero",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-64",
+              "name": "心率",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "zero",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-65",
+              "name": "步数标签",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "zero",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-66",
+              "name": "步数",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "zero",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-67",
+              "name": "热量标签",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "zero",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-68",
+              "name": "热量",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "zero",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-69",
+              "name": "血氧标签",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "zero",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-70",
+              "name": "血氧",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "zero",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-71",
+              "name": "海拔标签",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "zero",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-72",
+              "name": "海拔",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "zero",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-73",
+              "name": "日期",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "zero",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-74",
+              "name": "天气",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "zero",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-75",
+              "name": "电量标签",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "zero",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-76",
+              "name": "电量",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "zero",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-77",
+              "name": "气压标签",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "zero",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-78",
+              "name": "气压",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "zero",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-62",
+              "name": "时间",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "missing",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-63",
+              "name": "心率标签",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "missing",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-64",
+              "name": "心率",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "missing",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-65",
+              "name": "步数标签",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "missing",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-66",
+              "name": "步数",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "missing",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-67",
+              "name": "热量标签",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "missing",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-68",
+              "name": "热量",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "missing",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-69",
+              "name": "血氧标签",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "missing",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-70",
+              "name": "血氧",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "missing",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-71",
+              "name": "海拔标签",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "missing",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-72",
+              "name": "海拔",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "missing",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-73",
+              "name": "日期",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "missing",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-74",
+              "name": "天气",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "missing",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-75",
+              "name": "电量标签",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "missing",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-76",
+              "name": "电量",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "missing",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-77",
+              "name": "气压标签",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "missing",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-78",
+              "name": "气压",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "missing",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-62",
+              "name": "时间",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-63",
+              "name": "心率标签",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-64",
+              "name": "心率",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-65",
+              "name": "步数标签",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-66",
+              "name": "步数",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-67",
+              "name": "热量标签",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-68",
+              "name": "热量",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-69",
+              "name": "血氧标签",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-70",
+              "name": "血氧",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-71",
+              "name": "海拔标签",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-72",
+              "name": "海拔",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-73",
+              "name": "日期",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-74",
+              "name": "天气",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-75",
+              "name": "电量标签",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-76",
+              "name": "电量",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-77",
+              "name": "气压标签",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-78",
+              "name": "气压",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-62",
+              "name": "时间",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "negative",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-63",
+              "name": "心率标签",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "negative",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-64",
+              "name": "心率",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "negative",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-65",
+              "name": "步数标签",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "negative",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-66",
+              "name": "步数",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "negative",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-67",
+              "name": "热量标签",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "negative",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-68",
+              "name": "热量",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "negative",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-69",
+              "name": "血氧标签",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "negative",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-70",
+              "name": "血氧",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "negative",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-71",
+              "name": "海拔标签",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "negative",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-72",
+              "name": "海拔",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "negative",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-73",
+              "name": "日期",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "negative",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-74",
+              "name": "天气",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "negative",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-75",
+              "name": "电量标签",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "negative",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-76",
+              "name": "电量",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "negative",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-77",
+              "name": "气压标签",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "negative",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-78",
+              "name": "气压",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "negative",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-62",
+              "name": "时间",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "timeWide",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-63",
+              "name": "心率标签",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "timeWide",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-64",
+              "name": "心率",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "timeWide",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-65",
+              "name": "步数标签",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "timeWide",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-66",
+              "name": "步数",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "timeWide",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-67",
+              "name": "热量标签",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "timeWide",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-68",
+              "name": "热量",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "timeWide",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-69",
+              "name": "血氧标签",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "timeWide",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-70",
+              "name": "血氧",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "timeWide",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-71",
+              "name": "海拔标签",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "timeWide",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-72",
+              "name": "海拔",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "timeWide",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-73",
+              "name": "日期",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "timeWide",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-74",
+              "name": "天气",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "timeWide",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-75",
+              "name": "电量标签",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "timeWide",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-76",
+              "name": "电量",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "timeWide",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-77",
+              "name": "气压标签",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "timeWide",
+              "aod": false
+            },
+            {
+              "layerId": "clown-layer-78",
+              "name": "气压",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "timeWide",
+              "aod": false
+            }
+          ],
+          "coverage": [
+            "当前/零/缺失/长值/负值/宽数字样例，亮屏与AOD分别检查；编辑器眼睛隐藏不代表不导出",
+            "普通及旋转文字使用同字体墨迹边界与SVG定位；位图使用真实图集布局",
+            "条件显隐按同一读数状态计算，绘制顺序用于凸轮廓的完整实心遮挡检查；凹轮廓只提示风险",
+            "图表检查演示标题/轴/标签；弧形文字及图片透明度不作完整碰撞保证",
+            "长值是有界压力样例，不证明所有实际取值、Garmin原生字体或真机户外可读性"
+          ]
+        }
+      ],
+      "sourceChoices": [],
+      "shots": [
+        {
+          "aod": false,
+          "warnings": [
+            "系统字体使用网页替代字形；不代表设备字体或真机效果。"
+          ]
+        },
+        {
+          "aod": true,
+          "warnings": [
+            "系统字体使用网页替代字形；不代表设备字体或真机效果。"
+          ]
+        }
+      ],
+      "scope": "Browser design and fixed values only; not native source semantics, real history, SDK lifecycle or hardware"
+    },
+    {
+      "descriptor": {
+        "id": "00000000-0000-4000-8000-000000000002",
+        "name": "SkyRing",
+        "slug": "skyring"
+      },
+      "controlCount": 0,
+      "settingsEntry": false,
+      "perTheme": [
+        {
+          "theme": "default",
+          "layers": 159,
+          "sources": [
+            "heartRate",
+            "stress",
+            "recoveryHours",
+            "steps",
+            "intensityMinutes",
+            "calories",
+            "floorsClimbed",
+            "temperature",
+            "humidity",
+            "uvIndex",
+            "windSpeed",
+            "battery",
+            "altitude"
+          ],
+          "aodClock": true,
+          "staticNumericText": [
+            {
+              "id": "skyring-89",
+              "text": "☀ 50°"
+            },
+            {
+              "id": "skyring-92",
+              "text": "☀ 18:55"
+            },
+            {
+              "id": "skyring-93",
+              "text": "∠ −11°"
+            },
+            {
+              "id": "skyring-94",
+              "text": "11h 2m to sunrise"
+            },
+            {
+              "id": "skyring-96",
+              "text": "8:09"
+            },
+            {
+              "id": "skyring-98",
+              "text": "8:13"
+            },
+            {
+              "id": "skyring-139",
+              "text": "7d 8642"
+            },
+            {
+              "id": "skyring-150",
+              "text": "25/18"
+            }
+          ],
+          "errors": [],
+          "warnings": [
+            {
+              "layerId": "skyring-129",
+              "name": "恢复说明",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "current",
+              "aod": false
+            },
+            {
+              "layerId": "skyring-129",
+              "name": "恢复说明",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "zero",
+              "aod": false
+            },
+            {
+              "layerId": "skyring-129",
+              "name": "恢复说明",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "missing",
+              "aod": false
+            },
+            {
+              "layerId": "skyring-129",
+              "name": "恢复说明",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "skyring-129",
+              "name": "恢复说明",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "negative",
+              "aod": false
+            },
+            {
+              "layerId": "skyring-129",
+              "name": "恢复说明",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "timeWide",
+              "aod": false
+            }
+          ],
+          "coverage": [
+            "当前/零/缺失/长值/负值/宽数字样例，亮屏与AOD分别检查；编辑器眼睛隐藏不代表不导出",
+            "普通及旋转文字使用同字体墨迹边界与SVG定位；位图使用真实图集布局",
+            "条件显隐按同一读数状态计算，绘制顺序用于凸轮廓的完整实心遮挡检查；凹轮廓只提示风险",
+            "图表检查演示标题/轴/标签；弧形文字及图片透明度不作完整碰撞保证",
+            "长值是有界压力样例，不证明所有实际取值、Garmin原生字体或真机户外可读性"
+          ]
+        }
+      ],
+      "sourceChoices": [],
+      "shots": [
+        {
+          "aod": false,
+          "warnings": [
+            "系统字体使用网页替代字形；不代表设备字体或真机效果。"
+          ]
+        },
+        {
+          "aod": true,
+          "warnings": [
+            "系统字体使用网页替代字形；不代表设备字体或真机效果。"
+          ]
+        }
+      ],
+      "scope": "Browser design and fixed values only; not native source semantics, real history, SDK lifecycle or hardware"
+    },
+    {
+      "descriptor": {
+        "id": "00000000-0000-4000-8000-000000000003",
+        "name": "fine-o-clock",
+        "slug": "fine-o-clock"
+      },
+      "controlCount": 0,
+      "settingsEntry": true,
+      "perTheme": [
+        {
+          "theme": "default",
+          "layers": 3,
+          "sources": [
+            "seconds"
+          ],
+          "aodClock": true,
+          "staticNumericText": [],
+          "errors": [],
+          "warnings": [
+            {
+              "layerId": "506b8a35-fa53-4011-b8ab-d00dd56f7460",
+              "name": "时间",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "current",
+              "aod": false
+            },
+            {
+              "layerId": "a7301c08-ac93-44b0-8eeb-662899218e47",
+              "name": "杯子数据",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "current",
+              "aod": false
+            },
+            {
+              "layerId": "506b8a35-fa53-4011-b8ab-d00dd56f7460",
+              "name": "时间",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "zero",
+              "aod": false
+            },
+            {
+              "layerId": "a7301c08-ac93-44b0-8eeb-662899218e47",
+              "name": "杯子数据",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "zero",
+              "aod": false
+            },
+            {
+              "layerId": "506b8a35-fa53-4011-b8ab-d00dd56f7460",
+              "name": "时间",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "missing",
+              "aod": false
+            },
+            {
+              "layerId": "a7301c08-ac93-44b0-8eeb-662899218e47",
+              "name": "杯子数据",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "missing",
+              "aod": false
+            },
+            {
+              "layerId": "506b8a35-fa53-4011-b8ab-d00dd56f7460",
+              "name": "时间",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "a7301c08-ac93-44b0-8eeb-662899218e47",
+              "name": "杯子数据",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "506b8a35-fa53-4011-b8ab-d00dd56f7460",
+              "name": "时间",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "negative",
+              "aod": false
+            },
+            {
+              "layerId": "a7301c08-ac93-44b0-8eeb-662899218e47",
+              "name": "杯子数据",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "negative",
+              "aod": false
+            },
+            {
+              "layerId": "506b8a35-fa53-4011-b8ab-d00dd56f7460",
+              "name": "时间",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "timeWide",
+              "aod": false
+            },
+            {
+              "layerId": "a7301c08-ac93-44b0-8eeb-662899218e47",
+              "name": "杯子数据",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "timeWide",
+              "aod": false
+            }
+          ],
+          "coverage": [
+            "当前/零/缺失/长值/负值/宽数字样例，亮屏与AOD分别检查；编辑器眼睛隐藏不代表不导出",
+            "普通及旋转文字使用同字体墨迹边界与SVG定位；位图使用真实图集布局",
+            "条件显隐按同一读数状态计算，绘制顺序用于凸轮廓的完整实心遮挡检查；凹轮廓只提示风险",
+            "图表检查演示标题/轴/标签；弧形文字及图片透明度不作完整碰撞保证",
+            "长值是有界压力样例，不证明所有实际取值、Garmin原生字体或真机户外可读性"
+          ]
+        }
+      ],
+      "sourceChoices": [],
+      "shots": [
+        {
+          "aod": false,
+          "warnings": [
+            "系统字体使用网页替代字形；不代表设备字体或真机效果。"
+          ]
+        },
+        {
+          "aod": true,
+          "warnings": [
+            "系统字体使用网页替代字形；不代表设备字体或真机效果。"
+          ]
+        }
+      ],
+      "scope": "Browser design and fixed values only; not native source semantics, real history, SDK lifecycle or hardware"
+    },
+    {
+      "descriptor": {
+        "id": "00000000-0000-4000-8000-000000000004",
+        "name": "Crystal",
+        "slug": "crystal"
+      },
+      "controlCount": 0,
+      "settingsEntry": false,
+      "perTheme": [
+        {
+          "theme": "default",
+          "layers": 16,
+          "sources": [
+            "steps",
+            "battery",
+            "seconds",
+            "distance",
+            "calories"
+          ],
+          "aodClock": true,
+          "staticNumericText": [],
+          "errors": [],
+          "warnings": [],
+          "coverage": [
+            "当前/零/缺失/长值/负值/宽数字样例，亮屏与AOD分别检查；编辑器眼睛隐藏不代表不导出",
+            "普通及旋转文字使用同字体墨迹边界与SVG定位；位图使用真实图集布局",
+            "条件显隐按同一读数状态计算，绘制顺序用于凸轮廓的完整实心遮挡检查；凹轮廓只提示风险",
+            "图表检查演示标题/轴/标签；弧形文字及图片透明度不作完整碰撞保证",
+            "长值是有界压力样例，不证明所有实际取值、Garmin原生字体或真机户外可读性"
+          ]
+        }
+      ],
+      "sourceChoices": [],
+      "shots": [
+        {
+          "aod": false,
+          "warnings": [
+            "系统字体使用网页替代字形；不代表设备字体或真机效果。"
+          ]
+        },
+        {
+          "aod": true,
+          "warnings": [
+            "系统字体使用网页替代字形；不代表设备字体或真机效果。"
+          ]
+        }
+      ],
+      "scope": "Browser design and fixed values only; not native source semantics, real history, SDK lifecycle or hardware"
+    },
+    {
+      "descriptor": {
+        "id": "00000000-0000-4000-8000-000000000005",
+        "name": "TimelyFenix",
+        "slug": "timelyfenix"
+      },
+      "controlCount": 0,
+      "settingsEntry": false,
+      "perTheme": [
+        {
+          "theme": "default",
+          "layers": 8,
+          "sources": [
+            "battery"
+          ],
+          "aodClock": true,
+          "staticNumericText": [],
+          "errors": [],
+          "warnings": [
+            {
+              "layerId": "timely_007",
+              "name": "三周日历",
+              "code": "SPECIAL_WIDGET_SCOPE",
+              "message": "“三周日历”使用专用绘制布局，本检查不对其内部字形、天文或日历内容作完整碰撞声明。"
+            }
+          ],
+          "coverage": [
+            "当前/零/缺失/长值/负值/宽数字样例，亮屏与AOD分别检查；编辑器眼睛隐藏不代表不导出",
+            "普通及旋转文字使用同字体墨迹边界与SVG定位；位图使用真实图集布局",
+            "条件显隐按同一读数状态计算，绘制顺序用于凸轮廓的完整实心遮挡检查；凹轮廓只提示风险",
+            "图表检查演示标题/轴/标签；弧形文字及图片透明度不作完整碰撞保证",
+            "长值是有界压力样例，不证明所有实际取值、Garmin原生字体或真机户外可读性"
+          ]
+        }
+      ],
+      "sourceChoices": [],
+      "shots": [
+        {
+          "aod": false,
+          "warnings": [
+            "系统字体使用网页替代字形；不代表设备字体或真机效果。"
+          ]
+        },
+        {
+          "aod": true,
+          "warnings": [
+            "系统字体使用网页替代字形；不代表设备字体或真机效果。"
+          ]
+        }
+      ],
+      "scope": "Browser design and fixed values only; not native source semantics, real history, SDK lifecycle or hardware"
+    },
+    {
+      "descriptor": {
+        "id": "00000000-0000-4000-8000-000000000006",
+        "name": "AboutTime",
+        "slug": "abouttime"
+      },
+      "controlCount": 0,
+      "settingsEntry": false,
+      "perTheme": [
+        {
+          "theme": "default",
+          "layers": 8,
+          "sources": [
+            "battery"
+          ],
+          "aodClock": true,
+          "staticNumericText": [],
+          "errors": [],
+          "warnings": [
+            {
+              "layerId": "about_004",
+              "name": "报时上行",
+              "code": "SPECIAL_WIDGET_SCOPE",
+              "message": "“报时上行”使用专用绘制布局，本检查不对其内部字形、天文或日历内容作完整碰撞声明。"
+            },
+            {
+              "layerId": "about_005",
+              "name": "报时中行",
+              "code": "SPECIAL_WIDGET_SCOPE",
+              "message": "“报时中行”使用专用绘制布局，本检查不对其内部字形、天文或日历内容作完整碰撞声明。"
+            },
+            {
+              "layerId": "about_006",
+              "name": "报时下行",
+              "code": "SPECIAL_WIDGET_SCOPE",
+              "message": "“报时下行”使用专用绘制布局，本检查不对其内部字形、天文或日历内容作完整碰撞声明。"
+            }
+          ],
+          "coverage": [
+            "当前/零/缺失/长值/负值/宽数字样例，亮屏与AOD分别检查；编辑器眼睛隐藏不代表不导出",
+            "普通及旋转文字使用同字体墨迹边界与SVG定位；位图使用真实图集布局",
+            "条件显隐按同一读数状态计算，绘制顺序用于凸轮廓的完整实心遮挡检查；凹轮廓只提示风险",
+            "图表检查演示标题/轴/标签；弧形文字及图片透明度不作完整碰撞保证",
+            "长值是有界压力样例，不证明所有实际取值、Garmin原生字体或真机户外可读性"
+          ]
+        }
+      ],
+      "sourceChoices": [],
+      "shots": [
+        {
+          "aod": false,
+          "warnings": [
+            "系统字体使用网页替代字形；不代表设备字体或真机效果。"
+          ]
+        },
+        {
+          "aod": true,
+          "warnings": [
+            "系统字体使用网页替代字形；不代表设备字体或真机效果。"
+          ]
+        }
+      ],
+      "scope": "Browser design and fixed values only; not native source semantics, real history, SDK lifecycle or hardware"
+    },
+    {
+      "descriptor": {
+        "id": "00000000-0000-4000-8000-000000000007",
+        "name": "KISSFace",
+        "slug": "kissface"
+      },
+      "controlCount": 0,
+      "settingsEntry": false,
+      "perTheme": [
+        {
+          "theme": "default",
+          "layers": 15,
+          "sources": [
+            "battery",
+            "heartRate",
+            "steps"
+          ],
+          "aodClock": true,
+          "staticNumericText": [],
+          "errors": [],
+          "warnings": [
+            {
+              "layerId": "kiss_008",
+              "name": "时间分隔",
+              "code": "LOW_CONTRAST",
+              "message": "“时间分隔”对已知底色的估算对比度约2.77，请检查颜色与实际屏幕。",
+              "scenario": "current",
+              "aod": true
+            },
+            {
+              "layerId": "kiss_008",
+              "name": "时间分隔",
+              "code": "LOW_CONTRAST",
+              "message": "“时间分隔”对已知底色的估算对比度约2.77，请检查颜色与实际屏幕。",
+              "scenario": "zero",
+              "aod": true
+            },
+            {
+              "layerId": "kiss_008",
+              "name": "时间分隔",
+              "code": "LOW_CONTRAST",
+              "message": "“时间分隔”对已知底色的估算对比度约2.77，请检查颜色与实际屏幕。",
+              "scenario": "missing",
+              "aod": true
+            },
+            {
+              "layerId": "kiss_008",
+              "name": "时间分隔",
+              "code": "LOW_CONTRAST",
+              "message": "“时间分隔”对已知底色的估算对比度约2.77，请检查颜色与实际屏幕。",
+              "scenario": "long",
+              "aod": true
+            },
+            {
+              "layerId": "kiss_008",
+              "name": "时间分隔",
+              "code": "LOW_CONTRAST",
+              "message": "“时间分隔”对已知底色的估算对比度约2.77，请检查颜色与实际屏幕。",
+              "scenario": "negative",
+              "aod": true
+            },
+            {
+              "layerId": "kiss_008",
+              "name": "时间分隔",
+              "code": "LOW_CONTRAST",
+              "message": "“时间分隔”对已知底色的估算对比度约2.77，请检查颜色与实际屏幕。",
+              "scenario": "timeWide",
+              "aod": true
+            }
+          ],
+          "coverage": [
+            "当前/零/缺失/长值/负值/宽数字样例，亮屏与AOD分别检查；编辑器眼睛隐藏不代表不导出",
+            "普通及旋转文字使用同字体墨迹边界与SVG定位；位图使用真实图集布局",
+            "条件显隐按同一读数状态计算，绘制顺序用于凸轮廓的完整实心遮挡检查；凹轮廓只提示风险",
+            "图表检查演示标题/轴/标签；弧形文字及图片透明度不作完整碰撞保证",
+            "长值是有界压力样例，不证明所有实际取值、Garmin原生字体或真机户外可读性"
+          ]
+        }
+      ],
+      "sourceChoices": [],
+      "shots": [
+        {
+          "aod": false,
+          "warnings": [
+            "系统字体使用网页替代字形；不代表设备字体或真机效果。"
+          ]
+        },
+        {
+          "aod": true,
+          "warnings": [
+            "系统字体使用网页替代字形；不代表设备字体或真机效果。"
+          ]
+        }
+      ],
+      "scope": "Browser design and fixed values only; not native source semantics, real history, SDK lifecycle or hardware"
+    },
+    {
+      "descriptor": {
+        "id": "00000000-0000-4000-8000-000000000008",
+        "name": "YetAnother",
+        "slug": "yetanother"
+      },
+      "controlCount": 0,
+      "settingsEntry": false,
+      "perTheme": [
+        {
+          "theme": "default",
+          "layers": 13,
+          "sources": [
+            "battery",
+            "steps",
+            "heartRate",
+            "distance",
+            "calories"
+          ],
+          "aodClock": true,
+          "staticNumericText": [
+            {
+              "id": "yawf_009",
+              "text": "UTC +00:00"
+            }
+          ],
+          "errors": [],
+          "warnings": [],
+          "coverage": [
+            "当前/零/缺失/长值/负值/宽数字样例，亮屏与AOD分别检查；编辑器眼睛隐藏不代表不导出",
+            "普通及旋转文字使用同字体墨迹边界与SVG定位；位图使用真实图集布局",
+            "条件显隐按同一读数状态计算，绘制顺序用于凸轮廓的完整实心遮挡检查；凹轮廓只提示风险",
+            "图表检查演示标题/轴/标签；弧形文字及图片透明度不作完整碰撞保证",
+            "长值是有界压力样例，不证明所有实际取值、Garmin原生字体或真机户外可读性"
+          ]
+        }
+      ],
+      "sourceChoices": [],
+      "shots": [
+        {
+          "aod": false,
+          "warnings": [
+            "系统字体使用网页替代字形；不代表设备字体或真机效果。"
+          ]
+        },
+        {
+          "aod": true,
+          "warnings": [
+            "系统字体使用网页替代字形；不代表设备字体或真机效果。"
+          ]
+        }
+      ],
+      "scope": "Browser design and fixed values only; not native source semantics, real history, SDK lifecycle or hardware"
+    },
+    {
+      "descriptor": {
+        "id": "00000000-0000-4000-8000-000000000009",
+        "name": "Celestial",
+        "slug": "celestial"
+      },
+      "controlCount": 0,
+      "settingsEntry": false,
+      "perTheme": [
+        {
+          "theme": "default",
+          "layers": 10,
+          "sources": [
+            "battery"
+          ],
+          "aodClock": true,
+          "staticNumericText": [],
+          "errors": [],
+          "warnings": [
+            {
+              "layerId": "celestial_002",
+              "name": "天空",
+              "code": "SPECIAL_WIDGET_SCOPE",
+              "message": "“天空”使用专用绘制布局，本检查不对其内部字形、天文或日历内容作完整碰撞声明。"
+            },
+            {
+              "layerId": "celestial_003",
+              "name": "日月标记",
+              "code": "SPECIAL_WIDGET_SCOPE",
+              "message": "“日月标记”使用专用绘制布局，本检查不对其内部字形、天文或日历内容作完整碰撞声明。"
+            }
+          ],
+          "coverage": [
+            "当前/零/缺失/长值/负值/宽数字样例，亮屏与AOD分别检查；编辑器眼睛隐藏不代表不导出",
+            "普通及旋转文字使用同字体墨迹边界与SVG定位；位图使用真实图集布局",
+            "条件显隐按同一读数状态计算，绘制顺序用于凸轮廓的完整实心遮挡检查；凹轮廓只提示风险",
+            "图表检查演示标题/轴/标签；弧形文字及图片透明度不作完整碰撞保证",
+            "长值是有界压力样例，不证明所有实际取值、Garmin原生字体或真机户外可读性"
+          ]
+        }
+      ],
+      "sourceChoices": [],
+      "shots": [
+        {
+          "aod": false,
+          "warnings": [
+            "系统字体使用网页替代字形；不代表设备字体或真机效果。"
+          ]
+        },
+        {
+          "aod": true,
+          "warnings": [
+            "系统字体使用网页替代字形；不代表设备字体或真机效果。"
+          ]
+        }
+      ],
+      "scope": "Browser design and fixed values only; not native source semantics, real history, SDK lifecycle or hardware"
+    },
+    {
+      "descriptor": {
+        "id": "00000000-0000-4000-8000-000000000010",
+        "name": "BAWF",
+        "slug": "bawf"
+      },
+      "controlCount": 0,
+      "settingsEntry": false,
+      "perTheme": [
+        {
+          "theme": "default",
+          "layers": 18,
+          "sources": [
+            "battery"
+          ],
+          "aodClock": true,
+          "staticNumericText": [
+            {
+              "id": "bawf_002",
+              "text": "1"
+            },
+            {
+              "id": "bawf_003",
+              "text": "2"
+            },
+            {
+              "id": "bawf_004",
+              "text": "3"
+            },
+            {
+              "id": "bawf_005",
+              "text": "4"
+            },
+            {
+              "id": "bawf_006",
+              "text": "5"
+            },
+            {
+              "id": "bawf_007",
+              "text": "6"
+            },
+            {
+              "id": "bawf_008",
+              "text": "7"
+            },
+            {
+              "id": "bawf_009",
+              "text": "8"
+            },
+            {
+              "id": "bawf_010",
+              "text": "9"
+            },
+            {
+              "id": "bawf_011",
+              "text": "10"
+            },
+            {
+              "id": "bawf_012",
+              "text": "11"
+            },
+            {
+              "id": "bawf_013",
+              "text": "12"
+            }
+          ],
+          "errors": [],
+          "warnings": [],
+          "coverage": [
+            "当前/零/缺失/长值/负值/宽数字样例，亮屏与AOD分别检查；编辑器眼睛隐藏不代表不导出",
+            "普通及旋转文字使用同字体墨迹边界与SVG定位；位图使用真实图集布局",
+            "条件显隐按同一读数状态计算，绘制顺序用于凸轮廓的完整实心遮挡检查；凹轮廓只提示风险",
+            "图表检查演示标题/轴/标签；弧形文字及图片透明度不作完整碰撞保证",
+            "长值是有界压力样例，不证明所有实际取值、Garmin原生字体或真机户外可读性"
+          ]
+        }
+      ],
+      "sourceChoices": [],
+      "shots": [
+        {
+          "aod": false,
+          "warnings": [
+            "系统字体使用网页替代字形；不代表设备字体或真机效果。"
+          ]
+        },
+        {
+          "aod": true,
+          "warnings": [
+            "系统字体使用网页替代字形；不代表设备字体或真机效果。"
+          ]
+        }
+      ],
+      "scope": "Browser design and fixed values only; not native source semantics, real history, SDK lifecycle or hardware"
+    },
+    {
+      "descriptor": {
+        "id": "00000000-0000-4000-8000-000000000011",
+        "name": "PulseManiac",
+        "slug": "pulsemaniac"
+      },
+      "controlCount": 0,
+      "settingsEntry": false,
+      "perTheme": [
+        {
+          "theme": "default",
+          "layers": 22,
+          "sources": [
+            "heartRate",
+            "battery",
+            "steps"
+          ],
+          "aodClock": true,
+          "staticNumericText": [],
+          "errors": [],
+          "warnings": [
+            {
+              "layerId": "pulse-layer-7",
+              "name": "静息态胸口心率",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "current",
+              "aod": false
+            },
+            {
+              "layerId": "pulse-layer-18",
+              "name": "顶部数据1（默认电量）",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "current",
+              "aod": false
+            },
+            {
+              "layerId": "pulse-layer-19",
+              "name": "顶部数据2（默认步数）",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "current",
+              "aod": false
+            },
+            {
+              "layerId": "pulse-layer-20",
+              "name": "人物下方日期",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "current",
+              "aod": false
+            },
+            {
+              "layerId": "pulse-layer-21",
+              "name": "底部时间",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "current",
+              "aod": false
+            },
+            {
+              "layerId": "pulse-layer-7",
+              "name": "静息态胸口心率",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "current",
+              "aod": true
+            },
+            {
+              "layerId": "pulse-layer-7",
+              "name": "静息态胸口心率",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "zero",
+              "aod": false
+            },
+            {
+              "layerId": "pulse-layer-18",
+              "name": "顶部数据1（默认电量）",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "zero",
+              "aod": false
+            },
+            {
+              "layerId": "pulse-layer-19",
+              "name": "顶部数据2（默认步数）",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "zero",
+              "aod": false
+            },
+            {
+              "layerId": "pulse-layer-20",
+              "name": "人物下方日期",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "zero",
+              "aod": false
+            },
+            {
+              "layerId": "pulse-layer-21",
+              "name": "底部时间",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "zero",
+              "aod": false
+            },
+            {
+              "layerId": "pulse-layer-7",
+              "name": "静息态胸口心率",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "zero",
+              "aod": true
+            },
+            {
+              "layerId": "pulse-layer-7",
+              "name": "静息态胸口心率",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "missing",
+              "aod": false
+            },
+            {
+              "layerId": "pulse-layer-18",
+              "name": "顶部数据1（默认电量）",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "missing",
+              "aod": false
+            },
+            {
+              "layerId": "pulse-layer-19",
+              "name": "顶部数据2（默认步数）",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "missing",
+              "aod": false
+            },
+            {
+              "layerId": "pulse-layer-20",
+              "name": "人物下方日期",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "missing",
+              "aod": false
+            },
+            {
+              "layerId": "pulse-layer-21",
+              "name": "底部时间",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "missing",
+              "aod": false
+            },
+            {
+              "layerId": "pulse-layer-7",
+              "name": "静息态胸口心率",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "missing",
+              "aod": true
+            },
+            {
+              "layerId": "pulse-layer-13",
+              "name": "彻底疯狂态胸口心率",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "pulse-layer-14",
+              "name": "疯狂装饰 彻",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "pulse-layer-15",
+              "name": "疯狂装饰 底",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "pulse-layer-16",
+              "name": "疯狂装饰 疯",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "pulse-layer-17",
+              "name": "疯狂装饰 狂",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "pulse-layer-18",
+              "name": "顶部数据1（默认电量）",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "pulse-layer-19",
+              "name": "顶部数据2（默认步数）",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "pulse-layer-20",
+              "name": "人物下方日期",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "pulse-layer-21",
+              "name": "底部时间",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "pulse-layer-7",
+              "name": "静息态胸口心率",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": true
+            },
+            {
+              "layerId": "pulse-layer-7",
+              "name": "静息态胸口心率",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "negative",
+              "aod": false
+            },
+            {
+              "layerId": "pulse-layer-18",
+              "name": "顶部数据1（默认电量）",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "negative",
+              "aod": false
+            },
+            {
+              "layerId": "pulse-layer-19",
+              "name": "顶部数据2（默认步数）",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "negative",
+              "aod": false
+            },
+            {
+              "layerId": "pulse-layer-20",
+              "name": "人物下方日期",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "negative",
+              "aod": false
+            },
+            {
+              "layerId": "pulse-layer-21",
+              "name": "底部时间",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "negative",
+              "aod": false
+            },
+            {
+              "layerId": "pulse-layer-7",
+              "name": "静息态胸口心率",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "negative",
+              "aod": true
+            },
+            {
+              "layerId": "pulse-layer-7",
+              "name": "静息态胸口心率",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "timeWide",
+              "aod": false
+            },
+            {
+              "layerId": "pulse-layer-18",
+              "name": "顶部数据1（默认电量）",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "timeWide",
+              "aod": false
+            },
+            {
+              "layerId": "pulse-layer-19",
+              "name": "顶部数据2（默认步数）",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "timeWide",
+              "aod": false
+            },
+            {
+              "layerId": "pulse-layer-20",
+              "name": "人物下方日期",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "timeWide",
+              "aod": false
+            },
+            {
+              "layerId": "pulse-layer-21",
+              "name": "底部时间",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "timeWide",
+              "aod": false
+            },
+            {
+              "layerId": "pulse-layer-7",
+              "name": "静息态胸口心率",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "timeWide",
+              "aod": true
+            }
+          ],
+          "coverage": [
+            "当前/零/缺失/长值/负值/宽数字样例，亮屏与AOD分别检查；编辑器眼睛隐藏不代表不导出",
+            "普通及旋转文字使用同字体墨迹边界与SVG定位；位图使用真实图集布局",
+            "条件显隐按同一读数状态计算，绘制顺序用于凸轮廓的完整实心遮挡检查；凹轮廓只提示风险",
+            "图表检查演示标题/轴/标签；弧形文字及图片透明度不作完整碰撞保证",
+            "长值是有界压力样例，不证明所有实际取值、Garmin原生字体或真机户外可读性"
+          ]
+        }
+      ],
+      "sourceChoices": [],
+      "pulse": [
+        {
+          "hr": null,
+          "active": [
+            "pulse-layer-2"
+          ],
+          "aod": [
+            "pulse-layer-2"
+          ]
+        },
+        {
+          "hr": 0,
+          "active": [
+            "pulse-layer-2"
+          ],
+          "aod": [
+            "pulse-layer-2"
+          ]
+        },
+        {
+          "hr": 99,
+          "active": [
+            "pulse-layer-2"
+          ],
+          "aod": [
+            "pulse-layer-2"
+          ]
+        },
+        {
+          "hr": 100,
+          "active": [
+            "pulse-layer-3"
+          ],
+          "aod": [
+            "pulse-layer-2"
+          ]
+        },
+        {
+          "hr": 119,
+          "active": [
+            "pulse-layer-3"
+          ],
+          "aod": [
+            "pulse-layer-2"
+          ]
+        },
+        {
+          "hr": 120,
+          "active": [
+            "pulse-layer-4"
+          ],
+          "aod": [
+            "pulse-layer-2"
+          ]
+        },
+        {
+          "hr": 140,
+          "active": [
+            "pulse-layer-4"
+          ],
+          "aod": [
+            "pulse-layer-2"
+          ]
+        },
+        {
+          "hr": 141,
+          "active": [
+            "pulse-layer-5"
+          ],
+          "aod": [
+            "pulse-layer-2"
+          ]
+        },
+        {
+          "hr": 160,
+          "active": [
+            "pulse-layer-5"
+          ],
+          "aod": [
+            "pulse-layer-2"
+          ]
+        }
+      ],
+      "shots": [
+        {
+          "aod": false,
+          "warnings": []
+        },
+        {
+          "aod": true,
+          "warnings": []
+        }
+      ],
+      "scope": "Browser design and fixed values only; not native source semantics, real history, SDK lifecycle or hardware"
+    },
+    {
+      "descriptor": {
+        "id": "00000000-0000-4000-8000-000000000012",
+        "name": "SONAR",
+        "slug": "sonar"
+      },
+      "controlCount": 12,
+      "settingsEntry": false,
+      "perTheme": [
+        {
+          "theme": "default",
+          "layers": 18,
+          "sources": [
+            "steps",
+            "heartRate",
+            "battery"
+          ],
+          "aodClock": true,
+          "staticNumericText": [],
+          "errors": [],
+          "warnings": [
+            {
+              "layerId": "sonar_date",
+              "name": "日期",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "current",
+              "aod": false
+            },
+            {
+              "layerId": "sonar_steps_value",
+              "name": "右侧数据数值",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "current",
+              "aod": false
+            },
+            {
+              "layerId": "sonar_steps_label",
+              "name": "右侧数据标签",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "current",
+              "aod": false
+            },
+            {
+              "layerId": "sonar_heart_rate",
+              "name": "心率数值",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "current",
+              "aod": false
+            },
+            {
+              "layerId": "sonar_heart_rate_unit",
+              "name": "心率单位",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "current",
+              "aod": false
+            },
+            {
+              "layerId": "sonar_battery_value",
+              "name": "电量数值",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "current",
+              "aod": false
+            },
+            {
+              "layerId": "sonar_digital_time",
+              "name": "数字时分",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "current",
+              "aod": false
+            },
+            {
+              "layerId": "sonar_digital_second",
+              "name": "数字秒",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "current",
+              "aod": false
+            },
+            {
+              "layerId": "sonar_digital_time",
+              "name": "数字时分",
+              "code": "TIME_HIERARCHY",
+              "message": "主要时间小于部分数据字号，请检查时间的视觉优先级。",
+              "scenario": "current",
+              "aod": false
+            },
+            {
+              "layerId": "sonar_heart_rate_unit",
+              "name": "心率单位",
+              "code": "LOW_CONTRAST",
+              "message": "“心率单位”对已知底色的估算对比度约2.39，请检查颜色与实际屏幕。",
+              "scenario": "current",
+              "aod": true
+            },
+            {
+              "layerId": "sonar_battery_label",
+              "name": "电量标签",
+              "code": "LOW_CONTRAST",
+              "message": "“电量标签”对已知底色的估算对比度约2.39，请检查颜色与实际屏幕。",
+              "scenario": "current",
+              "aod": true
+            },
+            {
+              "layerId": "sonar_date",
+              "name": "日期",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "zero",
+              "aod": false
+            },
+            {
+              "layerId": "sonar_steps_value",
+              "name": "右侧数据数值",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "zero",
+              "aod": false
+            },
+            {
+              "layerId": "sonar_steps_label",
+              "name": "右侧数据标签",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "zero",
+              "aod": false
+            },
+            {
+              "layerId": "sonar_heart_rate",
+              "name": "心率数值",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "zero",
+              "aod": false
+            },
+            {
+              "layerId": "sonar_heart_rate_unit",
+              "name": "心率单位",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "zero",
+              "aod": false
+            },
+            {
+              "layerId": "sonar_battery_value",
+              "name": "电量数值",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "zero",
+              "aod": false
+            },
+            {
+              "layerId": "sonar_digital_time",
+              "name": "数字时分",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "zero",
+              "aod": false
+            },
+            {
+              "layerId": "sonar_digital_second",
+              "name": "数字秒",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "zero",
+              "aod": false
+            },
+            {
+              "layerId": "sonar_digital_time",
+              "name": "数字时分",
+              "code": "TIME_HIERARCHY",
+              "message": "主要时间小于部分数据字号，请检查时间的视觉优先级。",
+              "scenario": "zero",
+              "aod": false
+            },
+            {
+              "layerId": "sonar_heart_rate_unit",
+              "name": "心率单位",
+              "code": "LOW_CONTRAST",
+              "message": "“心率单位”对已知底色的估算对比度约2.39，请检查颜色与实际屏幕。",
+              "scenario": "zero",
+              "aod": true
+            },
+            {
+              "layerId": "sonar_battery_label",
+              "name": "电量标签",
+              "code": "LOW_CONTRAST",
+              "message": "“电量标签”对已知底色的估算对比度约2.39，请检查颜色与实际屏幕。",
+              "scenario": "zero",
+              "aod": true
+            },
+            {
+              "layerId": "sonar_date",
+              "name": "日期",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "missing",
+              "aod": false
+            },
+            {
+              "layerId": "sonar_steps_value",
+              "name": "右侧数据数值",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "missing",
+              "aod": false
+            },
+            {
+              "layerId": "sonar_steps_label",
+              "name": "右侧数据标签",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "missing",
+              "aod": false
+            },
+            {
+              "layerId": "sonar_heart_rate",
+              "name": "心率数值",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "missing",
+              "aod": false
+            },
+            {
+              "layerId": "sonar_heart_rate_unit",
+              "name": "心率单位",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "missing",
+              "aod": false
+            },
+            {
+              "layerId": "sonar_battery_value",
+              "name": "电量数值",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "missing",
+              "aod": false
+            },
+            {
+              "layerId": "sonar_digital_time",
+              "name": "数字时分",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "missing",
+              "aod": false
+            },
+            {
+              "layerId": "sonar_digital_second",
+              "name": "数字秒",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "missing",
+              "aod": false
+            },
+            {
+              "layerId": "sonar_digital_time",
+              "name": "数字时分",
+              "code": "TIME_HIERARCHY",
+              "message": "主要时间小于部分数据字号，请检查时间的视觉优先级。",
+              "scenario": "missing",
+              "aod": false
+            },
+            {
+              "layerId": "sonar_heart_rate_unit",
+              "name": "心率单位",
+              "code": "LOW_CONTRAST",
+              "message": "“心率单位”对已知底色的估算对比度约2.39，请检查颜色与实际屏幕。",
+              "scenario": "missing",
+              "aod": true
+            },
+            {
+              "layerId": "sonar_battery_label",
+              "name": "电量标签",
+              "code": "LOW_CONTRAST",
+              "message": "“电量标签”对已知底色的估算对比度约2.39，请检查颜色与实际屏幕。",
+              "scenario": "missing",
+              "aod": true
+            },
+            {
+              "layerId": "sonar_date",
+              "name": "日期",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "sonar_steps_value",
+              "name": "右侧数据数值",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "sonar_steps_label",
+              "name": "右侧数据标签",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "sonar_heart_rate",
+              "name": "心率数值",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "sonar_heart_rate_unit",
+              "name": "心率单位",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "sonar_battery_value",
+              "name": "电量数值",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "sonar_digital_time",
+              "name": "数字时分",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "sonar_digital_second",
+              "name": "数字秒",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "sonar_digital_time",
+              "name": "数字时分",
+              "code": "TIME_HIERARCHY",
+              "message": "主要时间小于部分数据字号，请检查时间的视觉优先级。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "sonar_heart_rate_unit",
+              "name": "心率单位",
+              "code": "LOW_CONTRAST",
+              "message": "“心率单位”对已知底色的估算对比度约2.39，请检查颜色与实际屏幕。",
+              "scenario": "long",
+              "aod": true
+            },
+            {
+              "layerId": "sonar_battery_label",
+              "name": "电量标签",
+              "code": "LOW_CONTRAST",
+              "message": "“电量标签”对已知底色的估算对比度约2.39，请检查颜色与实际屏幕。",
+              "scenario": "long",
+              "aod": true
+            },
+            {
+              "layerId": "sonar_date",
+              "name": "日期",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "negative",
+              "aod": false
+            },
+            {
+              "layerId": "sonar_steps_value",
+              "name": "右侧数据数值",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "negative",
+              "aod": false
+            },
+            {
+              "layerId": "sonar_steps_label",
+              "name": "右侧数据标签",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "negative",
+              "aod": false
+            },
+            {
+              "layerId": "sonar_heart_rate",
+              "name": "心率数值",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "negative",
+              "aod": false
+            },
+            {
+              "layerId": "sonar_heart_rate_unit",
+              "name": "心率单位",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "negative",
+              "aod": false
+            },
+            {
+              "layerId": "sonar_battery_value",
+              "name": "电量数值",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "negative",
+              "aod": false
+            },
+            {
+              "layerId": "sonar_digital_time",
+              "name": "数字时分",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "negative",
+              "aod": false
+            },
+            {
+              "layerId": "sonar_digital_second",
+              "name": "数字秒",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "negative",
+              "aod": false
+            },
+            {
+              "layerId": "sonar_digital_time",
+              "name": "数字时分",
+              "code": "TIME_HIERARCHY",
+              "message": "主要时间小于部分数据字号，请检查时间的视觉优先级。",
+              "scenario": "negative",
+              "aod": false
+            },
+            {
+              "layerId": "sonar_heart_rate_unit",
+              "name": "心率单位",
+              "code": "LOW_CONTRAST",
+              "message": "“心率单位”对已知底色的估算对比度约2.39，请检查颜色与实际屏幕。",
+              "scenario": "negative",
+              "aod": true
+            },
+            {
+              "layerId": "sonar_battery_label",
+              "name": "电量标签",
+              "code": "LOW_CONTRAST",
+              "message": "“电量标签”对已知底色的估算对比度约2.39，请检查颜色与实际屏幕。",
+              "scenario": "negative",
+              "aod": true
+            },
+            {
+              "layerId": "sonar_date",
+              "name": "日期",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "timeWide",
+              "aod": false
+            },
+            {
+              "layerId": "sonar_steps_value",
+              "name": "右侧数据数值",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "timeWide",
+              "aod": false
+            },
+            {
+              "layerId": "sonar_steps_label",
+              "name": "右侧数据标签",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "timeWide",
+              "aod": false
+            },
+            {
+              "layerId": "sonar_heart_rate",
+              "name": "心率数值",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "timeWide",
+              "aod": false
+            },
+            {
+              "layerId": "sonar_heart_rate_unit",
+              "name": "心率单位",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "timeWide",
+              "aod": false
+            },
+            {
+              "layerId": "sonar_battery_value",
+              "name": "电量数值",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "timeWide",
+              "aod": false
+            },
+            {
+              "layerId": "sonar_digital_time",
+              "name": "数字时分",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "timeWide",
+              "aod": false
+            },
+            {
+              "layerId": "sonar_digital_second",
+              "name": "数字秒",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "timeWide",
+              "aod": false
+            },
+            {
+              "layerId": "sonar_digital_time",
+              "name": "数字时分",
+              "code": "TIME_HIERARCHY",
+              "message": "主要时间小于部分数据字号，请检查时间的视觉优先级。",
+              "scenario": "timeWide",
+              "aod": false
+            },
+            {
+              "layerId": "sonar_heart_rate_unit",
+              "name": "心率单位",
+              "code": "LOW_CONTRAST",
+              "message": "“心率单位”对已知底色的估算对比度约2.39，请检查颜色与实际屏幕。",
+              "scenario": "timeWide",
+              "aod": true
+            },
+            {
+              "layerId": "sonar_battery_label",
+              "name": "电量标签",
+              "code": "LOW_CONTRAST",
+              "message": "“电量标签”对已知底色的估算对比度约2.39，请检查颜色与实际屏幕。",
+              "scenario": "timeWide",
+              "aod": true
+            }
+          ],
+          "coverage": [
+            "当前/零/缺失/长值/负值/宽数字样例，亮屏与AOD分别检查；编辑器眼睛隐藏不代表不导出",
+            "普通及旋转文字使用同字体墨迹边界与SVG定位；位图使用真实图集布局",
+            "条件显隐按同一读数状态计算，绘制顺序用于凸轮廓的完整实心遮挡检查；凹轮廓只提示风险",
+            "图表检查演示标题/轴/标签；弧形文字及图片透明度不作完整碰撞保证",
+            "长值是有界压力样例，不证明所有实际取值、Garmin原生字体或真机户外可读性"
+          ]
+        }
+      ],
+      "sourceChoices": [
+        {
+          "id": "right-slot-source",
+          "source": "steps",
+          "ok": true,
+          "mismatched": []
+        },
+        {
+          "id": "right-slot-source",
+          "source": "calories",
+          "ok": true,
+          "mismatched": []
+        },
+        {
+          "id": "right-slot-source",
+          "source": "distance",
+          "ok": true,
+          "mismatched": []
+        }
+      ],
+      "shots": [
+        {
+          "aod": false,
+          "warnings": []
+        },
+        {
+          "aod": true,
+          "warnings": []
+        }
+      ],
+      "scope": "Browser design and fixed values only; not native source semantics, real history, SDK lifecycle or hardware"
+    },
+    {
+      "descriptor": {
+        "id": "00000000-0000-4000-8000-000000000454",
+        "name": "trail",
+        "slug": "trail"
+      },
+      "controlCount": 37,
+      "settingsEntry": true,
+      "perTheme": [
+        {
+          "theme": "apex",
+          "layers": 43,
+          "sources": [
+            "battery",
+            "heartRate",
+            "steps",
+            "calories",
+            "distance"
+          ],
+          "aodClock": true,
+          "staticNumericText": [],
+          "errors": [],
+          "warnings": [
+            {
+              "layerId": "apex_date_main",
+              "name": "apex · Date",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "current",
+              "aod": false
+            },
+            {
+              "layerId": "apex_label_apex_tl",
+              "name": "apex · heartRate label",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "current",
+              "aod": false
+            },
+            {
+              "layerId": "apex_label_apex_tr",
+              "name": "apex · steps label",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "current",
+              "aod": false
+            },
+            {
+              "layerId": "apex_label_apex_bl",
+              "name": "apex · calories label",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "current",
+              "aod": false
+            },
+            {
+              "layerId": "apex_label_apex_br",
+              "name": "apex · distance label",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "current",
+              "aod": false
+            },
+            {
+              "layerId": "apex_value_apex_tl",
+              "name": "apex · heartRate value",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "current",
+              "aod": false
+            },
+            {
+              "layerId": "apex_value_apex_tr",
+              "name": "apex · steps value",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "current",
+              "aod": false
+            },
+            {
+              "layerId": "apex_value_apex_bl",
+              "name": "apex · calories value",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "current",
+              "aod": false
+            },
+            {
+              "layerId": "apex_value_apex_br",
+              "name": "apex · distance value",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "current",
+              "aod": false
+            },
+            {
+              "layerId": "apex_battery_value",
+              "name": "apex · Battery percent",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "current",
+              "aod": false
+            },
+            {
+              "layerId": "apex_time_main",
+              "name": "apex · Main time",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "current",
+              "aod": false
+            },
+            {
+              "layerId": "apex_seconds",
+              "name": "apex · Seconds",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "current",
+              "aod": false
+            },
+            {
+              "layerId": "apex_date_main",
+              "name": "apex · Date",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "zero",
+              "aod": false
+            },
+            {
+              "layerId": "apex_label_apex_tl",
+              "name": "apex · heartRate label",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "zero",
+              "aod": false
+            },
+            {
+              "layerId": "apex_label_apex_tr",
+              "name": "apex · steps label",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "zero",
+              "aod": false
+            },
+            {
+              "layerId": "apex_label_apex_bl",
+              "name": "apex · calories label",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "zero",
+              "aod": false
+            },
+            {
+              "layerId": "apex_label_apex_br",
+              "name": "apex · distance label",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "zero",
+              "aod": false
+            },
+            {
+              "layerId": "apex_value_apex_tl",
+              "name": "apex · heartRate value",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "zero",
+              "aod": false
+            },
+            {
+              "layerId": "apex_value_apex_tr",
+              "name": "apex · steps value",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "zero",
+              "aod": false
+            },
+            {
+              "layerId": "apex_value_apex_bl",
+              "name": "apex · calories value",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "zero",
+              "aod": false
+            },
+            {
+              "layerId": "apex_value_apex_br",
+              "name": "apex · distance value",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "zero",
+              "aod": false
+            },
+            {
+              "layerId": "apex_battery_value",
+              "name": "apex · Battery percent",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "zero",
+              "aod": false
+            },
+            {
+              "layerId": "apex_time_main",
+              "name": "apex · Main time",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "zero",
+              "aod": false
+            },
+            {
+              "layerId": "apex_seconds",
+              "name": "apex · Seconds",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "zero",
+              "aod": false
+            },
+            {
+              "layerId": "apex_date_main",
+              "name": "apex · Date",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "missing",
+              "aod": false
+            },
+            {
+              "layerId": "apex_label_apex_tl",
+              "name": "apex · heartRate label",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "missing",
+              "aod": false
+            },
+            {
+              "layerId": "apex_label_apex_tr",
+              "name": "apex · steps label",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "missing",
+              "aod": false
+            },
+            {
+              "layerId": "apex_label_apex_bl",
+              "name": "apex · calories label",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "missing",
+              "aod": false
+            },
+            {
+              "layerId": "apex_label_apex_br",
+              "name": "apex · distance label",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "missing",
+              "aod": false
+            },
+            {
+              "layerId": "apex_value_apex_tl",
+              "name": "apex · heartRate value",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "missing",
+              "aod": false
+            },
+            {
+              "layerId": "apex_value_apex_tr",
+              "name": "apex · steps value",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "missing",
+              "aod": false
+            },
+            {
+              "layerId": "apex_value_apex_bl",
+              "name": "apex · calories value",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "missing",
+              "aod": false
+            },
+            {
+              "layerId": "apex_value_apex_br",
+              "name": "apex · distance value",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "missing",
+              "aod": false
+            },
+            {
+              "layerId": "apex_battery_value",
+              "name": "apex · Battery percent",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "missing",
+              "aod": false
+            },
+            {
+              "layerId": "apex_time_main",
+              "name": "apex · Main time",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "missing",
+              "aod": false
+            },
+            {
+              "layerId": "apex_seconds",
+              "name": "apex · Seconds",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "missing",
+              "aod": false
+            },
+            {
+              "layerId": "apex_date_main",
+              "name": "apex · Date",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "apex_label_apex_tl",
+              "name": "apex · heartRate label",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "apex_label_apex_tr",
+              "name": "apex · steps label",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "apex_label_apex_bl",
+              "name": "apex · calories label",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "apex_label_apex_br",
+              "name": "apex · distance label",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "apex_value_apex_tl",
+              "name": "apex · heartRate value",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "apex_value_apex_tr",
+              "name": "apex · steps value",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "apex_value_apex_bl",
+              "name": "apex · calories value",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "apex_value_apex_br",
+              "name": "apex · distance value",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "apex_battery_value",
+              "name": "apex · Battery percent",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "apex_time_main",
+              "name": "apex · Main time",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "apex_seconds",
+              "name": "apex · Seconds",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "apex_date_main",
+              "name": "apex · Date",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "negative",
+              "aod": false
+            },
+            {
+              "layerId": "apex_label_apex_tl",
+              "name": "apex · heartRate label",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "negative",
+              "aod": false
+            },
+            {
+              "layerId": "apex_label_apex_tr",
+              "name": "apex · steps label",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "negative",
+              "aod": false
+            },
+            {
+              "layerId": "apex_label_apex_bl",
+              "name": "apex · calories label",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "negative",
+              "aod": false
+            },
+            {
+              "layerId": "apex_label_apex_br",
+              "name": "apex · distance label",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "negative",
+              "aod": false
+            },
+            {
+              "layerId": "apex_value_apex_tl",
+              "name": "apex · heartRate value",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "negative",
+              "aod": false
+            },
+            {
+              "layerId": "apex_value_apex_tr",
+              "name": "apex · steps value",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "negative",
+              "aod": false
+            },
+            {
+              "layerId": "apex_value_apex_bl",
+              "name": "apex · calories value",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "negative",
+              "aod": false
+            },
+            {
+              "layerId": "apex_value_apex_br",
+              "name": "apex · distance value",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "negative",
+              "aod": false
+            },
+            {
+              "layerId": "apex_battery_value",
+              "name": "apex · Battery percent",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "negative",
+              "aod": false
+            },
+            {
+              "layerId": "apex_time_main",
+              "name": "apex · Main time",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "negative",
+              "aod": false
+            },
+            {
+              "layerId": "apex_seconds",
+              "name": "apex · Seconds",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "negative",
+              "aod": false
+            },
+            {
+              "layerId": "apex_date_main",
+              "name": "apex · Date",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "timeWide",
+              "aod": false
+            },
+            {
+              "layerId": "apex_label_apex_tl",
+              "name": "apex · heartRate label",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "timeWide",
+              "aod": false
+            },
+            {
+              "layerId": "apex_label_apex_tr",
+              "name": "apex · steps label",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "timeWide",
+              "aod": false
+            },
+            {
+              "layerId": "apex_label_apex_bl",
+              "name": "apex · calories label",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "timeWide",
+              "aod": false
+            },
+            {
+              "layerId": "apex_label_apex_br",
+              "name": "apex · distance label",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "timeWide",
+              "aod": false
+            },
+            {
+              "layerId": "apex_value_apex_tl",
+              "name": "apex · heartRate value",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "timeWide",
+              "aod": false
+            },
+            {
+              "layerId": "apex_value_apex_tr",
+              "name": "apex · steps value",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "timeWide",
+              "aod": false
+            },
+            {
+              "layerId": "apex_value_apex_bl",
+              "name": "apex · calories value",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "timeWide",
+              "aod": false
+            },
+            {
+              "layerId": "apex_value_apex_br",
+              "name": "apex · distance value",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "timeWide",
+              "aod": false
+            },
+            {
+              "layerId": "apex_battery_value",
+              "name": "apex · Battery percent",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "timeWide",
+              "aod": false
+            },
+            {
+              "layerId": "apex_time_main",
+              "name": "apex · Main time",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "timeWide",
+              "aod": false
+            },
+            {
+              "layerId": "apex_seconds",
+              "name": "apex · Seconds",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "timeWide",
+              "aod": false
+            }
+          ],
+          "coverage": [
+            "当前/零/缺失/长值/负值/宽数字样例，亮屏与AOD分别检查；编辑器眼睛隐藏不代表不导出",
+            "普通及旋转文字使用同字体墨迹边界与SVG定位；位图使用真实图集布局",
+            "条件显隐按同一读数状态计算，绘制顺序用于凸轮廓的完整实心遮挡检查；凹轮廓只提示风险",
+            "图表检查演示标题/轴/标签；弧形文字及图片透明度不作完整碰撞保证",
+            "长值是有界压力样例，不证明所有实际取值、Garmin原生字体或真机户外可读性"
+          ]
+        },
+        {
+          "theme": "trail",
+          "layers": 45,
+          "sources": [
+            "battery",
+            "temperature",
+            "distance",
+            "heartRate",
+            "steps"
+          ],
+          "aodClock": true,
+          "staticNumericText": [],
+          "errors": [],
+          "warnings": [
+            {
+              "layerId": "trail_date_main",
+              "name": "trail · Date",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "current",
+              "aod": false
+            },
+            {
+              "layerId": "trail_label_trail_tl",
+              "name": "trail · temperature label",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "current",
+              "aod": false
+            },
+            {
+              "layerId": "trail_label_trail_tr",
+              "name": "trail · distance label",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "current",
+              "aod": false
+            },
+            {
+              "layerId": "trail_label_trail_bl",
+              "name": "trail · heartRate label",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "current",
+              "aod": false
+            },
+            {
+              "layerId": "trail_label_trail_br",
+              "name": "trail · steps label",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "current",
+              "aod": false
+            },
+            {
+              "layerId": "trail_value_trail_tl",
+              "name": "trail · temperature value",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "current",
+              "aod": false
+            },
+            {
+              "layerId": "trail_value_trail_tr",
+              "name": "trail · distance value",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "current",
+              "aod": false
+            },
+            {
+              "layerId": "trail_value_trail_bl",
+              "name": "trail · heartRate value",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "current",
+              "aod": false
+            },
+            {
+              "layerId": "trail_value_trail_br",
+              "name": "trail · steps value",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "current",
+              "aod": false
+            },
+            {
+              "layerId": "trail_battery_value",
+              "name": "trail · Battery percent",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "current",
+              "aod": false
+            },
+            {
+              "layerId": "trail_time_main",
+              "name": "trail · Main time",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "current",
+              "aod": false
+            },
+            {
+              "layerId": "trail_seconds",
+              "name": "trail · Seconds",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "current",
+              "aod": false
+            },
+            {
+              "layerId": "trail_date_main",
+              "name": "trail · Date",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "zero",
+              "aod": false
+            },
+            {
+              "layerId": "trail_label_trail_tl",
+              "name": "trail · temperature label",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "zero",
+              "aod": false
+            },
+            {
+              "layerId": "trail_label_trail_tr",
+              "name": "trail · distance label",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "zero",
+              "aod": false
+            },
+            {
+              "layerId": "trail_label_trail_bl",
+              "name": "trail · heartRate label",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "zero",
+              "aod": false
+            },
+            {
+              "layerId": "trail_label_trail_br",
+              "name": "trail · steps label",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "zero",
+              "aod": false
+            },
+            {
+              "layerId": "trail_value_trail_tl",
+              "name": "trail · temperature value",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "zero",
+              "aod": false
+            },
+            {
+              "layerId": "trail_value_trail_tr",
+              "name": "trail · distance value",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "zero",
+              "aod": false
+            },
+            {
+              "layerId": "trail_value_trail_bl",
+              "name": "trail · heartRate value",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "zero",
+              "aod": false
+            },
+            {
+              "layerId": "trail_value_trail_br",
+              "name": "trail · steps value",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "zero",
+              "aod": false
+            },
+            {
+              "layerId": "trail_battery_value",
+              "name": "trail · Battery percent",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "zero",
+              "aod": false
+            },
+            {
+              "layerId": "trail_time_main",
+              "name": "trail · Main time",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "zero",
+              "aod": false
+            },
+            {
+              "layerId": "trail_seconds",
+              "name": "trail · Seconds",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "zero",
+              "aod": false
+            },
+            {
+              "layerId": "trail_date_main",
+              "name": "trail · Date",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "missing",
+              "aod": false
+            },
+            {
+              "layerId": "trail_label_trail_tl",
+              "name": "trail · temperature label",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "missing",
+              "aod": false
+            },
+            {
+              "layerId": "trail_label_trail_tr",
+              "name": "trail · distance label",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "missing",
+              "aod": false
+            },
+            {
+              "layerId": "trail_label_trail_bl",
+              "name": "trail · heartRate label",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "missing",
+              "aod": false
+            },
+            {
+              "layerId": "trail_label_trail_br",
+              "name": "trail · steps label",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "missing",
+              "aod": false
+            },
+            {
+              "layerId": "trail_value_trail_tl",
+              "name": "trail · temperature value",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "missing",
+              "aod": false
+            },
+            {
+              "layerId": "trail_value_trail_tr",
+              "name": "trail · distance value",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "missing",
+              "aod": false
+            },
+            {
+              "layerId": "trail_value_trail_bl",
+              "name": "trail · heartRate value",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "missing",
+              "aod": false
+            },
+            {
+              "layerId": "trail_value_trail_br",
+              "name": "trail · steps value",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "missing",
+              "aod": false
+            },
+            {
+              "layerId": "trail_battery_value",
+              "name": "trail · Battery percent",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "missing",
+              "aod": false
+            },
+            {
+              "layerId": "trail_time_main",
+              "name": "trail · Main time",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "missing",
+              "aod": false
+            },
+            {
+              "layerId": "trail_seconds",
+              "name": "trail · Seconds",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "missing",
+              "aod": false
+            },
+            {
+              "layerId": "trail_date_main",
+              "name": "trail · Date",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "trail_label_trail_tl",
+              "name": "trail · temperature label",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "trail_label_trail_tr",
+              "name": "trail · distance label",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "trail_label_trail_bl",
+              "name": "trail · heartRate label",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "trail_label_trail_br",
+              "name": "trail · steps label",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "trail_value_trail_tl",
+              "name": "trail · temperature value",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "trail_value_trail_tr",
+              "name": "trail · distance value",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "trail_value_trail_bl",
+              "name": "trail · heartRate value",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "trail_value_trail_br",
+              "name": "trail · steps value",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "trail_battery_value",
+              "name": "trail · Battery percent",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "trail_time_main",
+              "name": "trail · Main time",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "trail_seconds",
+              "name": "trail · Seconds",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "trail_date_main",
+              "name": "trail · Date",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "negative",
+              "aod": false
+            },
+            {
+              "layerId": "trail_label_trail_tl",
+              "name": "trail · temperature label",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "negative",
+              "aod": false
+            },
+            {
+              "layerId": "trail_label_trail_tr",
+              "name": "trail · distance label",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "negative",
+              "aod": false
+            },
+            {
+              "layerId": "trail_label_trail_bl",
+              "name": "trail · heartRate label",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "negative",
+              "aod": false
+            },
+            {
+              "layerId": "trail_label_trail_br",
+              "name": "trail · steps label",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "negative",
+              "aod": false
+            },
+            {
+              "layerId": "trail_value_trail_tl",
+              "name": "trail · temperature value",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "negative",
+              "aod": false
+            },
+            {
+              "layerId": "trail_value_trail_tr",
+              "name": "trail · distance value",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "negative",
+              "aod": false
+            },
+            {
+              "layerId": "trail_value_trail_bl",
+              "name": "trail · heartRate value",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "negative",
+              "aod": false
+            },
+            {
+              "layerId": "trail_value_trail_br",
+              "name": "trail · steps value",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "negative",
+              "aod": false
+            },
+            {
+              "layerId": "trail_battery_value",
+              "name": "trail · Battery percent",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "negative",
+              "aod": false
+            },
+            {
+              "layerId": "trail_time_main",
+              "name": "trail · Main time",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "negative",
+              "aod": false
+            },
+            {
+              "layerId": "trail_seconds",
+              "name": "trail · Seconds",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "negative",
+              "aod": false
+            },
+            {
+              "layerId": "trail_date_main",
+              "name": "trail · Date",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "timeWide",
+              "aod": false
+            },
+            {
+              "layerId": "trail_label_trail_tl",
+              "name": "trail · temperature label",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "timeWide",
+              "aod": false
+            },
+            {
+              "layerId": "trail_label_trail_tr",
+              "name": "trail · distance label",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "timeWide",
+              "aod": false
+            },
+            {
+              "layerId": "trail_label_trail_bl",
+              "name": "trail · heartRate label",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "timeWide",
+              "aod": false
+            },
+            {
+              "layerId": "trail_label_trail_br",
+              "name": "trail · steps label",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "timeWide",
+              "aod": false
+            },
+            {
+              "layerId": "trail_value_trail_tl",
+              "name": "trail · temperature value",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "timeWide",
+              "aod": false
+            },
+            {
+              "layerId": "trail_value_trail_tr",
+              "name": "trail · distance value",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "timeWide",
+              "aod": false
+            },
+            {
+              "layerId": "trail_value_trail_bl",
+              "name": "trail · heartRate value",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "timeWide",
+              "aod": false
+            },
+            {
+              "layerId": "trail_value_trail_br",
+              "name": "trail · steps value",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "timeWide",
+              "aod": false
+            },
+            {
+              "layerId": "trail_battery_value",
+              "name": "trail · Battery percent",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "timeWide",
+              "aod": false
+            },
+            {
+              "layerId": "trail_time_main",
+              "name": "trail · Main time",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "timeWide",
+              "aod": false
+            },
+            {
+              "layerId": "trail_seconds",
+              "name": "trail · Seconds",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "timeWide",
+              "aod": false
+            }
+          ],
+          "coverage": [
+            "当前/零/缺失/长值/负值/宽数字样例，亮屏与AOD分别检查；编辑器眼睛隐藏不代表不导出",
+            "普通及旋转文字使用同字体墨迹边界与SVG定位；位图使用真实图集布局",
+            "条件显隐按同一读数状态计算，绘制顺序用于凸轮廓的完整实心遮挡检查；凹轮廓只提示风险",
+            "图表检查演示标题/轴/标签；弧形文字及图片透明度不作完整碰撞保证",
+            "长值是有界压力样例，不证明所有实际取值、Garmin原生字体或真机户外可读性"
+          ]
+        },
+        {
+          "theme": "vital",
+          "layers": 33,
+          "sources": [
+            "battery",
+            "steps",
+            "calories",
+            "heartRate"
+          ],
+          "aodClock": true,
+          "staticNumericText": [],
+          "errors": [],
+          "warnings": [
+            {
+              "layerId": "vital_date_main",
+              "name": "vital · Date",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "current",
+              "aod": false
+            },
+            {
+              "layerId": "vital_label_vital_bl",
+              "name": "vital · steps label",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "current",
+              "aod": false
+            },
+            {
+              "layerId": "vital_label_vital_br",
+              "name": "vital · calories label",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "current",
+              "aod": false
+            },
+            {
+              "layerId": "vital_value_vital_bl",
+              "name": "vital · steps value",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "current",
+              "aod": false
+            },
+            {
+              "layerId": "vital_value_vital_br",
+              "name": "vital · calories value",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "current",
+              "aod": false
+            },
+            {
+              "layerId": "vital_battery_value",
+              "name": "vital · Battery percent",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "current",
+              "aod": false
+            },
+            {
+              "layerId": "vital_heart_big",
+              "name": "vital · Heart rate hero",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "current",
+              "aod": false
+            },
+            {
+              "layerId": "vital_hr_unit",
+              "name": "vital · Heart rate unit",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "current",
+              "aod": false
+            },
+            {
+              "layerId": "vital_time_main",
+              "name": "vital · Main time",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "current",
+              "aod": false
+            },
+            {
+              "layerId": "vital_time_main",
+              "name": "vital · Main time",
+              "code": "TIME_HIERARCHY",
+              "message": "主要时间小于部分数据字号，请检查时间的视觉优先级。",
+              "scenario": "current",
+              "aod": false
+            },
+            {
+              "layerId": "vital_date_main",
+              "name": "vital · Date",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "zero",
+              "aod": false
+            },
+            {
+              "layerId": "vital_label_vital_bl",
+              "name": "vital · steps label",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "zero",
+              "aod": false
+            },
+            {
+              "layerId": "vital_label_vital_br",
+              "name": "vital · calories label",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "zero",
+              "aod": false
+            },
+            {
+              "layerId": "vital_value_vital_bl",
+              "name": "vital · steps value",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "zero",
+              "aod": false
+            },
+            {
+              "layerId": "vital_value_vital_br",
+              "name": "vital · calories value",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "zero",
+              "aod": false
+            },
+            {
+              "layerId": "vital_battery_value",
+              "name": "vital · Battery percent",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "zero",
+              "aod": false
+            },
+            {
+              "layerId": "vital_heart_big",
+              "name": "vital · Heart rate hero",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "zero",
+              "aod": false
+            },
+            {
+              "layerId": "vital_hr_unit",
+              "name": "vital · Heart rate unit",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "zero",
+              "aod": false
+            },
+            {
+              "layerId": "vital_time_main",
+              "name": "vital · Main time",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "zero",
+              "aod": false
+            },
+            {
+              "layerId": "vital_time_main",
+              "name": "vital · Main time",
+              "code": "TIME_HIERARCHY",
+              "message": "主要时间小于部分数据字号，请检查时间的视觉优先级。",
+              "scenario": "zero",
+              "aod": false
+            },
+            {
+              "layerId": "vital_date_main",
+              "name": "vital · Date",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "missing",
+              "aod": false
+            },
+            {
+              "layerId": "vital_label_vital_bl",
+              "name": "vital · steps label",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "missing",
+              "aod": false
+            },
+            {
+              "layerId": "vital_label_vital_br",
+              "name": "vital · calories label",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "missing",
+              "aod": false
+            },
+            {
+              "layerId": "vital_value_vital_bl",
+              "name": "vital · steps value",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "missing",
+              "aod": false
+            },
+            {
+              "layerId": "vital_value_vital_br",
+              "name": "vital · calories value",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "missing",
+              "aod": false
+            },
+            {
+              "layerId": "vital_battery_value",
+              "name": "vital · Battery percent",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "missing",
+              "aod": false
+            },
+            {
+              "layerId": "vital_heart_big",
+              "name": "vital · Heart rate hero",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "missing",
+              "aod": false
+            },
+            {
+              "layerId": "vital_hr_unit",
+              "name": "vital · Heart rate unit",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "missing",
+              "aod": false
+            },
+            {
+              "layerId": "vital_time_main",
+              "name": "vital · Main time",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "missing",
+              "aod": false
+            },
+            {
+              "layerId": "vital_time_main",
+              "name": "vital · Main time",
+              "code": "TIME_HIERARCHY",
+              "message": "主要时间小于部分数据字号，请检查时间的视觉优先级。",
+              "scenario": "missing",
+              "aod": false
+            },
+            {
+              "layerId": "vital_date_main",
+              "name": "vital · Date",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "vital_label_vital_bl",
+              "name": "vital · steps label",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "vital_label_vital_br",
+              "name": "vital · calories label",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "vital_value_vital_bl",
+              "name": "vital · steps value",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "vital_value_vital_br",
+              "name": "vital · calories value",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "vital_battery_value",
+              "name": "vital · Battery percent",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "vital_heart_big",
+              "name": "vital · Heart rate hero",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "vital_hr_unit",
+              "name": "vital · Heart rate unit",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "vital_time_main",
+              "name": "vital · Main time",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "vital_time_main",
+              "name": "vital · Main time",
+              "code": "TIME_HIERARCHY",
+              "message": "主要时间小于部分数据字号，请检查时间的视觉优先级。",
+              "scenario": "long",
+              "aod": false
+            },
+            {
+              "layerId": "vital_date_main",
+              "name": "vital · Date",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "negative",
+              "aod": false
+            },
+            {
+              "layerId": "vital_label_vital_bl",
+              "name": "vital · steps label",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "negative",
+              "aod": false
+            },
+            {
+              "layerId": "vital_label_vital_br",
+              "name": "vital · calories label",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "negative",
+              "aod": false
+            },
+            {
+              "layerId": "vital_value_vital_bl",
+              "name": "vital · steps value",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "negative",
+              "aod": false
+            },
+            {
+              "layerId": "vital_value_vital_br",
+              "name": "vital · calories value",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "negative",
+              "aod": false
+            },
+            {
+              "layerId": "vital_battery_value",
+              "name": "vital · Battery percent",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "negative",
+              "aod": false
+            },
+            {
+              "layerId": "vital_heart_big",
+              "name": "vital · Heart rate hero",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "negative",
+              "aod": false
+            },
+            {
+              "layerId": "vital_hr_unit",
+              "name": "vital · Heart rate unit",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "negative",
+              "aod": false
+            },
+            {
+              "layerId": "vital_time_main",
+              "name": "vital · Main time",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "negative",
+              "aod": false
+            },
+            {
+              "layerId": "vital_time_main",
+              "name": "vital · Main time",
+              "code": "TIME_HIERARCHY",
+              "message": "主要时间小于部分数据字号，请检查时间的视觉优先级。",
+              "scenario": "negative",
+              "aod": false
+            },
+            {
+              "layerId": "vital_date_main",
+              "name": "vital · Date",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "timeWide",
+              "aod": false
+            },
+            {
+              "layerId": "vital_label_vital_bl",
+              "name": "vital · steps label",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "timeWide",
+              "aod": false
+            },
+            {
+              "layerId": "vital_label_vital_br",
+              "name": "vital · calories label",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "timeWide",
+              "aod": false
+            },
+            {
+              "layerId": "vital_value_vital_bl",
+              "name": "vital · steps value",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "timeWide",
+              "aod": false
+            },
+            {
+              "layerId": "vital_value_vital_br",
+              "name": "vital · calories value",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "timeWide",
+              "aod": false
+            },
+            {
+              "layerId": "vital_battery_value",
+              "name": "vital · Battery percent",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "timeWide",
+              "aod": false
+            },
+            {
+              "layerId": "vital_heart_big",
+              "name": "vital · Heart rate hero",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "timeWide",
+              "aod": false
+            },
+            {
+              "layerId": "vital_hr_unit",
+              "name": "vital · Heart rate unit",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "timeWide",
+              "aod": false
+            },
+            {
+              "layerId": "vital_time_main",
+              "name": "vital · Main time",
+              "code": "IMAGE_CONTRAST_SCOPE",
+              "message": "文字下方存在图片、纹理或部分覆盖图形，纯色对比度不足以证明可读性。",
+              "scenario": "timeWide",
+              "aod": false
+            },
+            {
+              "layerId": "vital_time_main",
+              "name": "vital · Main time",
+              "code": "TIME_HIERARCHY",
+              "message": "主要时间小于部分数据字号，请检查时间的视觉优先级。",
+              "scenario": "timeWide",
+              "aod": false
+            }
+          ],
+          "coverage": [
+            "当前/零/缺失/长值/负值/宽数字样例，亮屏与AOD分别检查；编辑器眼睛隐藏不代表不导出",
+            "普通及旋转文字使用同字体墨迹边界与SVG定位；位图使用真实图集布局",
+            "条件显隐按同一读数状态计算，绘制顺序用于凸轮廓的完整实心遮挡检查；凹轮廓只提示风险",
+            "图表检查演示标题/轴/标签；弧形文字及图片透明度不作完整碰撞保证",
+            "长值是有界压力样例，不证明所有实际取值、Garmin原生字体或真机户外可读性"
+          ]
+        }
+      ],
+      "sourceChoices": [
+        {
+          "id": "apex-value-apex-tl",
+          "source": "heartRate",
+          "ok": true,
+          "mismatched": []
+        },
+        {
+          "id": "apex-value-apex-tl",
+          "source": "steps",
+          "ok": true,
+          "mismatched": []
+        },
+        {
+          "id": "apex-value-apex-tl",
+          "source": "calories",
+          "ok": true,
+          "mismatched": []
+        },
+        {
+          "id": "apex-value-apex-tl",
+          "source": "distance",
+          "ok": true,
+          "mismatched": []
+        },
+        {
+          "id": "apex-value-apex-tl",
+          "source": "battery",
+          "ok": true,
+          "mismatched": []
+        },
+        {
+          "id": "apex-value-apex-tl",
+          "source": "temperature",
+          "ok": true,
+          "mismatched": []
+        },
+        {
+          "id": "apex-value-apex-tr",
+          "source": "heartRate",
+          "ok": true,
+          "mismatched": []
+        },
+        {
+          "id": "apex-value-apex-tr",
+          "source": "steps",
+          "ok": true,
+          "mismatched": []
+        },
+        {
+          "id": "apex-value-apex-tr",
+          "source": "calories",
+          "ok": true,
+          "mismatched": []
+        },
+        {
+          "id": "apex-value-apex-tr",
+          "source": "distance",
+          "ok": true,
+          "mismatched": []
+        },
+        {
+          "id": "apex-value-apex-tr",
+          "source": "battery",
+          "ok": true,
+          "mismatched": []
+        },
+        {
+          "id": "apex-value-apex-tr",
+          "source": "temperature",
+          "ok": true,
+          "mismatched": []
+        },
+        {
+          "id": "apex-value-apex-bl",
+          "source": "heartRate",
+          "ok": true,
+          "mismatched": []
+        },
+        {
+          "id": "apex-value-apex-bl",
+          "source": "steps",
+          "ok": true,
+          "mismatched": []
+        },
+        {
+          "id": "apex-value-apex-bl",
+          "source": "calories",
+          "ok": true,
+          "mismatched": []
+        },
+        {
+          "id": "apex-value-apex-bl",
+          "source": "distance",
+          "ok": true,
+          "mismatched": []
+        },
+        {
+          "id": "apex-value-apex-bl",
+          "source": "battery",
+          "ok": true,
+          "mismatched": []
+        },
+        {
+          "id": "apex-value-apex-bl",
+          "source": "temperature",
+          "ok": true,
+          "mismatched": []
+        },
+        {
+          "id": "apex-value-apex-br",
+          "source": "heartRate",
+          "ok": true,
+          "mismatched": []
+        },
+        {
+          "id": "apex-value-apex-br",
+          "source": "steps",
+          "ok": true,
+          "mismatched": []
+        },
+        {
+          "id": "apex-value-apex-br",
+          "source": "calories",
+          "ok": true,
+          "mismatched": []
+        },
+        {
+          "id": "apex-value-apex-br",
+          "source": "distance",
+          "ok": true,
+          "mismatched": []
+        },
+        {
+          "id": "apex-value-apex-br",
+          "source": "battery",
+          "ok": true,
+          "mismatched": []
+        },
+        {
+          "id": "apex-value-apex-br",
+          "source": "temperature",
+          "ok": true,
+          "mismatched": []
+        },
+        {
+          "id": "trail-value-trail-tl",
+          "source": "heartRate",
+          "ok": true,
+          "mismatched": []
+        },
+        {
+          "id": "trail-value-trail-tl",
+          "source": "steps",
+          "ok": true,
+          "mismatched": []
+        },
+        {
+          "id": "trail-value-trail-tl",
+          "source": "calories",
+          "ok": true,
+          "mismatched": []
+        },
+        {
+          "id": "trail-value-trail-tl",
+          "source": "distance",
+          "ok": true,
+          "mismatched": []
+        },
+        {
+          "id": "trail-value-trail-tl",
+          "source": "battery",
+          "ok": true,
+          "mismatched": []
+        },
+        {
+          "id": "trail-value-trail-tl",
+          "source": "temperature",
+          "ok": true,
+          "mismatched": []
+        },
+        {
+          "id": "trail-value-trail-tr",
+          "source": "heartRate",
+          "ok": true,
+          "mismatched": []
+        },
+        {
+          "id": "trail-value-trail-tr",
+          "source": "steps",
+          "ok": true,
+          "mismatched": []
+        },
+        {
+          "id": "trail-value-trail-tr",
+          "source": "calories",
+          "ok": true,
+          "mismatched": []
+        },
+        {
+          "id": "trail-value-trail-tr",
+          "source": "distance",
+          "ok": true,
+          "mismatched": []
+        },
+        {
+          "id": "trail-value-trail-tr",
+          "source": "battery",
+          "ok": true,
+          "mismatched": []
+        },
+        {
+          "id": "trail-value-trail-tr",
+          "source": "temperature",
+          "ok": true,
+          "mismatched": []
+        },
+        {
+          "id": "trail-value-trail-bl",
+          "source": "heartRate",
+          "ok": true,
+          "mismatched": []
+        },
+        {
+          "id": "trail-value-trail-bl",
+          "source": "steps",
+          "ok": true,
+          "mismatched": []
+        },
+        {
+          "id": "trail-value-trail-bl",
+          "source": "calories",
+          "ok": true,
+          "mismatched": []
+        },
+        {
+          "id": "trail-value-trail-bl",
+          "source": "distance",
+          "ok": true,
+          "mismatched": []
+        },
+        {
+          "id": "trail-value-trail-bl",
+          "source": "battery",
+          "ok": true,
+          "mismatched": []
+        },
+        {
+          "id": "trail-value-trail-bl",
+          "source": "temperature",
+          "ok": true,
+          "mismatched": []
+        },
+        {
+          "id": "trail-value-trail-br",
+          "source": "heartRate",
+          "ok": true,
+          "mismatched": []
+        },
+        {
+          "id": "trail-value-trail-br",
+          "source": "steps",
+          "ok": true,
+          "mismatched": []
+        },
+        {
+          "id": "trail-value-trail-br",
+          "source": "calories",
+          "ok": true,
+          "mismatched": []
+        },
+        {
+          "id": "trail-value-trail-br",
+          "source": "distance",
+          "ok": true,
+          "mismatched": []
+        },
+        {
+          "id": "trail-value-trail-br",
+          "source": "battery",
+          "ok": true,
+          "mismatched": []
+        },
+        {
+          "id": "trail-value-trail-br",
+          "source": "temperature",
+          "ok": true,
+          "mismatched": []
+        },
+        {
+          "id": "vital-heart-big",
+          "source": "heartRate",
+          "ok": true,
+          "mismatched": []
+        },
+        {
+          "id": "vital-heart-big",
+          "source": "steps",
+          "ok": true,
+          "mismatched": []
+        },
+        {
+          "id": "vital-heart-big",
+          "source": "calories",
+          "ok": true,
+          "mismatched": []
+        },
+        {
+          "id": "vital-heart-big",
+          "source": "distance",
+          "ok": true,
+          "mismatched": []
+        },
+        {
+          "id": "vital-heart-big",
+          "source": "battery",
+          "ok": true,
+          "mismatched": []
+        },
+        {
+          "id": "vital-heart-big",
+          "source": "temperature",
+          "ok": true,
+          "mismatched": []
+        },
+        {
+          "id": "vital-value-vital-bl",
+          "source": "heartRate",
+          "ok": true,
+          "mismatched": []
+        },
+        {
+          "id": "vital-value-vital-bl",
+          "source": "steps",
+          "ok": true,
+          "mismatched": []
+        },
+        {
+          "id": "vital-value-vital-bl",
+          "source": "calories",
+          "ok": true,
+          "mismatched": []
+        },
+        {
+          "id": "vital-value-vital-bl",
+          "source": "distance",
+          "ok": true,
+          "mismatched": []
+        },
+        {
+          "id": "vital-value-vital-bl",
+          "source": "battery",
+          "ok": true,
+          "mismatched": []
+        },
+        {
+          "id": "vital-value-vital-bl",
+          "source": "temperature",
+          "ok": true,
+          "mismatched": []
+        },
+        {
+          "id": "vital-value-vital-br",
+          "source": "heartRate",
+          "ok": true,
+          "mismatched": []
+        },
+        {
+          "id": "vital-value-vital-br",
+          "source": "steps",
+          "ok": true,
+          "mismatched": []
+        },
+        {
+          "id": "vital-value-vital-br",
+          "source": "calories",
+          "ok": true,
+          "mismatched": []
+        },
+        {
+          "id": "vital-value-vital-br",
+          "source": "distance",
+          "ok": true,
+          "mismatched": []
+        },
+        {
+          "id": "vital-value-vital-br",
+          "source": "battery",
+          "ok": true,
+          "mismatched": []
+        },
+        {
+          "id": "vital-value-vital-br",
+          "source": "temperature",
+          "ok": true,
+          "mismatched": []
+        }
+      ],
+      "shots": [
+        {
+          "aod": false,
+          "warnings": []
+        },
+        {
+          "aod": true,
+          "warnings": []
+        }
+      ],
+      "scope": "Browser design and fixed values only; not native source semantics, real history, SDK lifecycle or hardware"
+    }
+  ],
+  "clientDate": "2026-11-29",
+  "frontendAsset": "/assets/index-Ba3e9yx4.js",
+  "frontendSha256": "f240e8f0e8a03ac932105823d2a9321cabf44feda89c436806e814cba9077dab"
+}

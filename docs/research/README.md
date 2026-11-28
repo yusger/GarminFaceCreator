@@ -59,3 +59,5 @@
 - [输出、预算和缓存验证](design-quality-validation.md)：113实际复用/恢复、并发预算、固定评测口径；真实付费评测待授权。
 
 - [独立trail手工续修](trail-manual-audit.md)：原失败根的字体/基线和Sleep状态修复，SDK/启动通过，视觉与配置仍待验。
+
+- [默认参考可读性与边界复核](reference-design-validation.md)：52项113回归、13参考/69来源选项、粉笔基线及两尺寸电量框像素保持。
