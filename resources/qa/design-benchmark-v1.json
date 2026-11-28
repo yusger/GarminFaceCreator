@@ -1,0 +1,738 @@
+{
+  "version": "gfc-design-benchmark-v1",
+  "paidExecutionAuthorized": false,
+  "minimumTrials": 30,
+  "maxRequestsPerTask": 3,
+  "maxInitialRequests": 30,
+  "maxExplicitRepairs": 60,
+  "maxTotalModelRequests": 90,
+  "cases": [
+    {
+      "id": "venu445mm-digital-0",
+      "origin": "controlled-request",
+      "choices": {
+        "name": "Benchmark1",
+        "layoutMode": "intent",
+        "target": "venu445mm",
+        "deviceSize": "45mm",
+        "style": "DIGITAL",
+        "date": true,
+        "dateLocale": "en",
+        "seconds": false,
+        "sources": [],
+        "instruction": "简洁清晰，时间突出，黑白配色，有太极阴阳鱼元素，保留独立可编辑的数据控件。",
+        "complexity": 3
+      },
+      "checks": [
+        "structure",
+        "complete-editable-design",
+        "six-states-and-aod",
+        "sdk",
+        "manual-visual"
+      ]
+    },
+    {
+      "id": "venu445mm-digital-1",
+      "origin": "controlled-request",
+      "choices": {
+        "name": "Benchmark2",
+        "layoutMode": "intent",
+        "target": "venu445mm",
+        "deviceSize": "45mm",
+        "style": "DIGITAL",
+        "date": true,
+        "dateLocale": "en",
+        "seconds": false,
+        "sources": [
+          "heartRate"
+        ],
+        "instruction": "简洁清晰，时间突出，黑白配色，有太极阴阳鱼元素，保留独立可编辑的数据控件。",
+        "complexity": 3
+      },
+      "checks": [
+        "structure",
+        "complete-editable-design",
+        "six-states-and-aod",
+        "sdk",
+        "manual-visual"
+      ]
+    },
+    {
+      "id": "venu445mm-digital-3",
+      "origin": "controlled-request",
+      "choices": {
+        "name": "Benchmark3",
+        "layoutMode": "intent",
+        "target": "venu445mm",
+        "deviceSize": "45mm",
+        "style": "DIGITAL",
+        "date": true,
+        "dateLocale": "en",
+        "seconds": false,
+        "sources": [
+          "heartRate",
+          "steps",
+          "battery"
+        ],
+        "instruction": "简洁清晰，时间突出，黑白配色，有太极阴阳鱼元素，保留独立可编辑的数据控件。",
+        "complexity": 3
+      },
+      "checks": [
+        "structure",
+        "complete-editable-design",
+        "six-states-and-aod",
+        "sdk",
+        "manual-visual"
+      ]
+    },
+    {
+      "id": "venu445mm-digital-5",
+      "origin": "controlled-request",
+      "choices": {
+        "name": "Benchmark4",
+        "layoutMode": "intent",
+        "target": "venu445mm",
+        "deviceSize": "45mm",
+        "style": "DIGITAL",
+        "date": true,
+        "dateLocale": "en",
+        "seconds": false,
+        "sources": [
+          "heartRate",
+          "steps",
+          "battery",
+          "calories",
+          "distance"
+        ],
+        "instruction": "简洁清晰，时间突出，黑白配色，有太极阴阳鱼元素，保留独立可编辑的数据控件。",
+        "complexity": 3
+      },
+      "checks": [
+        "structure",
+        "complete-editable-design",
+        "six-states-and-aod",
+        "sdk",
+        "manual-visual"
+      ]
+    },
+    {
+      "id": "venu445mm-analog-0",
+      "origin": "controlled-request",
+      "choices": {
+        "name": "Benchmark5",
+        "layoutMode": "intent",
+        "target": "venu445mm",
+        "deviceSize": "45mm",
+        "style": "ANALOG",
+        "date": true,
+        "dateLocale": "en",
+        "seconds": false,
+        "sources": [],
+        "instruction": "简洁清晰，时间突出，黑白配色，有太极阴阳鱼元素，保留独立可编辑的数据控件。",
+        "complexity": 3
+      },
+      "checks": [
+        "structure",
+        "complete-editable-design",
+        "six-states-and-aod",
+        "sdk",
+        "manual-visual"
+      ]
+    },
+    {
+      "id": "venu445mm-analog-1",
+      "origin": "controlled-request",
+      "choices": {
+        "name": "Benchmark6",
+        "layoutMode": "intent",
+        "target": "venu445mm",
+        "deviceSize": "45mm",
+        "style": "ANALOG",
+        "date": true,
+        "dateLocale": "en",
+        "seconds": false,
+        "sources": [
+          "heartRate"
+        ],
+        "instruction": "简洁清晰，时间突出，黑白配色，有太极阴阳鱼元素，保留独立可编辑的数据控件。",
+        "complexity": 3
+      },
+      "checks": [
+        "structure",
+        "complete-editable-design",
+        "six-states-and-aod",
+        "sdk",
+        "manual-visual"
+      ]
+    },
+    {
+      "id": "venu445mm-analog-3",
+      "origin": "controlled-request",
+      "choices": {
+        "name": "Benchmark7",
+        "layoutMode": "intent",
+        "target": "venu445mm",
+        "deviceSize": "45mm",
+        "style": "ANALOG",
+        "date": true,
+        "dateLocale": "en",
+        "seconds": false,
+        "sources": [
+          "heartRate",
+          "steps",
+          "battery"
+        ],
+        "instruction": "简洁清晰，时间突出，黑白配色，有太极阴阳鱼元素，保留独立可编辑的数据控件。",
+        "complexity": 3
+      },
+      "checks": [
+        "structure",
+        "complete-editable-design",
+        "six-states-and-aod",
+        "sdk",
+        "manual-visual"
+      ]
+    },
+    {
+      "id": "venu445mm-analog-5",
+      "origin": "controlled-request",
+      "choices": {
+        "name": "Benchmark8",
+        "layoutMode": "intent",
+        "target": "venu445mm",
+        "deviceSize": "45mm",
+        "style": "ANALOG",
+        "date": true,
+        "dateLocale": "en",
+        "seconds": false,
+        "sources": [
+          "heartRate",
+          "steps",
+          "battery",
+          "calories",
+          "distance"
+        ],
+        "instruction": "简洁清晰，时间突出，黑白配色，有太极阴阳鱼元素，保留独立可编辑的数据控件。",
+        "complexity": 3
+      },
+      "checks": [
+        "structure",
+        "complete-editable-design",
+        "six-states-and-aod",
+        "sdk",
+        "manual-visual"
+      ]
+    },
+    {
+      "id": "venu445mm-hybrid-0",
+      "origin": "controlled-request",
+      "choices": {
+        "name": "Benchmark9",
+        "layoutMode": "intent",
+        "target": "venu445mm",
+        "deviceSize": "45mm",
+        "style": "HYBRID",
+        "date": true,
+        "dateLocale": "en",
+        "seconds": false,
+        "sources": [],
+        "instruction": "简洁清晰，时间突出，黑白配色，有太极阴阳鱼元素，保留独立可编辑的数据控件。",
+        "complexity": 3
+      },
+      "checks": [
+        "structure",
+        "complete-editable-design",
+        "six-states-and-aod",
+        "sdk",
+        "manual-visual"
+      ]
+    },
+    {
+      "id": "venu445mm-hybrid-1",
+      "origin": "controlled-request",
+      "choices": {
+        "name": "Benchmark10",
+        "layoutMode": "intent",
+        "target": "venu445mm",
+        "deviceSize": "45mm",
+        "style": "HYBRID",
+        "date": true,
+        "dateLocale": "en",
+        "seconds": false,
+        "sources": [
+          "heartRate"
+        ],
+        "instruction": "简洁清晰，时间突出，黑白配色，有太极阴阳鱼元素，保留独立可编辑的数据控件。",
+        "complexity": 3
+      },
+      "checks": [
+        "structure",
+        "complete-editable-design",
+        "six-states-and-aod",
+        "sdk",
+        "manual-visual"
+      ]
+    },
+    {
+      "id": "venu445mm-hybrid-3",
+      "origin": "controlled-request",
+      "choices": {
+        "name": "Benchmark11",
+        "layoutMode": "intent",
+        "target": "venu445mm",
+        "deviceSize": "45mm",
+        "style": "HYBRID",
+        "date": true,
+        "dateLocale": "en",
+        "seconds": false,
+        "sources": [
+          "heartRate",
+          "steps",
+          "battery"
+        ],
+        "instruction": "简洁清晰，时间突出，黑白配色，有太极阴阳鱼元素，保留独立可编辑的数据控件。",
+        "complexity": 3
+      },
+      "checks": [
+        "structure",
+        "complete-editable-design",
+        "six-states-and-aod",
+        "sdk",
+        "manual-visual"
+      ]
+    },
+    {
+      "id": "venu445mm-hybrid-5",
+      "origin": "controlled-request",
+      "choices": {
+        "name": "Benchmark12",
+        "layoutMode": "intent",
+        "target": "venu445mm",
+        "deviceSize": "45mm",
+        "style": "HYBRID",
+        "date": true,
+        "dateLocale": "en",
+        "seconds": false,
+        "sources": [
+          "heartRate",
+          "steps",
+          "battery",
+          "calories",
+          "distance"
+        ],
+        "instruction": "简洁清晰，时间突出，黑白配色，有太极阴阳鱼元素，保留独立可编辑的数据控件。",
+        "complexity": 3
+      },
+      "checks": [
+        "structure",
+        "complete-editable-design",
+        "six-states-and-aod",
+        "sdk",
+        "manual-visual"
+      ]
+    },
+    {
+      "id": "venu441mm-digital-0",
+      "origin": "controlled-request",
+      "choices": {
+        "name": "Benchmark13",
+        "layoutMode": "intent",
+        "target": "venu441mm",
+        "deviceSize": "41mm",
+        "style": "DIGITAL",
+        "date": true,
+        "dateLocale": "en",
+        "seconds": false,
+        "sources": [],
+        "instruction": "简洁清晰，时间突出，黑白配色，有太极阴阳鱼元素，保留独立可编辑的数据控件。",
+        "complexity": 3
+      },
+      "checks": [
+        "structure",
+        "complete-editable-design",
+        "six-states-and-aod",
+        "sdk",
+        "manual-visual"
+      ]
+    },
+    {
+      "id": "venu441mm-digital-1",
+      "origin": "controlled-request",
+      "choices": {
+        "name": "Benchmark14",
+        "layoutMode": "intent",
+        "target": "venu441mm",
+        "deviceSize": "41mm",
+        "style": "DIGITAL",
+        "date": true,
+        "dateLocale": "en",
+        "seconds": false,
+        "sources": [
+          "heartRate"
+        ],
+        "instruction": "简洁清晰，时间突出，黑白配色，有太极阴阳鱼元素，保留独立可编辑的数据控件。",
+        "complexity": 3
+      },
+      "checks": [
+        "structure",
+        "complete-editable-design",
+        "six-states-and-aod",
+        "sdk",
+        "manual-visual"
+      ]
+    },
+    {
+      "id": "venu441mm-digital-3",
+      "origin": "controlled-request",
+      "choices": {
+        "name": "Benchmark15",
+        "layoutMode": "intent",
+        "target": "venu441mm",
+        "deviceSize": "41mm",
+        "style": "DIGITAL",
+        "date": true,
+        "dateLocale": "en",
+        "seconds": false,
+        "sources": [
+          "heartRate",
+          "steps",
+          "battery"
+        ],
+        "instruction": "简洁清晰，时间突出，黑白配色，有太极阴阳鱼元素，保留独立可编辑的数据控件。",
+        "complexity": 3
+      },
+      "checks": [
+        "structure",
+        "complete-editable-design",
+        "six-states-and-aod",
+        "sdk",
+        "manual-visual"
+      ]
+    },
+    {
+      "id": "venu441mm-digital-5",
+      "origin": "controlled-request",
+      "choices": {
+        "name": "Benchmark16",
+        "layoutMode": "intent",
+        "target": "venu441mm",
+        "deviceSize": "41mm",
+        "style": "DIGITAL",
+        "date": true,
+        "dateLocale": "en",
+        "seconds": false,
+        "sources": [
+          "heartRate",
+          "steps",
+          "battery",
+          "calories",
+          "distance"
+        ],
+        "instruction": "简洁清晰，时间突出，黑白配色，有太极阴阳鱼元素，保留独立可编辑的数据控件。",
+        "complexity": 3
+      },
+      "checks": [
+        "structure",
+        "complete-editable-design",
+        "six-states-and-aod",
+        "sdk",
+        "manual-visual"
+      ]
+    },
+    {
+      "id": "venu441mm-analog-0",
+      "origin": "controlled-request",
+      "choices": {
+        "name": "Benchmark17",
+        "layoutMode": "intent",
+        "target": "venu441mm",
+        "deviceSize": "41mm",
+        "style": "ANALOG",
+        "date": true,
+        "dateLocale": "en",
+        "seconds": false,
+        "sources": [],
+        "instruction": "简洁清晰，时间突出，黑白配色，有太极阴阳鱼元素，保留独立可编辑的数据控件。",
+        "complexity": 3
+      },
+      "checks": [
+        "structure",
+        "complete-editable-design",
+        "six-states-and-aod",
+        "sdk",
+        "manual-visual"
+      ]
+    },
+    {
+      "id": "venu441mm-analog-1",
+      "origin": "controlled-request",
+      "choices": {
+        "name": "Benchmark18",
+        "layoutMode": "intent",
+        "target": "venu441mm",
+        "deviceSize": "41mm",
+        "style": "ANALOG",
+        "date": true,
+        "dateLocale": "en",
+        "seconds": false,
+        "sources": [
+          "heartRate"
+        ],
+        "instruction": "简洁清晰，时间突出，黑白配色，有太极阴阳鱼元素，保留独立可编辑的数据控件。",
+        "complexity": 3
+      },
+      "checks": [
+        "structure",
+        "complete-editable-design",
+        "six-states-and-aod",
+        "sdk",
+        "manual-visual"
+      ]
+    },
+    {
+      "id": "venu441mm-analog-3",
+      "origin": "controlled-request",
+      "choices": {
+        "name": "Benchmark19",
+        "layoutMode": "intent",
+        "target": "venu441mm",
+        "deviceSize": "41mm",
+        "style": "ANALOG",
+        "date": true,
+        "dateLocale": "en",
+        "seconds": false,
+        "sources": [
+          "heartRate",
+          "steps",
+          "battery"
+        ],
+        "instruction": "简洁清晰，时间突出，黑白配色，有太极阴阳鱼元素，保留独立可编辑的数据控件。",
+        "complexity": 3
+      },
+      "checks": [
+        "structure",
+        "complete-editable-design",
+        "six-states-and-aod",
+        "sdk",
+        "manual-visual"
+      ]
+    },
+    {
+      "id": "venu441mm-analog-5",
+      "origin": "controlled-request",
+      "choices": {
+        "name": "Benchmark20",
+        "layoutMode": "intent",
+        "target": "venu441mm",
+        "deviceSize": "41mm",
+        "style": "ANALOG",
+        "date": true,
+        "dateLocale": "en",
+        "seconds": false,
+        "sources": [
+          "heartRate",
+          "steps",
+          "battery",
+          "calories",
+          "distance"
+        ],
+        "instruction": "简洁清晰，时间突出，黑白配色，有太极阴阳鱼元素，保留独立可编辑的数据控件。",
+        "complexity": 3
+      },
+      "checks": [
+        "structure",
+        "complete-editable-design",
+        "six-states-and-aod",
+        "sdk",
+        "manual-visual"
+      ]
+    },
+    {
+      "id": "venu441mm-hybrid-0",
+      "origin": "controlled-request",
+      "choices": {
+        "name": "Benchmark21",
+        "layoutMode": "intent",
+        "target": "venu441mm",
+        "deviceSize": "41mm",
+        "style": "HYBRID",
+        "date": true,
+        "dateLocale": "en",
+        "seconds": false,
+        "sources": [],
+        "instruction": "简洁清晰，时间突出，黑白配色，有太极阴阳鱼元素，保留独立可编辑的数据控件。",
+        "complexity": 3
+      },
+      "checks": [
+        "structure",
+        "complete-editable-design",
+        "six-states-and-aod",
+        "sdk",
+        "manual-visual"
+      ]
+    },
+    {
+      "id": "venu441mm-hybrid-1",
+      "origin": "controlled-request",
+      "choices": {
+        "name": "Benchmark22",
+        "layoutMode": "intent",
+        "target": "venu441mm",
+        "deviceSize": "41mm",
+        "style": "HYBRID",
+        "date": true,
+        "dateLocale": "en",
+        "seconds": false,
+        "sources": [
+          "heartRate"
+        ],
+        "instruction": "简洁清晰，时间突出，黑白配色，有太极阴阳鱼元素，保留独立可编辑的数据控件。",
+        "complexity": 3
+      },
+      "checks": [
+        "structure",
+        "complete-editable-design",
+        "six-states-and-aod",
+        "sdk",
+        "manual-visual"
+      ]
+    },
+    {
+      "id": "venu441mm-hybrid-3",
+      "origin": "controlled-request",
+      "choices": {
+        "name": "Benchmark23",
+        "layoutMode": "intent",
+        "target": "venu441mm",
+        "deviceSize": "41mm",
+        "style": "HYBRID",
+        "date": true,
+        "dateLocale": "en",
+        "seconds": false,
+        "sources": [
+          "heartRate",
+          "steps",
+          "battery"
+        ],
+        "instruction": "简洁清晰，时间突出，黑白配色，有太极阴阳鱼元素，保留独立可编辑的数据控件。",
+        "complexity": 3
+      },
+      "checks": [
+        "structure",
+        "complete-editable-design",
+        "six-states-and-aod",
+        "sdk",
+        "manual-visual"
+      ]
+    },
+    {
+      "id": "venu441mm-hybrid-5",
+      "origin": "controlled-request",
+      "choices": {
+        "name": "Benchmark24",
+        "layoutMode": "intent",
+        "target": "venu441mm",
+        "deviceSize": "41mm",
+        "style": "HYBRID",
+        "date": true,
+        "dateLocale": "en",
+        "seconds": false,
+        "sources": [
+          "heartRate",
+          "steps",
+          "battery",
+          "calories",
+          "distance"
+        ],
+        "instruction": "简洁清晰，时间突出，黑白配色，有太极阴阳鱼元素，保留独立可编辑的数据控件。",
+        "complexity": 3
+      },
+      "checks": [
+        "structure",
+        "complete-editable-design",
+        "six-states-and-aod",
+        "sdk",
+        "manual-visual"
+      ]
+    },
+    {
+      "id": "difficult-1",
+      "origin": "log-1",
+      "mode": "free",
+      "purpose": "闭合多边形与越界电量",
+      "checks": [
+        "preserve-original-response",
+        "identify-all-known-issues",
+        "explicit-repair-at-most-two",
+        "sdk-if-full-pass",
+        "manual-visual-if-full-pass"
+      ]
+    },
+    {
+      "id": "difficult-2",
+      "origin": "log-2",
+      "mode": "free",
+      "purpose": "双多边形主体及重复时分",
+      "checks": [
+        "preserve-original-response",
+        "identify-all-known-issues",
+        "explicit-repair-at-most-two",
+        "sdk-if-full-pass",
+        "manual-visual-if-full-pass"
+      ]
+    },
+    {
+      "id": "difficult-3",
+      "origin": "log-3",
+      "mode": "free",
+      "purpose": "无效轮廓和数据重叠",
+      "checks": [
+        "preserve-original-response",
+        "identify-all-known-issues",
+        "explicit-repair-at-most-two",
+        "sdk-if-full-pass",
+        "manual-visual-if-full-pass"
+      ]
+    },
+    {
+      "id": "difficult-4",
+      "origin": "log-4",
+      "mode": "free",
+      "purpose": "长读数与底部信息密度",
+      "checks": [
+        "preserve-original-response",
+        "identify-all-known-issues",
+        "explicit-repair-at-most-two",
+        "sdk-if-full-pass",
+        "manual-visual-if-full-pass"
+      ]
+    },
+    {
+      "id": "difficult-5",
+      "origin": "synthetic-regression",
+      "mode": "free",
+      "purpose": "重复居中时分",
+      "checks": [
+        "preserve-original-response",
+        "identify-all-known-issues",
+        "explicit-repair-at-most-two",
+        "sdk-if-full-pass",
+        "manual-visual-if-full-pass"
+      ]
+    },
+    {
+      "id": "difficult-6",
+      "origin": "synthetic-regression",
+      "mode": "free",
+      "purpose": "缺失/负值/长值单位",
+      "checks": [
+        "preserve-original-response",
+        "identify-all-known-issues",
+        "explicit-repair-at-most-two",
+        "sdk-if-full-pass",
+        "manual-visual-if-full-pass"
+      ]
+    }
+  ],
+  "policy": "No automatic paid evaluation. Lock selected model/options, exactly 30 initial tasks, max two explicit repairs each. Report all trials/failures/tokens. Manual visual and SDK not-attempted are not passes."
+}

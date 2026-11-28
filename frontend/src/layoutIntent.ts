@@ -48,6 +48,7 @@ export function layoutIntentPayload(c: DesignChoices, refs: DesignReference[]) {
   validateDesignChoices(c, refs);
   return {
     protocol: LAYOUT_INTENT_VERSION, choices: c, device: generationDevice(c),
+    examples: {good:{protocol:LAYOUT_INTENT_VERSION,composition:"balanced",palette:{background:"#0B1B2B",primary:"#E8EDF2",secondary:"#A0B0C0",accent:"#20DBD0",aod:"#778899"},fonts:{clock:"rajdhani_bold",data:c.date && c.dateLocale==="zh"?"chalkHan":"rajdhani_light"},density:"comfortable",sourceOrder:c.sources,labels:"short",motif:"none",aodSources:[],...(c.layoutTemplateId?{templateId:c.layoutTemplateId}:{})},bad:{reason:"Coordinates/layers belong to advanced mode, and selected sources cannot be omitted",value:{layers:[],sourceOrder:[]}}},
     responseSchema: layoutIntentSchema(c, refs),
     templates: layoutTemplates.filter(t => t.mode === c.style && (!t.visualKit || t.visualKit.targets.includes(c.target))).map(t => ({ id: t.id, mode: t.mode, name: t.name, description: t.description })),
     fonts: libraryFonts.map(({ id, name, usage }) => ({ id, name, usage })),

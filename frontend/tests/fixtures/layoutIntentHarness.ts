@@ -1,3 +1,7 @@
+import {summarizeDesignBenchmark} from "../../src/designBenchmark";
+import * as cache from "../../src/designCache";
+import * as tasks from "../../src/designTask";
+import {designOutputParameters} from "../../src/designOutput";
 import {alignReadoutBaselines} from "../../src/baselineAlignment";
 import {project,layer} from "../../src/domain";
 import {defaultChart} from "../../src/charts";
@@ -11,4 +15,4 @@ import {validateProject} from "../../src/domain";
 import {localGenerate} from "../../src/localGenerator";
 import {measuredDesignLayout} from "../../src/designLayout";
 import {crossesScreen} from "../../src/bounds";
-(window as any).gfcIntent={...intent,...drafts,...corrections,inspectReadability,readabilityCases,project,layer,defaultChart,alignReadoutBaselines,designLayoutIssues,preflightLayoutIssues,layoutTemplates,measuredDesignLayout,validateProject,localGenerate,crossesScreen};
+(window as any).gfcIntent={summarizeDesignBenchmark,...cache,...tasks,designOutputParameters,...intent,...drafts,...corrections,inspectReadability,readabilityCases,project,layer,defaultChart,alignReadoutBaselines,designLayoutIssues,preflightLayoutIssues,layoutTemplates,measuredDesignLayout,validateProject,localGenerate,crossesScreen};

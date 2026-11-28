@@ -297,6 +297,7 @@ export type Project = {
   activeCodeVersion?: string;
 };
 export type Profile = {
+  designOutput?: "auto" | "compat" | "json" | "schema";
   supportsImages?:boolean;
   provider?: string;
   thinking?: boolean;

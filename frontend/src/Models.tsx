@@ -71,7 +71,7 @@ export default function Models({
               ...x,
               ...((v.model !== undefined && v.model !== x.model) ||
               (v.url !== undefined && v.url !== x.url)
-                ? { supportsImages: false }
+                ? { supportsImages: false, designOutput: "auto" as const, ...(v.url!==undefined && v.url!==x.url?{modelParameters:undefined}:{}) }
                 : {}),
               ...v,
             }
@@ -415,6 +415,12 @@ export default function Models({
               </option>
             </select>
           </label>
+          <label>设计输出格式
+            <select aria-label="设计输出格式" value={p.designOutput || "auto"} onChange={e=>patch({designOutput:e.target.value as Profile["designOutput"]})}>
+              <option value="auto">自动（已知JSON能力）</option><option value="compat">兼容（仅提示词）</option><option value="json">JSON对象（已确认接口支持）</option><option value="schema">Schema指导（非严格，已确认接口支持）</option>
+            </select>
+          </label>
+          <p className="hint">设计输出模式只影响AI创建设计与局部修复。Schema保留当前可选字段，不发送strict:true；仍须完整本地校验。接口不支持时会报错，不自动降级或重试。更换模型/地址后恢复自动。温度0.2可作为建议，保留你的配置。</p>
           <label>
             最大输出 Token
             <input

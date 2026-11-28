@@ -28,6 +28,7 @@ export type DraftAnalysis =
     }
   | { kind: "fatal"; message: string };
 export type DesignDraft = {
+  task?: import("./designTask").DesignTask;
   version: "gfc-design-draft-v1";
   issues?: DesignIssue[];
   validationVersion?: string;
@@ -274,6 +275,7 @@ export async function saveDesignDraft(
   }
 }
 export function validateDesignDraft(d: DesignDraft) {
+  if(d.task && (typeof d.task.id!=="string"||!Number.isFinite(d.task.at)||d.task.initial!==1||!Number.isInteger(d.task.repairs)||d.task.repairs<0||d.task.repairs>2))throw Error("草稿任务预算无效");
   if (
     d?.version !== "gfc-design-draft-v1" ||
     typeof d.id !== "string" ||

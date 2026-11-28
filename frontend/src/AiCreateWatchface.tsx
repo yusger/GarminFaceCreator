@@ -1,3 +1,5 @@
+import {designCacheIdentity,findDesignCache,putDesignCache,readDesignRuns} from "./designCache";
+import {startDesignTask,readDesignTask,resumeDesignTask,type DesignTask} from "./designTask";
 import ReadabilityPanel from "./ReadabilityPanel";
 import {READABILITY_VERSION,readabilityCases} from "./readability";
 import {proposeLayoutCorrections,applyLayoutCorrection} from "./layoutCorrections";
@@ -56,6 +58,8 @@ export default function AiCreateWatchface({
     sources: ["heartRate", "steps", "battery"],
     instruction: "简洁清晰，时间突出，青色点缀，保留独立可编辑的数据控件。",
   });
+  const [task,setTask]=useState<DesignTask|null>(null), [cacheSession,setCacheSession]=useState<{identity:string;taskId:string}|null>(null),[cacheMessage,setCacheMessage]=useState("");
+  const cacheQueue=useRef<Promise<unknown>>(Promise.resolve());
   const [resultPreview,setResultPreview]=useState<Preview|null>(null),[resultAod,setResultAod]=useState(false),[resultSelected,setResultSelected]=useState("");
   const [draftHistory,setDraftHistory]=useState<DesignDraft["history"]>([]);
   const [draftLosses,setDraftLosses]=useState<DesignDraft["losses"]>([]);
@@ -139,12 +143,14 @@ export default function AiCreateWatchface({
     }
     const c = new AbortController();
     controller.current = c;
-    setResult(null);setResultPreview(null);setResultAod(false);setResultSelected("");setDraftHistory([]);setDraftLosses([]);setSavedDraftId(undefined);setDraftMessage("");
+    setResult(null);setResultPreview(null);setResultAod(false);setResultSelected("");setDraftHistory([]);setDraftLosses([]);setSavedDraftId(undefined);setDraftMessage("");setCacheSession(null);
     setBusy(true);
     setError("");
     setRaw("");setLayoutProblems([]);setWorkingRaw("");setRepairRounds(0);setRepairChanges([]);setRepairResponses([]);setNormalizations([]);
     try {
-      const text = await requestDesign(profile, choices, refs, c.signal);
+      const started=startDesignTask();setTask(started);
+      setCacheSession({identity:designCacheIdentity(profile,choices,refs,background),taskId:started.id});setCacheMessage("");
+      const text = await requestDesign(profile, choices, refs, c.signal, started.id);
       if (!alive.current || c.signal.aborted) return;
       setRaw(text);setWorkingRaw(text);
       const safe = {
@@ -190,16 +196,48 @@ export default function AiCreateWatchface({
     finally{if(alive.current){setBusy(false);setPreparingFonts(false);controller.current=null;}}
   }
   const currentRaw=workingRaw||raw;
+  useEffect(()=>{
+    if(busy||(!raw&&!error)||!cacheSession)return;
+    let recorded:DesignTask|undefined;try{recorded=readDesignTask(cacheSession.taskId);}catch(e){setCacheMessage("无法读取缓存预算："+(e as Error).message);return;}if(!recorded)return;
+    const value={error:profile?.key?error.replaceAll(profile.key,"[REDACTED]"):error,losses:draftLosses,history:draftHistory,originalRaw:raw,currentRaw,normalizations,repair:{rounds:Math.max(repairRounds,recorded.repairs),changes:repairChanges,responses:repairResponses},task:recorded};
+    // Serialize writes so a slow earlier revision cannot replace a newer repair.
+    cacheQueue.current=cacheQueue.current.catch(()=>{}).then(()=>putDesignCache(cacheSession.identity,value)).catch(e=>{if(alive.current)setCacheMessage("设计缓存未保存："+(e as Error).message+"；可下载设计备份。");});
+  },[busy,raw,currentRaw,cacheSession,repairRounds,repairChanges,repairResponses,normalizations,draftLosses,draftHistory,error]);
+  async function reuseCached(){
+    if(!profile||busy||saving)return;
+    const c=new AbortController();controller.current=c;setBusy(true);setCacheMessage("");
+    try{
+      await cacheQueue.current;
+      const identity=designCacheIdentity(profile,choices,refs,background),cached=await findDesignCache(identity);
+      if(!cached){setCacheMessage("没有与当前型号、需求、资源及模型参数完全匹配的设计缓存。");return;}
+      if(!alive.current||c.signal.aborted)return;
+      const resumed=resumeDesignTask(cached.task);setTask(resumed);setCacheSession({identity,taskId:resumed.id});
+      setRaw(cached.originalRaw);setWorkingRaw(cached.currentRaw);setRepairRounds(Math.max(cached.repair.rounds,resumed.repairs));setRepairChanges(cached.repair.changes);setRepairResponses(cached.repair.responses);setNormalizations(cached.normalizations);setDraftHistory(cached.history||[]);setDraftLosses(cached.losses||[]);setSavedDraftId(undefined);setLayoutProblems([]);setResult(null);setError("");setResultPreview(null);setResultAod(false);
+      setCacheMessage("已复用浏览器设计，正在重新校验；未调用模型，原任务修复次数保留。");
+      try{
+        const intentRaw=JSON.parse(cached.currentRaw.trim().replace(/^```(?:json)?\s*\n/,"").replace(/\n```$/,""))?.protocol==="gfc-layout-intent-v1";
+        const instantiated=intentRaw?await instantiateLayoutIntent(cached.currentRaw,choices,refs,c.signal):null;
+        const effective=instantiated?.raw||cached.currentRaw;if(instantiated)setWorkingRaw(effective);
+        const candidate=await prepareVisualKit(instantiated?.project||parseDesign(effective,choices,refs),instantiated?.intent.templateId||choices.layoutTemplateId);
+        const issues=await measuredDesignLayout(applyBackground(candidate,background),effective,preview);if(issues.length)throw new DesignValidationError(issues);
+        if(!alive.current||c.signal.aborted)return;
+        candidate.designBrief=JSON.stringify({...JSON.parse(candidate.designBrief||"{}"),cacheReuse:{taskId:resumed.id},draftRecovery:{edits:cached.history?.length||0,contentWaivers:(cached.losses||[]).map(l=>({id:l.id,reason:l.reason}))},designRepair:{rounds:Math.max(cached.repair.rounds,resumed.repairs),changes:cached.repair.changes},normalizations:cached.normalizations});
+        setResult(applyBackground(candidate,background));setCacheMessage("已复用并重新校验浏览器设计；未调用模型，采用前仍会再次检查。");
+      }catch(e){if(e instanceof DesignValidationError)setLayoutProblems(e.issues);setError("缓存设计仍待修复：\n"+(e as Error).message);}
+    }catch(e){setCacheMessage("无法复用缓存："+(e as Error).message);}
+    finally{if(alive.current){setBusy(false);controller.current=null;}}
+  }
+
   const localProposal=error&&currentRaw?normalizeDesignResponse(currentRaw):{raw:currentRaw,edits:[]};
   const repairScope=error&&currentRaw&&!result?designRepairScope(currentRaw,choices,refs,layoutProblems):null;
   const draftAnalysis=error&&currentRaw&&!result?analyzeDesignDraft(currentRaw,choices,refs,layoutProblems.length?layoutProblems:[{index:-1,layerId:"$design",field:"design",code:"PENDING_VALIDATION",message:error}]):null;
-  const draftRecord=()=>({issues:layoutProblems,validationVersion:READABILITY_VERSION,mapping:draftAnalysis?.kind==="draft"?draftAnalysis.entries.map(({index,id,safeLayerId})=>({index,id,safeLayerId})):[],id:savedDraftId,choices:{...choices,instruction:profile?.key?choices.instruction.replaceAll(profile.key,"[REDACTED]"):choices.instruction},references:refs,background,originalRaw:raw,currentRaw,history:draftHistory,losses:draftLosses,normalizations,repair:{rounds:repairRounds,changes:repairChanges,responses:repairResponses}});
+  const draftRecord=()=>({task:task?readDesignTask(task.id)||task:undefined,issues:layoutProblems,validationVersion:READABILITY_VERSION,mapping:draftAnalysis?.kind==="draft"?draftAnalysis.entries.map(({index,id,safeLayerId})=>({index,id,safeLayerId})):[],id:savedDraftId,choices:{...choices,instruction:profile?.key?choices.instruction.replaceAll(profile.key,"[REDACTED]"):choices.instruction},references:refs,background,originalRaw:raw,currentRaw,history:draftHistory,losses:draftLosses,normalizations,repair:{rounds:repairRounds,changes:repairChanges,responses:repairResponses}});
   async function persistDraft(){
     try{const saved=await saveDesignDraft(draftRecord());setSavedDraftId(saved.id);setSavedDrafts(await listDesignDrafts());setDraftMessage("待修复草稿已保存在当前浏览器；未创建正常项目。");}catch(e){setDraftMessage("草稿保存失败："+(e as Error).message+"；页面内容保留，可下载备份。");}
   }
   function restoreDraft(id:string){
     try{const d=savedDrafts.find(d=>d.id===id);if(!d)return;const checked=validateDesignDraft(d);if(checked.kind==="fatal")throw Error(checked.message);
-      setChoices(d.choices);setRefs(d.references);setBackground(d.background);setRaw(d.originalRaw);setWorkingRaw(d.currentRaw);setDraftHistory(d.history);setDraftLosses(d.losses);setNormalizations(d.normalizations);setRepairRounds(d.repair.rounds);setRepairChanges(d.repair.changes);setRepairResponses(d.repair.responses);setSavedDraftId(d.id);setResult(null);setLayoutProblems(d.validationVersion===READABILITY_VERSION?d.issues||[]:[]);setStep(2);setError("已恢复待修复草稿，请检查并修复后再采用。");setDraftMessage("原始响应、素材、修改历史及修复轮数已恢复。");
+      setTask(d.task?resumeDesignTask(d.task):null);setCacheSession(null);setCacheMessage("");setChoices(d.choices);setRefs(d.references);setBackground(d.background);setRaw(d.originalRaw);setWorkingRaw(d.currentRaw);setDraftHistory(d.history);setDraftLosses(d.losses);setNormalizations(d.normalizations);setRepairRounds(Math.max(d.repair.rounds,d.task?readDesignTask(d.task.id)?.repairs||0:0));setRepairChanges(d.repair.changes);setRepairResponses(d.repair.responses);setSavedDraftId(d.id);setResult(null);setLayoutProblems(d.validationVersion===READABILITY_VERSION?d.issues||[]:[]);setStep(2);setError("已恢复待修复草稿，请检查并修复后再采用。");setDraftMessage("原始响应、素材、修改历史及修复轮数已恢复。");
     }catch(e){setDraftMessage("无法载入该草稿："+(e as Error).message);}
   }
   async function applyDraftRaw(nextRaw:string,loss?:DesignDraft["losses"][number],undo=false){
@@ -226,7 +264,8 @@ export default function AiCreateWatchface({
     const c=new AbortController();controller.current=c;setBusy(true);setResult(null);
     const round=repairRounds+1;setRepairRounds(round);
     try{
-      const reply=await requestDesignRepair(profile,currentRaw,choices,refs,round,c.signal,layoutProblems);
+      const resumed=task||resumeDesignTask({id:savedDraftId||("legacy-"+Date.now()),at:Date.now(),initial:1,repairs:repairRounds,cacheHits:0});if(!task)setTask(resumed);
+      const reply=await requestDesignRepair(profile,currentRaw,choices,refs,round,c.signal,layoutProblems,resumed.id);
       if(!alive.current||c.signal.aborted)return;
       setRepairResponses(previous=>[...previous,reply]);
       const proposal=mergeDesignRepair(currentRaw,reply,choices,refs,layoutProblems);
@@ -594,6 +633,8 @@ export default function AiCreateWatchface({
               )}
             </fieldset>
             {loadingImages && <p role="status">正在读取参考图…</p>}
+            {step===2&&<><button disabled={busy||saving||loadingImages||backgroundBusy||!profile?.model.trim()} onClick={()=>void reuseCached()}>复用已有设计（不调用模型）</button><button disabled={busy||saving} onClick={()=>{void cacheQueue.current.then(()=>readDesignRuns()).then(records=>download("ai-design-tasks.json",{version:"gfc-design-runs-v1",records})).catch(e=>setCacheMessage("任务记录导出失败："+(e as Error).message));}}>下载设计任务记录</button>{cacheMessage&&<p role="status">{cacheMessage}</p>}{task&&<p className="hint">本任务预算：首轮最多1次，主动修复最多2次；缓存命中另计。重新生成会新建任务，前次失败与用量继续保留。</p>}</>}
+
             <div className="inline ai-design-actions">
               {step > 0 && (
                 <button
