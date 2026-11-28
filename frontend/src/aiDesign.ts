@@ -171,6 +171,7 @@ export function layerInputIssues(value:unknown,index:number):DesignIssue[]{
 
 export function designBudget(c:Pick<DesignChoices,"complexity">){return [{maxLayers:12,maxRings:1,maxImages:2,maxShapes:4},{maxLayers:24,maxRings:2,maxImages:4,maxShapes:10},{maxLayers:40,maxRings:4,maxImages:8,maxShapes:18},{maxLayers:80,maxRings:8,maxImages:16,maxShapes:36}][(c.complexity??4)-1];}
 export function designResponseSchema(c:DesignChoices){
+ const allowedMeterSources=c.sources.filter(s=>meterSources.includes(s));
  const properties:Record<string,any>=Object.fromEntries(designFields.map(k=>[k,designBooleanFields.has(k)?{type:"boolean"}:designNumberFields.has(k)?{type:"number"}:{type:"string"}]));
  const points=(min:number,max:number)=>({type:"array",minItems:3,maxItems:32,items:{type:"array",minItems:2,maxItems:2,items:{type:"number",minimum:min,maximum:max}}});
  Object.assign(properties,{
@@ -189,7 +190,7 @@ export function designResponseSchema(c:DesignChoices){
  {if:{properties:{kind:{const:"date"},dateLocale:{const:"zh"}},required:["kind","dateLocale"]},then:{not:{required:["dateFormat"]}}},
  {if:{required:["fontId"]},then:{properties:{garminFont:{const:"auto"}}}},
  {if:{properties:{kind:{enum:["metric","meter","chart"]}},required:["kind"]},then:{required:["source"]}},
- {if:{properties:{kind:{const:"meter"}},required:["kind"]},then:{properties:{source:{enum:c.sources.filter(s=>meterSources.includes(s))}}}},
+ {if:{properties:{kind:{const:"meter"}},required:["kind"]},then:{properties:{source:allowedMeterSources.length?{enum:allowedMeterSources}:false}}},
  {if:{properties:{kind:{const:"time"}},required:["kind"]},then:{required:["timePart"]}},
  {if:{properties:{kind:{const:"hand"}},required:["kind"]},then:{required:["handType"]}},
  {if:{properties:{kind:{const:"ring"}},required:["kind"]},then:{required:["ringSource"]}},

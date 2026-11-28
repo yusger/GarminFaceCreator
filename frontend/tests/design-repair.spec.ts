@@ -20,6 +20,7 @@ test('equivalent polygon cleanup preserves area and rejects crossing or out-of-r
  for(const points of [[[0,0],[1,1],[0,1],[1,0],[0,0]],[[0,0],[2,0],[1,1],[0,0]]]){const r={layers:[{id:'p',kind:'polygon',size:20,polygonPoints:points}]};expect(normalizeDesignResponse(JSON.stringify(r)).edits).toEqual([]);}
 });
 test('schema enforces exclusive font routes, kind-specific bindings and selected meter sources',()=>{
+ for(const sources of [[],['heartRate']]){const validateSubset=new Ajv2020({strict:false}).compile(designResponseSchema({...c,sources}));const sample=good();sample.layers=sample.layers.filter(l=>l.kind==='time');expect(validateSubset(sample)).toBe(true);}
  const validate=new Ajv2020({strict:false}).compile(designResponseSchema(c));const r=good();expect(validate(r),JSON.stringify(validate.errors)).toBe(true);
  const conflict=structuredClone(r);conflict.layers[5].garminFont='numberHot';expect(validate(conflict)).toBe(false);
  for(const kind of ['metric','meter','chart']){const bad=structuredClone(r);bad.layers.push({id:'missing',name:'Missing',kind,x:200,y:200,w:20,h:20,size:20,color:'#FFFFFF',aod:false});expect(validate(bad)).toBe(false);}
