@@ -57,3 +57,5 @@
 - [多状态可读性验证](readability-validation.md)：42项113回归、字形/旋转/遮挡、基线与明确范围。
 
 - [输出、预算和缓存验证](design-quality-validation.md)：113实际复用/恢复、并发预算、固定评测口径；真实付费评测待授权。
+
+- [独立trail手工续修](trail-manual-audit.md)：原失败根的字体/基线和Sleep状态修复，SDK/启动通过，视觉与配置仍待验。

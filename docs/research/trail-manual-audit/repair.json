@@ -1,0 +1,27 @@
+{
+  "classification": "Manual continuation of independent AI failure; not a new AI success",
+  "originalProjectId": "6a79989d-27ca-446e-aa7e-434063968ebe",
+  "originalAppId": "d73a37055ceb42f19b94ba8d697dc5f3",
+  "repairRootId": "ada4cee6-a99f-4857-872b-353907f8ced0",
+  "existingAiRepairs": 1,
+  "manualRepairSteps": 1,
+  "additionalModelCalls": 0,
+  "beforeSourceSha256": "97aa61d4d23db59eed24104cb8417518c76e29b01f4330c62c68c6f7348890b6",
+  "afterSourceSha256": "5a0b793fa7dbb55cc27568b59c8dea55a14303f3782611e7f30072a11b07a3f9",
+  "fontMappings": 14,
+  "explicitTypoMappings": {
+    "bitmap_ca17a1fbe681eef4b8435810000000000": "bitmap_ca17a1fbe681eef4b843581000000000"
+  },
+  "scope": [
+    "exact managed bitmap resources",
+    "shared bitmap metrics/anchors",
+    "uppercase supported weekday glyphs",
+    "respect actual sleep flag",
+    "per-frame snapshot frozen in sleep"
+  ],
+  "unverified": [
+    "all source/label combinations",
+    "all theme settings and thresholds",
+    "physical watch and sustained AOD"
+  ]
+}

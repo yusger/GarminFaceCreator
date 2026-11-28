@@ -1,0 +1,15 @@
+{
+  "projectId": "6a79989d-27ca-446e-aa7e-434063968ebe",
+  "appId": "d73a37055ceb42f19b94ba8d697dc5f3",
+  "repairRootId": "ada4cee6-a99f-4857-872b-353907f8ced0",
+  "sdk": "succeeded",
+  "native": "succeeded",
+  "cleanup": "completed",
+  "sourceSha256": "882c1b8c0165f2e77ced864d8d68549ed7cfdc5e5431155fdc800c4c447d1b78",
+  "prgSha256": "a4e04e535226e0f5a8c49ae101ff4cfb572bf0c9d2395da8ee26d165f49ee1d1",
+  "frameSha256": "067d042da1ad8ead0b1dbc03d99caeb3caf78d0fb4779b0f4b50685212ea78c2",
+  "modelCalls": 0,
+  "visual": "pending-manual-review",
+  "hardware": "unverified",
+  "dataMode": "unverified"
+}
