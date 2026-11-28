@@ -130,7 +130,7 @@ const object = (v: unknown): v is Record<string, any> =>
 
 export type DesignIssue={index:number;layerId:string;field:string;code:string;message:string};
 export class DesignValidationError extends Error {
- constructor(public issues:DesignIssue[]){super(issues.map(i=>`图层“${i.layerId}” ${i.field}：${i.message}`).join("\n"));this.name="DesignValidationError";}
+ constructor(public issues:DesignIssue[], public safePreview?:Project, public previewIndices:number[]=[]){super(issues.map(i=>`图层“${i.layerId}” ${i.field}：${i.message}`).join("\n"));this.name="DesignValidationError";}
 }
 const designBooleanFields=new Set(["activeVisible","aod","groupThousands","autoSourceFormat","metricDecoration","threshold","meterContinuous","fillEnabled","strokeEnabled","allowClip"]);
 const designNumberFields=new Set(["x","y","w","h","size","rotation","arcRadius","arcStartAngle","arcSpacing","aodSize","opacity","fontWeight","precision","meterCount","meterGoal","meterDim","ringTicks","ringStart","ringEnd","ringWidth","ringGoal","ringDim","handPivotX","handPivotY","handReach","handTail","strokeWidth","cornerRadius"]);
@@ -556,8 +556,13 @@ export function parseDesign(
    }catch(e){issues.push({index,layerId:identity,field:"layer",code:"SEMANTIC_INVALID",message:(e as Error).message});return null;}
   });
   issues.push(...designLayoutIssues(parsed));
-  if(issues.length)throw new DesignValidationError(issues);
+  if(issues.length){
+    let safePreview:Project|undefined;
+    try{safePreview=validateProject({...result,layers:parsed.filter((l):l is Layer=>l!==null)});}catch{/* Invalid content never enters the preview. */}
+    throw new DesignValidationError(issues,safePreview,parsed.flatMap((l,index)=>l?[index]:[]));
+  }
   result.layers=parsed as Layer[];
+  try {
   const budget=designBudget(c);
   for(const [label,count,max] of [["圆环",result.layers.filter(l=>l.kind==="ring").length,budget.maxRings],["图片",result.layers.filter(l=>l.kind==="image").length,budget.maxImages],["基础图形",result.layers.filter(l=>["circle","rect","line","polygon"].includes(l.kind)).length,budget.maxShapes]] as [string,number,number][])if(count>max)throw Error(`当前复杂度${label}上限${max}，实际${count}；请精简或提高复杂度`);
   const active = result.layers.filter((l) => l.activeVisible !== false);
@@ -636,6 +641,11 @@ export function parseDesign(
   const validated = validateProject(result);
   validated.referenceId = undefined;
   return validated;
+  }catch(e){
+    if(e instanceof DesignValidationError)throw e;
+    let safePreview:Project|undefined;try{safePreview=validateProject(result);}catch{}
+    throw new DesignValidationError([{index:-1,layerId:"$design",field:"design",code:"PROJECT_INCOMPLETE",message:(e as Error).message}],safePreview,result.layers.map((_,index)=>index));
+  }
 }
 export async function readDesignReference(
   file: File,
