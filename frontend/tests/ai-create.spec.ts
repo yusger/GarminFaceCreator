@@ -361,8 +361,8 @@ for (const size of ["45mm", "41mm"])
       await expect(
         page.getByText("已保存到本机", { exact: true }),
       ).toBeVisible();
-      await page.getByText("主时间", { exact: true }).first().click();
-      await page.getByLabel("字号", { exact: true }).fill("62");
+      await page.getByRole("img", { name: "图层缩略图 主时间", exact: true }).click({timeout:10000});
+      await page.getByLabel("字号", { exact: true }).fill("62",{timeout:10000});
       await expect(
         page.getByText("已保存到本机", { exact: true }),
       ).toBeVisible();
@@ -373,7 +373,7 @@ for (const size of ["45mm", "41mm"])
       await page
         .getByRole("button", { name: "打开 AI" + size, exact: true })
         .click();
-      await page.getByText("主时间", { exact: true }).first().click();
+      await page.getByRole("img", { name: "图层缩略图 主时间", exact: true }).click({timeout:10000});
       await expect(page.getByLabel("字号", { exact: true })).toHaveValue("62");
       const exported = page.waitForEvent("download");
       await page.getByRole("button", { name: "导出项目", exact: true }).click();
