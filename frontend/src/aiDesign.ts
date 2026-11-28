@@ -28,6 +28,8 @@ export type DesignReference = {
 };
 export const designLooks={free:"自由设计",minimal_clean:"极简清晰",sport_data:"运动仪表",retro_digital:"复古数字"} as const;
 export type DesignChoices = {
+  layoutMode?:"intent"|"free";
+  layoutSafeInset?:number;
   look?:keyof typeof designLooks;
   complexity?:1|2|3|4;
   name: string;
@@ -249,6 +251,8 @@ export function validateDesignChoices(
 ) {
   if (
     !c.name.trim() ||
+    (c.layoutMode!==undefined&&!["intent","free"].includes(c.layoutMode)) ||
+    (c.layoutSafeInset!==undefined&&(!Number.isFinite(c.layoutSafeInset)||c.layoutSafeInset<8||c.layoutSafeInset>28)) ||
     c.name.length > 80 ||
     !["DIGITAL", "ANALOG", "HYBRID"].includes(c.style) ||
     !["en", "zh"].includes(c.dateLocale) ||

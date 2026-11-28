@@ -276,6 +276,7 @@ async function setup(page: Page) {
   });
   await page.goto("/");
   await page.getByRole("button", { name: "AI 创建表盘", exact: false }).click();
+  await page.getByLabel("生成方式", {exact:true}).selectOption("free");
 }
 async function next(page: Page) {
   await page.getByRole("button", { name: "下一步", exact: true }).click();

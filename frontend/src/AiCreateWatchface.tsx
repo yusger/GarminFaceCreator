@@ -1,3 +1,4 @@
+import {instantiateLayoutIntent} from "./layoutIntent";
 import {measuredDesignLayout} from "./designLayout";
 import {DesignValidationError,type DesignIssue} from "./aiDesign";
 import {designRepairScope,mergeDesignRepair,DESIGN_REPAIR_MAX_ROUNDS,type DesignRepairChange} from "./designRepair";
@@ -39,6 +40,7 @@ export default function AiCreateWatchface({
 }) {
   const [choices, setChoices] = useState<DesignChoices>({
     name: "AIWatch",
+    layoutMode:"intent",layoutSafeInset:12,
     target: "venu445mm",
     deviceSize: "45mm",
     style: "DIGITAL",
@@ -139,8 +141,11 @@ export default function AiCreateWatchface({
           : choices.instruction,
       };
       setPreparingFonts(!!choices.layoutTemplateId);
-      const candidate = await prepareVisualKit(parseDesign(text, safe, refs),choices.layoutTemplateId);
-      const layout=await measuredDesignLayout(candidate,text,preview);if(layout.length)throw new DesignValidationError(layout);
+      const instantiated=choices.layoutMode==="intent"?await instantiateLayoutIntent(text,safe,refs,c.signal):null;
+      const effectiveRaw=instantiated?.raw||text;
+      if(instantiated)setWorkingRaw(effectiveRaw);
+      const candidate = await prepareVisualKit(instantiated?.project||parseDesign(text, safe, refs),instantiated?.intent.templateId||choices.layoutTemplateId);
+      const layout=await measuredDesignLayout(candidate,effectiveRaw,preview);if(layout.length)throw new DesignValidationError(layout);
       if(!alive.current||c.signal.aborted)return;
       setResult(applyBackground(candidate,background));
     } catch (e) {
@@ -270,6 +275,9 @@ export default function AiCreateWatchface({
         <div className="ai-design-body">
           <div className="ai-design-form">
             <fieldset disabled={busy || saving || loadingImages || backgroundBusy}>
+              <label>生成方式<select aria-label="生成方式" value={choices.layoutMode||"free"} onChange={e=>change({layoutMode:e.target.value as "intent"|"free"})}><option value="intent">程序排版 · 推荐</option><option value="free">自由坐标 · 高级</option></select></label>
+              <p className="hint">{choices.layoutMode==="intent"?"AI选择构图、配色、字体与主体，程序测量后安排时间和数据。支持太极或已有图片主体；任意几何与原生效果请选高级模式。":"模型直接输出全部坐标，保留自由设计能力；复杂布局可能需要修复。"}</p>
+              {choices.layoutMode==="intent"&&step===1&&<label>安全边距<input aria-label="程序排版安全边距" type="number" min={8} max={28} value={choices.layoutSafeInset??12} onChange={e=>change({layoutSafeInset:Number(e.target.value)})}/></label>}
               {step === 0 && (
                 <>
                   <label>
@@ -590,7 +598,7 @@ export default function AiCreateWatchface({
             {error&&localProposal.edits.length>0&&<details><summary>可在本地修正的格式问题</summary><ul>{localProposal.edits.map((e,i)=><li key={i}>{e.layerId} · {e.message}</li>)}</ul><button disabled={busy||saving} onClick={applySafeCorrections}>{localProposal.edits.some(e=>e.requiresReview)?"应用已列出的本地修正":"应用安全格式修正"}</button><p className="hint">不调用模型，不移动控件或猜测数据源。字体二选一需确认上方选择；修正后重新完整校验，原始响应保留。</p></details>}
             {repairScope&&<div className="ai-design-repair"><p>可仅修复{repairScope.layerIds.length}个报错图层；将调用当前配置模型，可能产生费用。不会自动采用设计，请在预览中检查位置、字体和绑定。</p><button disabled={busy||saving||repairRounds>=DESIGN_REPAIR_MAX_ROUNDS} onClick={()=>void repairDesign()}>AI 局部修复（{repairRounds}/{DESIGN_REPAIR_MAX_ROUNDS}）</button>{repairRounds>=DESIGN_REPAIR_MAX_ROUNDS&&<p>本次设计的2轮局部修复已用完；原始响应保留，可调整要求后重新生成。</p>}</div>}
             {(normalizations.length>0||repairRounds>0)&&<details><summary>修正记录</summary><ul>{normalizations.map((e,i)=><li key={"local"+i}>{e.layerId} · {e.message}</li>)}{repairChanges.map((e,i)=><li key={"ai"+i}>{e.layerId} · AI调整字段：{e.fields.join("、")}</li>)}</ul><button onClick={downloadRepairRecord}>下载修正记录</button></details>}
-            {workingRaw&&workingRaw!==raw&&<details><summary>修正后的设计响应</summary><pre className="ai-design-raw">{workingRaw}</pre></details>}
+            {workingRaw&&workingRaw!==raw&&<details><summary>{choices.layoutMode==="intent"?"程序实例化后的设计响应":"修正后的设计响应"}</summary><pre className="ai-design-raw">{workingRaw}</pre></details>}
             {normalizations.length>0&&<p role="status">已应用{normalizations.length}项本地格式修正，布局问题仍需通过校验。</p>}
             {raw && (
               <details>

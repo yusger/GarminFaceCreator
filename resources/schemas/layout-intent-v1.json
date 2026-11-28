@@ -1,0 +1,181 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:gfc:layout-intent:1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "protocol",
+    "composition",
+    "palette",
+    "fonts",
+    "density",
+    "sourceOrder",
+    "labels",
+    "motif",
+    "aodSources"
+  ],
+  "properties": {
+    "protocol": {
+      "const": "gfc-layout-intent-v1"
+    },
+    "composition": {
+      "enum": [
+        "balanced",
+        "stacked"
+      ]
+    },
+    "palette": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "background",
+        "primary",
+        "secondary",
+        "accent",
+        "aod"
+      ],
+      "properties": {
+        "background": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "primary": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "secondary": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "accent": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "aod": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        }
+      }
+    },
+    "fonts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "clock",
+        "data"
+      ],
+      "properties": {
+        "clock": {
+          "enum": [
+            "chalk",
+            "chalkHan",
+            "sonar_label_font",
+            "sonar_number_font",
+            "rajdhani_light",
+            "rajdhani_bold"
+          ]
+        },
+        "data": {
+          "enum": [
+            "chalk",
+            "chalkHan",
+            "sonar_label_font",
+            "sonar_number_font",
+            "rajdhani_light",
+            "rajdhani_bold"
+          ]
+        }
+      }
+    },
+    "density": {
+      "enum": [
+        "comfortable",
+        "compact"
+      ]
+    },
+    "labels": {
+      "enum": [
+        "short",
+        "none"
+      ]
+    },
+    "motif": {
+      "enum": [
+        "none",
+        "yinYang",
+        "asset"
+      ]
+    },
+    "sourceOrder": {
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 22,
+      "maxItems": 22,
+      "items": {
+        "enum": [
+          "heartRate",
+          "steps",
+          "battery",
+          "calories",
+          "distance",
+          "temperature",
+          "stress",
+          "recoveryHours",
+          "floorsClimbed",
+          "intensityMinutes",
+          "humidity",
+          "uvIndex",
+          "altitude",
+          "windSpeed",
+          "oxygenSaturation",
+          "phoneConnected",
+          "moveBarLevel",
+          "precipitationChance",
+          "windBearing",
+          "sunrise",
+          "sunset",
+          "moonIllumination"
+        ]
+      }
+    },
+    "aodSources": {
+      "type": "array",
+      "uniqueItems": true,
+      "maxItems": 22,
+      "items": {
+        "enum": [
+          "heartRate",
+          "steps",
+          "battery",
+          "calories",
+          "distance",
+          "temperature",
+          "stress",
+          "recoveryHours",
+          "floorsClimbed",
+          "intensityMinutes",
+          "humidity",
+          "uvIndex",
+          "altitude",
+          "windSpeed",
+          "oxygenSaturation",
+          "phoneConnected",
+          "moveBarLevel",
+          "precipitationChance",
+          "windBearing",
+          "sunrise",
+          "sunset",
+          "moonIllumination"
+        ]
+      }
+    },
+    "templateId": {
+      "enum": [
+        "core",
+        "panorama",
+        "well"
+      ]
+    },
+    "assetReferenceId": false
+  }
+}

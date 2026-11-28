@@ -1,7 +1,7 @@
 export const REPAIR_PROMPT_VERSION="repair-1-recorded-usage";
 import type {RequestContext} from "./requestContext";
 export const ENGINEERING_PROMPT_VERSION="engineering-22-exact-device-font-faces";
-export const DESIGN_PROMPT_VERSION = "design-20-measured-layout";
+export const DESIGN_PROMPT_VERSION = "design-21-layout-intent-measured-layout";
 export const CHAT_PROMPT_VERSION = "chat-20-component-styles";
 const KEY = "gfc-ai-request-history-v1";
 const MAX_BYTES = 512 * 1024;
