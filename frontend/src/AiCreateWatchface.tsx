@@ -1,3 +1,4 @@
+import {designRepairScope,mergeDesignRepair,DESIGN_REPAIR_MAX_ROUNDS,type DesignRepairChange} from "./designRepair";
 import {prepareVisualKit} from "./visualKits";
 import TemplatePicker from "./TemplatePicker";
 import BackgroundPicker from "./BackgroundPicker";
@@ -12,10 +13,11 @@ import {
   parseDesign,
   readDesignReference,
   type DesignChoices,
+  type DesignNormalization,
   type DesignReference,
   type DesignStyle,
 } from "./aiDesign";
-import { requestDesign, GenerationFailure } from "./api";
+import { requestDesign, requestDesignRepair, GenerationFailure } from "./api";
 import Scene, { type Preview } from "./Scene";
 import Models from "./Models";
 import { download } from "./storage";
@@ -45,8 +47,12 @@ export default function AiCreateWatchface({
     sources: ["heartRate", "steps", "battery"],
     instruction: "简洁清晰，时间突出，青色点缀，保留独立可编辑的数据控件。",
   });
+  const [workingRaw,setWorkingRaw]=useState("");
+  const [repairRounds,setRepairRounds]=useState(0);
+  const [repairChanges,setRepairChanges]=useState<DesignRepairChange[]>([]);
+  const [repairResponses,setRepairResponses]=useState<string[]>([]);
   const [preparingFonts,setPreparingFonts]=useState(false);
-  const [normalizations,setNormalizations]=useState<{layerId:string;field:string;message:string}[]>([]);
+  const [normalizations,setNormalizations]=useState<DesignNormalization[]>([]);
   const [background,setBackground]=useState<BackgroundChoice>(defaultBackground);
   const [backgroundBusy,setBackgroundBusy]=useState(false);
   const [step, setStep] = useState(0),
@@ -77,12 +83,12 @@ export default function AiCreateWatchface({
     setChoices((c) => ({ ...c, ...patch }));
     setResult(null);
     setError("");
-    setRaw("");setNormalizations([]);
+    setRaw("");setWorkingRaw("");setRepairRounds(0);setRepairChanges([]);setRepairResponses([]);setNormalizations([]);
   }
   function changeRefs(next: DesignReference[]) {
     setRefs(next);
     setResult(null);
-    setRaw("");setNormalizations([]);
+    setRaw("");setWorkingRaw("");setRepairRounds(0);setRepairChanges([]);setRepairResponses([]);setNormalizations([]);
     setError("");
   }
   async function addImages(files: FileList | null) {
@@ -118,11 +124,11 @@ export default function AiCreateWatchface({
     controller.current = c;
     setBusy(true);
     setError("");
-    setRaw("");setNormalizations([]);
+    setRaw("");setWorkingRaw("");setRepairRounds(0);setRepairChanges([]);setRepairResponses([]);setNormalizations([]);
     try {
       const text = await requestDesign(profile, choices, refs, c.signal);
       if (!alive.current || c.signal.aborted) return;
-      setRaw(text);
+      setRaw(text);setWorkingRaw(text);
       const safe = {
         ...choices,
         instruction: profile.key
@@ -149,15 +155,39 @@ export default function AiCreateWatchface({
     }
   }
   async function applySafeCorrections(){
-    const proposal=normalizeDesignResponse(raw);if(!proposal.edits.length||busy)return;
-    const c=new AbortController();controller.current=c;setBusy(true);setPreparingFonts(true);setNormalizations(proposal.edits);
+    const proposal=normalizeDesignResponse(workingRaw||raw);if(!proposal.edits.length||busy)return;
+    const c=new AbortController();controller.current=c;setBusy(true);setPreparingFonts(true);setNormalizations(previous=>[...previous,...proposal.edits]);setWorkingRaw(proposal.raw);
     try{
       const safe={...choices,instruction:profile?.key?choices.instruction.replaceAll(profile.key,"[REDACTED]"):choices.instruction};
       const p=await prepareVisualKit(parseDesign(proposal.raw,safe,refs),choices.layoutTemplateId);
       if(!alive.current||c.signal.aborted)return;
-      p.designBrief=JSON.stringify({...JSON.parse(p.designBrief||"{}"),normalizations:proposal.edits});setResult(applyBackground(p,background));setError("");
+      p.designBrief=JSON.stringify({...JSON.parse(p.designBrief||"{}"),normalizations:[...normalizations,...proposal.edits],designRepair:{rounds:repairRounds,changes:repairChanges}});setResult(applyBackground(p,background));setError("");
     }catch(e){if(alive.current&&!c.signal.aborted)setError("格式修正后仍未通过校验：\n"+(e as Error).message);}
     finally{if(alive.current){setBusy(false);setPreparingFonts(false);controller.current=null;}}
+  }
+  const currentRaw=workingRaw||raw;
+  const localProposal=error&&currentRaw?normalizeDesignResponse(currentRaw):{raw:currentRaw,edits:[]};
+  const repairScope=error&&currentRaw&&!result?designRepairScope(currentRaw,choices,refs):null;
+  async function repairDesign(){
+    if(!profile||busy||saving||controller.current||!repairScope||repairRounds>=DESIGN_REPAIR_MAX_ROUNDS)return;
+    const c=new AbortController();controller.current=c;setBusy(true);setResult(null);
+    const round=repairRounds+1;setRepairRounds(round);
+    try{
+      const reply=await requestDesignRepair(profile,currentRaw,choices,refs,round,c.signal);
+      if(!alive.current||c.signal.aborted)return;
+      setRepairResponses(previous=>[...previous,reply]);
+      const proposal=mergeDesignRepair(currentRaw,reply,choices,refs);
+      setWorkingRaw(proposal.raw);setRepairChanges(previous=>[...previous,...proposal.changes]);
+      setPreparingFonts(!!choices.layoutTemplateId);
+      const candidate=await prepareVisualKit(parseDesign(proposal.raw,choices,refs),choices.layoutTemplateId);
+      if(!alive.current||c.signal.aborted)return;
+      candidate.designBrief=JSON.stringify({...JSON.parse(candidate.designBrief||"{}"),designRepair:{rounds:round,changes:[...repairChanges,...proposal.changes]},normalizations});
+      setResult(applyBackground(candidate,background));setError("");
+    }catch(e){if(alive.current)setError(c.signal.aborted?"已取消局部修复，原始响应和已定位问题保留。":"局部修复尚未通过：\n"+(e as Error).message);}
+    finally{if(alive.current){setBusy(false);setPreparingFonts(false);controller.current=null;}}
+  }
+  function downloadRepairRecord(){
+    download("ai-design-repair-record.json",{original:raw,current:currentRaw,normalizations,rounds:repairRounds,changes:repairChanges,responses:repairResponses});
   }
   function downloadResponse() {
     const url = URL.createObjectURL(
@@ -550,7 +580,10 @@ export default function AiCreateWatchface({
             {error && (
               <div className="ai-design-error" role="alert" style={{whiteSpace:"pre-line"}}>{error}</div>
             )}
-            {error&&raw&&normalizeDesignResponse(raw).edits.length>0&&<details><summary>可在本地修正的格式问题</summary><ul>{normalizeDesignResponse(raw).edits.map((e,i)=><li key={i}>{e.layerId} · {e.message}</li>)}</ul><button disabled={busy||saving} onClick={applySafeCorrections}>应用安全格式修正</button><p className="hint">不调用模型，不移动控件、不更换字体或数据；修正后重新完整校验，原始响应保留。</p></details>}
+            {error&&localProposal.edits.length>0&&<details><summary>可在本地修正的格式问题</summary><ul>{localProposal.edits.map((e,i)=><li key={i}>{e.layerId} · {e.message}</li>)}</ul><button disabled={busy||saving} onClick={applySafeCorrections}>{localProposal.edits.some(e=>e.requiresReview)?"应用已列出的本地修正":"应用安全格式修正"}</button><p className="hint">不调用模型，不移动控件或猜测数据源。字体二选一需确认上方选择；修正后重新完整校验，原始响应保留。</p></details>}
+            {repairScope&&<div className="ai-design-repair"><p>可仅修复{repairScope.layerIds.length}个报错图层；将调用当前配置模型，可能产生费用。不会自动采用设计，请在预览中检查位置、字体和绑定。</p><button disabled={busy||saving||repairRounds>=DESIGN_REPAIR_MAX_ROUNDS} onClick={()=>void repairDesign()}>AI 局部修复（{repairRounds}/{DESIGN_REPAIR_MAX_ROUNDS}）</button>{repairRounds>=DESIGN_REPAIR_MAX_ROUNDS&&<p>本次设计的2轮局部修复已用完；原始响应保留，可调整要求后重新生成。</p>}</div>}
+            {(normalizations.length>0||repairRounds>0)&&<details><summary>修正记录</summary><ul>{normalizations.map((e,i)=><li key={"local"+i}>{e.layerId} · {e.message}</li>)}{repairChanges.map((e,i)=><li key={"ai"+i}>{e.layerId} · AI调整字段：{e.fields.join("、")}</li>)}</ul><button onClick={downloadRepairRecord}>下载修正记录</button></details>}
+            {workingRaw&&workingRaw!==raw&&<details><summary>修正后的设计响应</summary><pre className="ai-design-raw">{workingRaw}</pre></details>}
             {normalizations.length>0&&<p role="status">已应用{normalizations.length}项本地格式修正，布局问题仍需通过校验。</p>}
             {raw && (
               <details>

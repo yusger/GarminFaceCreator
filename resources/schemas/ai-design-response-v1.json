@@ -593,6 +593,155 @@
                 ]
               }
             }
+          },
+          {
+            "if": {
+              "required": [
+                "fontId"
+              ]
+            },
+            "then": {
+              "properties": {
+                "garminFont": {
+                  "const": "auto"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "metric",
+                    "meter",
+                    "chart"
+                  ]
+                }
+              },
+              "required": [
+                "kind"
+              ]
+            },
+            "then": {
+              "required": [
+                "source"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "meter"
+                }
+              },
+              "required": [
+                "kind"
+              ]
+            },
+            "then": {
+              "properties": {
+                "source": {
+                  "enum": [
+                    "steps",
+                    "battery",
+                    "oxygenSaturation",
+                    "moveBarLevel"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "time"
+                }
+              },
+              "required": [
+                "kind"
+              ]
+            },
+            "then": {
+              "required": [
+                "timePart"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "hand"
+                }
+              },
+              "required": [
+                "kind"
+              ]
+            },
+            "then": {
+              "required": [
+                "handType"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "ring"
+                }
+              },
+              "required": [
+                "kind"
+              ]
+            },
+            "then": {
+              "required": [
+                "ringSource"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "date"
+                }
+              },
+              "required": [
+                "kind"
+              ]
+            },
+            "then": {
+              "required": [
+                "dateLocale"
+              ],
+              "properties": {
+                "dateLocale": {
+                  "const": "en"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "aod": {
+                  "const": true
+                }
+              },
+              "required": [
+                "aod"
+              ]
+            },
+            "then": {
+              "required": [
+                "aodColor"
+              ]
+            }
           }
         ]
       }

@@ -150,9 +150,11 @@ export function layerInputIssues(value:unknown,index:number):DesignIssue[]{
  if(value.fontId!==undefined){
   if(!libraryFonts.some(f=>f.id===value.fontId))add("fontId","FONT_NOT_APPROVED","仅能使用批准的字体库ID");
   if(!["time","date","text","metric","chart"].includes(value.kind))add("fontId","FONT_KIND_UNSUPPORTED","此控件不支持字体");
-  if(value.garminFont!==undefined&&value.garminFont!=="auto")add("fontId","FONT_CONFLICT","字体库ID不能与设备字体叠用");
+  if(value.garminFont!==undefined&&value.garminFont!=="auto")add("fontId","FONT_CONFLICT","字体库fontId与设备garminFont互斥；保留fontId时删除garminFont或设为auto");
   if(value.fontId!=="chalkHan"&&(value.dateLocale==="zh"||/[\u2e80-\u9fff]/.test((value.text||"")+(value.label||"")+(value.unit||""))))add("fontId","FONT_GLYPH_SCOPE","中文请使用毛笔中文字体；其他字体缺字须在生成前检查");
  }
+ if(["metric","meter","chart"].includes(value.kind)&&value.source===undefined)add("source","SOURCE_REQUIRED","缺少必需数据源source；请从本次勾选的数据源中明确选择，程序不会猜测");
+ if(value.kind==="polygon"&&!validPolygon(value.polygonPoints))add("polygonPoints","POLYGON_INVALID","AI多边形无效：需要3–32个归一化顶点，不重复首尾点，不自交或包含相邻共线点");
  if(value.chart!==undefined&&(!object(value.chart)||value.kind!=="chart"))add("chart","INVALID_CHART","图表配置须为chart对象");
  if(value.id!==undefined&&(typeof value.id!=="string"||!/^[a-zA-Z0-9_-]{1,100}$/.test(value.id)))add("id","INVALID_ID","须为1–100个字母、数字、下划线或短横线");
  if(value.name!==undefined&&(typeof value.name!=="string"||!value.name.trim()||value.name.length>80))add("name","INVALID_NAME","名称须为1–80个字符");
@@ -183,15 +185,62 @@ export function designResponseSchema(c:DesignChoices){
   chart:chartSchema(),
   handShape:{type:"object",additionalProperties:false,required:["id","version","points"],properties:{id:{type:"string",pattern:"^[a-z][a-z0-9-]{0,79}$"},version:{type:"string",pattern:"^[0-9]+[.][0-9]+[.][0-9]+$"},points:points(-1,1)}}
  });
- return {$schema:"https://json-schema.org/draft/2020-12/schema",$id:"urn:gfc:ai-design-response:1",type:"object",additionalProperties:false,required:["backgroundColor","layers"],properties:{backgroundColor:{type:"string",pattern:"^#[0-9a-fA-F]{6}$"},layers:{type:"array",minItems:1,maxItems:designBudget(c).maxLayers,items:{type:"object",additionalProperties:false,required:["id","name","kind","x","y","w","h","size","color","aod"],properties,allOf:[{if:{properties:{kind:{const:"date"},dateLocale:{const:"zh"}},required:["kind","dateLocale"]},then:{not:{required:["dateFormat"]}}}]}}}};
+ return {$schema:"https://json-schema.org/draft/2020-12/schema",$id:"urn:gfc:ai-design-response:1",type:"object",additionalProperties:false,required:["backgroundColor","layers"],properties:{backgroundColor:{type:"string",pattern:"^#[0-9a-fA-F]{6}$"},layers:{type:"array",minItems:1,maxItems:designBudget(c).maxLayers,items:{type:"object",additionalProperties:false,required:["id","name","kind","x","y","w","h","size","color","aod"],properties,allOf:[
+ {if:{properties:{kind:{const:"date"},dateLocale:{const:"zh"}},required:["kind","dateLocale"]},then:{not:{required:["dateFormat"]}}},
+ {if:{required:["fontId"]},then:{properties:{garminFont:{const:"auto"}}}},
+ {if:{properties:{kind:{enum:["metric","meter","chart"]}},required:["kind"]},then:{required:["source"]}},
+ {if:{properties:{kind:{const:"meter"}},required:["kind"]},then:{properties:{source:{enum:c.sources.filter(s=>meterSources.includes(s))}}}},
+ {if:{properties:{kind:{const:"time"}},required:["kind"]},then:{required:["timePart"]}},
+ {if:{properties:{kind:{const:"hand"}},required:["kind"]},then:{required:["handType"]}},
+ {if:{properties:{kind:{const:"ring"}},required:["kind"]},then:{required:["ringSource"]}},
+ {if:{properties:{kind:{const:"date"}},required:["kind"]},then:{required:["dateLocale"],properties:{dateLocale:{const:c.dateLocale}}}},
+ {if:{properties:{aod:{const:true}},required:["aod"]},then:{required:["aodColor"]}}
+ ]}}}};
 }
+export type DesignNormalization={layerId:string;field:string;message:string;requiresReview?:boolean};
 export function normalizeDesignResponse(raw:string){
- const edits:{layerId:string;field:string;message:string}[]=[];
- try{if(raw.length>300000)return {raw,edits};const fenced=/^```(?:json)?\s*\n([\s\S]*?)\n```$/.exec(raw.trim()),data=JSON.parse(fenced?fenced[1]:raw);if(!object(data)||!Array.isArray(data.layers)||data.layers.length>80)return {raw,edits};
- for(const l of data.layers){if(!object(l))continue;if(l.size===undefined&&["rect","circle","line","polygon"].includes(l.kind)){l.size=layer(l.kind).size;edits.push({layerId:String(l.id||l.name),field:"size",message:"为基础形状补齐未用于绘制文字的默认size"});}if(l.kind==="hand"&&l.handShape==="line"){delete l.handShape;edits.push({layerId:String(l.id||l.name),field:"handShape",message:"直线指针使用默认轮廓，移除无效的line字符串"});}}
- return {raw:edits.length?JSON.stringify(data,null,2):raw,edits};}catch{return {raw,edits:[]};}
+ const edits:DesignNormalization[]=[];
+ try{
+  if(raw.length>300000)return {raw,edits};
+  const fenced=/^```(?:json)?\s*\n([\s\S]*?)\n```$/.exec(raw.trim()),data=JSON.parse(fenced?fenced[1]:raw);
+  if(!object(data)||!Array.isArray(data.layers)||data.layers.length>80)return {raw,edits};
+  for(const l of data.layers){
+   if(!object(l))continue;
+   const layerId=String(l.id||l.name);
+   if(l.size===undefined&&["rect","circle","line","polygon"].includes(l.kind)){
+    l.size=layer(l.kind).size;edits.push({layerId,field:"size",message:"为基础形状补齐未用于绘制文字的默认size"});
+   }
+   if(l.kind==="hand"&&l.handShape==="line"){
+    delete l.handShape;edits.push({layerId,field:"handShape",message:"直线指针使用默认轮廓，移除无效的line字符串"});
+   }
+   if(l.fontId!==undefined&&l.garminFont!==undefined&&l.garminFont!=="auto"&&libraryFonts.some(f=>f.id===l.fontId)&&["time","date","text","metric","chart"].includes(l.kind)){
+    const old=l.garminFont;delete l.garminFont;
+    edits.push({layerId,field:"garminFont",requiresReview:true,message:`字体二选一：保留字体库 ${l.fontId}，移除设备字体 ${old}；请确认采用此字体选择`});
+   }
+   if(l.kind==="polygon"&&Array.isArray(l.polygonPoints)&&l.polygonPoints.length>=3&&l.polygonPoints.length<=33&&l.polygonPoints.every((p:unknown)=>Array.isArray(p)&&p.length===2&&p.every(n=>typeof n==="number"&&Number.isFinite(n)))){
+    const original=l.polygonPoints as [number,number][],points=original.map(p=>[...p] as [number,number]);
+    // Exact duplicates and exactly collinear interior points only: no snapping or shape changes.
+    if(points.length>3&&points[0][0]===points.at(-1)![0]&&points[0][1]===points.at(-1)![1])points.pop();
+    let changed=true;
+    while(changed&&points.length>3){changed=false;for(let i=0;i<points.length;i++){
+     const a=points[(i+points.length-1)%points.length],b=points[i],c=points[(i+1)%points.length];
+     const cross=(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
+     if(cross===0&&b[0]>=Math.min(a[0],c[0])&&b[0]<=Math.max(a[0],c[0])&&b[1]>=Math.min(a[1],c[1])&&b[1]<=Math.max(a[1],c[1])){points.splice(i,1);changed=true;break;}
+    }}
+    if(points.length<original.length&&validPolygon(points)){
+     l.polygonPoints=points;edits.push({layerId,field:"polygonPoints",message:`保留原轮廓，移除重复闭合点/共线中间点（${original.length}→${points.length}顶点）`});
+    }
+   }
+  }
+  return {raw:edits.length?JSON.stringify(data,null,2):raw,edits};
+ }catch{return {raw,edits:[]};}
 }
-
+export function circularDesignBands(){
+ return [[32,64],[90,150],[175,255],[300,334],[344,374],[382,412]].map(([top,bottom])=>{
+  const dy=Math.max(Math.abs(top-227),Math.abs(bottom-227)),half=Math.sqrt(215**2-dy**2);
+  return {top,bottom,minX:Math.ceil(227-half),maxRight:Math.floor(227+half)};
+ });
+}
 export function validateDesignChoices(
   c: DesignChoices,
   refs: DesignReference[],
@@ -240,6 +289,8 @@ export function designPayload(c: DesignChoices, refs: DesignReference[]) {
       height: 454,
       shape: "circle",
       safeInset: 12,
+      rectangleRule:"All four corners must satisfy (x-227)^2+(y-227)^2 <= 215^2 for a 12-unit safe inset. Staying in the 454-square alone is not enough. Avoid three wide columns in the bottom band.",
+      safeRectangleBands:circularDesignBands(),
     },
     choices: c,
     layoutTemplate: c.layoutTemplateId ? (()=>{const t=layoutTemplate(c.layoutTemplateId)!;return {id:t.id,version:t.version,mode:t.mode,backgroundColor:t.backgroundColor,visualKit:t.visualKit,layers:t.layers.map(l=>{const {customFont,libraryIcon,...fields}=l;return {...fields,...(customFont?{fontId:customFont.id}:{}),...(libraryIcon?{iconId:libraryIcon.id}:{})};}),policy:"Use as editable composition guidance; current selected sources/time style override template defaults. Only keep selected data; fontId/iconId select approved resources. For visual kits use at most8 distinct fontId and physical-size groups; fonts are rasterized locally for exact layout. Use an independent AOD layer for any different sleep font size. activeVisible:false with aod:true is a valid independent sleep-only layer; do not require it visible in active mode. Do not add unselected data."};})() : undefined,
@@ -254,7 +305,7 @@ export function designPayload(c: DesignChoices, refs: DesignReference[]) {
     contract: {
       kinds,
       allowedLayerFields: designFields,
-      layerRules:{chart:"ONE chart object with nested chart configuration; unit day with steps/distance/calories or unit hour with heartRate only; length1..7; bar/trapezoid/segmented/line/area. Hour aggregation mean/max/min/last, no sum. Up to4 charts; real history nullable, browser demonstration only. ECG unsupported.",required:["id","name","kind","x","y","w","h","size","color","aod"],metricDecoration:"boolean; false for numeric-only readouts",dateFormat:"English date only: monthDayWeek or weekdayDay; omit for Chinese dates",handShape:"Ordinary line hands MUST omit handShape. Custom shape is an object {id,version,points}, never the string line",geometry:"Circle center227,227 radius227. Essential information must remain within the circular drawing area. For non-text rectangles all four corners must fit; for text allow for longest readings, font bounds and missing values. Decorations alone may intentionally allowClip. Array order is back-to-front; legal overlap includes backgrounds, ticks and hands."},
+      layerRules:{fontSelection:"Choose exactly one font route: library fontId (omit garminFont, or auto) OR device garminFont (omit fontId). Never emit both named fonts.",source:"metric, meter and chart MUST explicitly include source from choices.sources; names such as battery-meter do not create a binding.",polygon:"polygonPoints are normalized0..1 and implicitly closed. Never repeat the first point at the end; omit adjacent collinear points. Use circles and available images for curved motifs rather than invalid outlines.",chart:"ONE chart object with nested chart configuration; unit day with steps/distance/calories or unit hour with heartRate only; length1..7; bar/trapezoid/segmented/line/area. Hour aggregation mean/max/min/last, no sum. Up to4 charts; real history nullable, browser demonstration only. ECG unsupported.",required:["id","name","kind","x","y","w","h","size","color","aod"],metricDecoration:"boolean; false for numeric-only readouts",dateFormat:"English date only: monthDayWeek or weekdayDay; omit for Chinese dates",handShape:"Ordinary line hands MUST omit handShape. Custom shape is an object {id,version,points}, never the string line",geometry:"Circle center227,227 radius227. Essential information must remain within the circular drawing area. For non-text rectangles all four corners must fit; for text allow for longest readings, font bounds and missing values. Decorations alone may intentionally allowClip. Array order is back-to-front; legal overlap includes backgrounds, ticks and hands."},
       maxLayers: designBudget(c).maxLayers,
       complexityBudget:designBudget(c),
       visualStyle:c.look||"free",
@@ -490,8 +541,10 @@ export function parseDesign(
     if (["time", "date", "metric"].includes(item.kind) && item.allowClip)
       throw Error("重要数据不能声明允许裁切");
     validateChart(item);
-    if (crossesScreen(item))
-      throw Error("图层“" + item.name + "”越出圆屏，请调整要求后重新生成");
+    if (crossesScreen(item)) {
+      issues.push({index,layerId:identity,field:"bounds",code:"CIRCLE_OVERFLOW",message:`图层“${item.name}”越出圆屏（x=${item.x}, y=${item.y}, w=${item.w}, h=${item.h}）；请参考圆屏安全区域调整位置/尺寸，不能用allowClip隐藏错误`});
+      return null;
+    }
     return item;
    }catch(e){issues.push({index,layerId:identity,field:"layer",code:"SEMANTIC_INVALID",message:(e as Error).message});return null;}
   });
