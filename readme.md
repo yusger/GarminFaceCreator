@@ -12,7 +12,7 @@
 
 支持设计、预览、AI 创建及真实 PRG 编译。匿名体验默认每个 IP 每分钟最多提交 6 次、每天编译 30 次，全站每天 200 次；配额按北京时间重置，同一公网 IP 的访问者共享配额。模型需自行配置，调用费用由相应模型服务商收取。
 
-任务查询、日志、下载和取消均使用独立访问凭证；凭证保存在当前浏览器会话，不随项目导出。丢失会话或升级前的旧任务需要重新编译。公开站不适合上传敏感项目；生产使用建议自行部署。详见[公开体验站防护与限制](docs/public-demo-security.md)。
+任务查询、日志、下载和取消均使用独立访问凭证；凭证保存在当前浏览器会话，不随项目导出。丢失会话或升级前的旧任务需要重新编译。公开站不适合上传敏感项目；生产使用建议自行部署。详见[公开体验站防护与限制](docs/deployment/public-demo-security.md)。
 
 ## 页面截图
 
@@ -22,7 +22,7 @@
 
 “表盘项目”分为“内置表盘”和“我的表盘”：默认参考不可删除，使用时创建本地副本；自主参考优先排列。
 
-内置自主参考 [trail](docs/native454.md) 包含 Apex、Trail、Vital 三套主题，使用标准默认参考标签。整包 SDK 与模拟器已通过，完整 AOD/边界矩阵与真机验收仍待完成。
+内置自主参考 [trail](docs/guides/reference-watchfaces.md) 包含 Apex、Trail、Vital 三套主题，使用标准默认参考标签。整包 SDK、双尺寸固定矩阵、模拟器菜单与 Sleep 已有证据；全部配置组合和真机验收仍待完成，独立 AI 工程另行验收。
 
 ### AI 创建表盘
 
@@ -32,7 +32,7 @@
 
 ![AI创建：可编辑设计预览与采用](docs/screenshots/ai-create-45mm.png)
 
-以上AI向导截图使用固定测试响应，展示操作与数据链路，不代表真实模型的设计质量。付费模型的独立实测及失败差异见[工程生成对照记录](docs/paid-model-native454-comparison.md)。另见[设备选择](docs/screenshots/ai-create-device.png)和[混合模式示例](docs/screenshots/ai-create-41mm.png)。
+以上AI向导截图使用固定测试响应，展示操作与数据链路，不代表真实模型的设计质量。付费模型的独立实测及失败差异见[工程生成对照记录](docs/archive/paid-model-native454-comparison.md)。另见[设备选择](docs/screenshots/ai-create-device.png)和[混合模式示例](docs/screenshots/ai-create-41mm.png)。
 
 ### 可视化编辑器
 
@@ -48,13 +48,13 @@
 
 ## 帮助与关于
 
-从侧栏或编辑器工具栏打开“帮助与关于”，搜索快速开始、导出安装、常见问题和设计提醒；关于页提供来源致谢与手动服务状态检查。详见[使用说明](docs/help-about.md)。
+从侧栏或编辑器工具栏打开“帮助与关于”，搜索快速开始、导出安装、常见问题和设计提醒；关于页提供来源致谢与手动服务状态检查。详见[使用说明](docs/guides/help-about.md)。
 
 ![帮助与关于](docs/screenshots/help-about.png)
 
 ## 已实现功能
 
-- 可选 [SDK 原生验证](docs/native-verification.md)：新版 Venu 4 本地工程可在独立 Linux worker 中运行，查看与下载受凭证保护的原生截图及报告；默认关闭，与编译结果、网页模拟和真机验收分别记录。
+- 可选 [SDK 原生验证](docs/deployment/native-verification.md)：新版 Venu 4 本地工程可在独立 Linux worker 中运行，查看与下载受凭证保护的原生截图及报告；默认关闭，与编译结果、网页模拟和真机验收分别记录。
 
 - 素材库内置胶囊数据行、分段电量轨、图标数据列和三色数据层叠；添加为单个复合对象，支持整体操作、右侧部件启用/亮屏/息屏开关、内部编辑及拆解，源码附带许可。
 
@@ -106,7 +106,7 @@
 
 AI创建首版提供24小时制和整数秒；12h/AMPM、农历、节气、节假日、通知数及平滑扫秒暂未开放。参考图分为风格参考、布局参考和实际素材；仅实际素材被引用后进入项目。图片输入需要模型支持图片理解，首版不提供自动生图。
 
-特殊原生效果在生成工程时由模型实现，网页仅显示基础或静态近似，实际效果需模拟器/真机核对。详见[AI创建操作说明](docs/ai-create.md)及[基础规范v1.1](docs/standards/watchface-basic-spec.md)。
+特殊原生效果在生成工程时由模型实现，网页仅显示基础或静态近似，实际效果需模拟器/真机核对。详见[AI创建操作说明](docs/guides/ai-workflow.md)及[基础规范v1.1](docs/standards/watchface-basic-spec.md)。
 
 ## 支持设备
 
@@ -118,7 +118,7 @@ AI创建首版提供24小时制和整数秒；12h/AMPM、农历、节气、节�
 | Forerunner | Forerunner 970 | 47mm | 454 |
 | fēnix | fēnix 8 AMOLED | 43 / 47 / 51mm | 416 / 454 / 454 |
 
-均为圆形 AMOLED。设计使用统一的 454×454 坐标，生成提示包含目标型号、实际分辨率与缩放要求。内置参考工程当前以 Venu 4 45mm 为目标，可在其独立副本中添加设备适配，但仍需逐设备生成、编译与验证。见[多设备适配说明](docs/multi-device.md)。
+均为圆形 AMOLED。设计使用统一的 454×454 坐标，生成提示包含目标型号、实际分辨率与缩放要求。内置参考工程当前以 Venu 4 45mm 为目标，可在其独立副本中添加设备适配，但仍需逐设备生成、编译与验证。见[多设备适配说明](docs/guides/multi-device.md)。
 
 ## 架构与数据流
 
@@ -139,7 +139,7 @@ flowchart LR
 - 模型请求由浏览器直连，服务商需要允许 CORS；后端不提供模型代理。
 - 编译服务不执行上传的 Shell 或构建脚本。
 - 编译配额、上传超时、存储预算及审计日志上限统一在 [backend/appsettings.json](backend/appsettings.json) 中配置，修改后需重启后端；已用次数单独持久化。
-- 支持带限流、每日配额和任务访问凭证的匿名体验；尚未提供账号登录、完整多租户隔离或专业 DDoS 防护。详见[公开部署防护说明](docs/public-demo-security.md)。
+- 支持带限流、每日配额和任务访问凭证的匿名体验；尚未提供账号登录、完整多租户隔离或专业 DDoS 防护。详见[公开部署防护说明](docs/deployment/public-demo-security.md)。
 
 ## 开始使用
 
@@ -155,33 +155,34 @@ dotnet build backend/GarminFaceCreator.Api.csproj -c Release
 
 仅开发前端：`npm run dev`，默认访问 `http://localhost:5173`。未连接编译服务时可以编辑和导出设计，不能生成 PRG。
 
-完整部署、SDK 初始化与目录挂载见 [后端部署说明](docs/backend-deployment.md)。SDK、设备包、字体和私钥不随仓库分发，需要自行准备。
+完整部署、SDK 初始化与目录挂载见 [后端部署说明](docs/deployment/backend-deployment.md)。SDK、设备包、字体和私钥不随仓库分发，需要自行准备。
 
 ## 文档与目录
 
-- [AI创建表盘：设计、调整、生成工程与编译](docs/ai-create.md)
+完整分类入口见[文档目录](docs/README.md)，当前结论见[验收状态](docs/development/acceptance-status.md)。
+
+- [AI创建表盘：设计、调整、生成工程与编译](docs/guides/ai-workflow.md)
 - [表盘设计基础规范v1.1](docs/standards/watchface-basic-spec.md)
 - [设计包接入规范v1.2](docs/standards/watchface-package-standard.md)
-- [SONAR样包与历史评审](docs/sonar-package-review.md)
-- [页面使用与功能范围](docs/frontend-running.md)
-- [后端 API 与容器部署](docs/backend-deployment.md)
-- [前端设计规划](docs/frontend-design.md)
-- [源码工程导出](docs/source-export.md)
-- [内容来源与许可分发](docs/attribution.md)
-- [内置图标素材库](docs/icon-library.md)
-- [本地生成试点](docs/local-generator.md)
-- [受限 AI 修复](docs/ai-repair.md)
-- [设备与隐私自测](docs/device-self-test.md)
-- [预览差异与验证范围](docs/preview-limitations.md)
+- [SONAR样包与历史评审](docs/archive/sonar-package-review.md)
+- [页面使用与功能范围](docs/guides/editor-guide.md)
+- [后端 API 与容器部署](docs/deployment/backend-deployment.md)
+- [初期前端设计（历史）](docs/archive/frontend-design.md)
+- [源码工程导出](docs/guides/source-export.md)
+- [内容来源与许可分发](docs/guides/attribution.md)
+- [内置图标素材库](docs/guides/icon-library.md)
+- [本地生成试点](docs/development/local-generator.md)
+- [设备与隐私自测](docs/guides/device-self-test.md)
+- [预览差异与验证范围](docs/guides/preview-limitations.md)
 - [问题反馈与功能建议](https://github.com/yusger/GarminFaceCreator/issues/new/choose)
-- [分阶段验证记录](docs/stage-validation.md)
+- [早期阶段验证（历史）](docs/archive/stage-validation.md)
 
 ```text
 frontend/         React、TypeScript、SVG 编辑器与参考包
 backend/          .NET 10 编译 API 与集成测试
 deploy/           Dockerfile、初始化与辅助脚本
 scripts/          参考包生成工具
-docs/             使用说明、设计文档与页面截图
+docs/             分类文档、规范、研究证据、历史归档与截图
 compose.yaml      容器运行配置
 ```
 
@@ -226,26 +227,26 @@ AboutTime：[英文编辑器](docs/screenshots/abouttime-editor.png) · [中文�
 新增 **Celestial 昼夜场景参考**：感谢 [Zachary Smith / Cutwell](https://github.com/Cutwell/garmin-celestial-watchface)。天空、日月标记、地景、时间与电量可独立编辑；原生使用 Garmin 日出/日落和被动缓存位置，无位置时明确回退。网页天文时间是预览样本，见[适配范围](frontend/public/reference-notices/Celestial-ADAPTATION.md)。
 
 
-BYOD 的六分区/跨区思路已形成[圆屏组合控件研究方案](docs/byod-modular-layout.md)，保留固定版本、原 LGPL 许可和来源文件记录；目前是设计草案，不加入默认参考，也未实现分区引擎。
+BYOD 的六分区/跨区思路已形成[圆屏组合控件研究方案](docs/development/byod-modular-layout.md)，保留固定版本、原 LGPL 许可和来源文件记录；目前是设计草案，不加入默认参考，也未实现分区引擎。
 
 
 新增 **BAWF 黑白指针参考**：感谢 [Kevin Boone / BAWF](https://github.com/kevinboone/BAWF)。保留原源码明确的 GPLv3 版权头并补齐许可原文；时针、分针、时标、日期与电量均可编辑，支持同一 Jungle 下的黑白设计变体。见[适配范围](frontend/public/reference-notices/BAWF-ADAPTATION.md)，不直接继承原省电结论。
 
-可编辑控件还包括分段目标仪表、三周日历、中英文文字报时、固定 UTC 偏移时间、昼夜场景及可配置转轴的动态指针。范围与验证记录见 [todo](todo.md) 和 [分阶段验收](docs/stage-validation.md)。
+可编辑控件还包括分段目标仪表、三周日历、中英文文字报时、固定 UTC 偏移时间、昼夜场景及可配置转轴的动态指针。范围与验证记录见 [todo](todo.md) 和 [分阶段验收](docs/archive/stage-validation.md)。
 
 
-PulseManiac 的[创建、配置与素材说明](docs/pulsemaniac.md)包含实际网页/原生截图；人物 PNG 及生成提示词随项目保存，原始草稿仍留在不提交的本地临时目录。
+PulseManiac 的[创建、配置与素材说明](docs/guides/pulsemaniac.md)包含实际网页/原生截图；人物 PNG 及生成提示词随项目保存，原始草稿仍留在不提交的本地临时目录。
 
 
 默认参考表盘的独立目录与统一描述格式见 [default-watchfaces](resources/default-watchfaces/README.md)。ClownWatch、PulseManiac 与 SONAR 在内置卡片上标记“自主”；具体素材权利仍以各包 notices 为准。
 
 
-[SONAR默认参考](docs/sonar.md)：18个独立图层、12项配置、连续进度与包内字体；扫描首版静态。
+[SONAR默认参考](docs/guides/sonar.md)：18个独立图层、12项配置、连续进度与包内字体；扫描首版静态。
 
 
-- [AI 设计助手：对话调整表盘](docs/design-chat.md)
+- [AI 设计助手：对话调整表盘](docs/guides/ai-workflow.md)
 
-- [精细表盘编辑：边界预览、圆周排版与字体素材](docs/editor-quality.md)
+- [精细表盘编辑：边界预览、圆周排版与字体素材](docs/guides/editor-quality.md)
 
-- [精细设计与AI视觉闭环：已交付范围和未验证项](docs/plan-implementation-status.md)
+- [当前实现与未验收项](docs/development/acceptance-status.md)
 - [数据源联动规则](docs/standards/data-source-linkage.md)：自动格式、显式图标隐藏/恢复及设计量程。

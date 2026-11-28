@@ -1,11 +1,13 @@
 # SONAR 样包交付与历史评审记录
 
-从接入规范v1.1拆出，保存SONAR专属要求与历史结论。历史段落的“尚未转换”等描述当时状态，不是当前能力声明。通用契约以[接入规范v1.2](standards/watchface-package-standard.md)为准；当前SONAR1.1.0已完成转换，实际验收见[SONAR说明](sonar.md)和[阶段56记录](stage-validation.md)。原始handoff保持原样。
+> 历史归档：保留当时的设计、实施或测试结论，不作为当前功能、配额或验收状态。现行入口见[文档目录](../README.md)与[当前验收状态](../development/acceptance-status.md)。
+
+从接入规范v1.1拆出，保存SONAR专属要求与历史结论。历史段落的“尚未转换”等描述当时状态，不是当前能力声明。通用契约以[接入规范v1.2](../standards/watchface-package-standard.md)为准；当前SONAR1.1.0已完成转换，实际验收见[SONAR说明](../guides/sonar.md)和[阶段56记录](stage-validation.md)。原始handoff保持原样。
 
 ## 样包专属参数与用例
 
 - 基准Venu4 45mm，454×454；safeInset=12、安全半径215，不作为所有设计的固定参数。
-- 18图层、6资源、12配置项及10个预览case，见[原始交付](../resources/default-watchfaces/sonar/handoff/)。
+- 18图层、6资源、12配置项及10个预览case，见[原始交付](../../resources/default-watchfaces/sonar/handoff)。
 - 8420/10000对应84.2%连续进度，72逻辑像素宽填充约60.624；有效超过目标时填满，缺失时全暗。
 - 心率119.9/120/149.9/150；电量9.9/10/29.9/30/0及缺失；不能把0%当成缺失。
 - hr-120、hr-150、battery-29、battery-9、zero、missing等图片由cases声明覆盖数据，文件名不是通用固定枚举。
@@ -100,4 +102,4 @@ Garmin原生列表设置使用数字枚举，转换后仍保持外部标准与�
 
 文字透明度要单独检查原生输出，不能从网页效果或SDK编译成功推导一致。SONAR首版按底色混合文字颜色降亮；纹理背景上的逐像素合成尚未支持，该降级需记录。抗锯齿字体不能使用调色板缓冲，字体图集alpha也不作为已验证的运行时透明度方案。
 
-运行验收、已知限制和实际截图见[SONAR使用说明](sonar.md)及[阶段记录](stage-validation.md)。图层已转换、设置XML已生成、SDK编译通过和真机验收仍是分开记录的状态，不因提供转换脚本就合并为全部完成。
+运行验收、已知限制和实际截图见[SONAR使用说明](../guides/sonar.md)及[阶段记录](stage-validation.md)。图层已转换、设置XML已生成、SDK编译通过和真机验收仍是分开记录的状态，不因提供转换脚本就合并为全部完成。

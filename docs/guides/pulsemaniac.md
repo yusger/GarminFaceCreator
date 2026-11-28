@@ -14,7 +14,7 @@
 
 ## 维护与来源
 
-维护入口为 [`resources/default-watchfaces/pulsemaniac`](../resources/default-watchfaces/pulsemaniac/README.md)。统一 `reference.json` 描述身份、版本、代码、独立素材及完整 notices；`design.json` 保存布局和绑定，构建由共享确定性生成器生成原生快照。运行 `npm run build` 自动生成页面包与注册表，不直接编辑 frontend/public 下的输出。
+维护入口为 [`resources/default-watchfaces/pulsemaniac`](../../resources/default-watchfaces/pulsemaniac/README.md)。统一 `reference.json` 描述身份、版本、代码、独立素材及完整 notices；`design.json` 保存布局和绑定，构建由共享确定性生成器生成原生快照。运行 `npm run build` 自动生成页面包与注册表，不直接编辑 frontend/public 下的输出。
 
 时间、心率与辅助数字采用 [Permanent Marker](https://github.com/google/fonts/tree/main/apache/permanentmarker)，疯狂态中文采用 [Ma Shan Zheng](https://github.com/googlefonts/mashanzheng)。完整许可、固定源版本、SHA-256 见包内 `notices/`、`fonts/sources.json`。图片提示词和独立权利范围保留，不虚构外部上游表盘或素材许可。原始设计与草稿留在被忽略的 Temp 中。
 
@@ -22,10 +22,10 @@
 
 ## 实际截图和验证范围
 
-[默认卡片](screenshots/pulsemaniac-reference-card.png) · [静息](screenshots/pulsemaniac-0.png) · [预备](screenshots/pulsemaniac-1.png) · [扭动](screenshots/pulsemaniac-2.png) · [疯狂](screenshots/pulsemaniac-3.png) · [网页息屏](screenshots/pulsemaniac-aod.png)
+[默认卡片](../screenshots/pulsemaniac-reference-card.png) · [静息](../screenshots/pulsemaniac-0.png) · [预备](../screenshots/pulsemaniac-1.png) · [扭动](../screenshots/pulsemaniac-2.png) · [疯狂](../screenshots/pulsemaniac-3.png) · [网页息屏](../screenshots/pulsemaniac-aod.png)
 
-[生产 PRG](screenshots/pulsemaniac-native.png) · [实际 Always-On](screenshots/pulsemaniac-native-aod.png) · [41mm 修改数据源后](screenshots/pulsemaniac-test-small-native.png)
+[生产 PRG](../screenshots/pulsemaniac-native.png) · [实际 Always-On](../screenshots/pulsemaniac-native-aod.png) · [41mm 修改数据源后](../screenshots/pulsemaniac-test-small-native.png)
 
-[HR=110](screenshots/pulsemaniac-test-ready-native.png) · [HR=130](screenshots/pulsemaniac-test-twist-native.png) · [HR=158](screenshots/pulsemaniac-test-maniac-native.png) · [缺失心率](screenshots/pulsemaniac-test-missing-native.png) 为专门测试工程：仅替换缓存输入，其余使用相同生产资源；正式代码没有固定心率值。
+[HR=110](../screenshots/pulsemaniac-test-ready-native.png) · [HR=130](../screenshots/pulsemaniac-test-twist-native.png) · [HR=158](../screenshots/pulsemaniac-test-maniac-native.png) · [缺失心率](../screenshots/pulsemaniac-test-missing-native.png) 为专门测试工程：仅替换缓存输入，其余使用相同生产资源；正式代码没有固定心率值。
 
-支持独立预览四态快捷选择和手动边界测试，设备适配仍需逐型号验证。网页和模拟器不保证所有真机逐像素一致；缓存时效、AOD 功耗及烧屏保护需继续实测。阶段记录见 [stage-validation.md](stage-validation.md)。
+支持独立预览四态快捷选择和手动边界测试，设备适配仍需逐型号验证。网页和模拟器不保证所有真机逐像素一致；缓存时效、AOD 功耗及烧屏保护需继续实测。阶段记录见 [stage-validation.md](../archive/stage-validation.md)。

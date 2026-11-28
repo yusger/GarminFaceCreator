@@ -1,4 +1,4 @@
-﻿# 避免增量部署耗尽镜像层数
+# 避免增量部署耗尽镜像层数
 
 部署应复用仓库的deploy/Dockerfile.runtime或完整deploy/Dockerfile，从固定.NET运行时基础镜像构建。不要让下一版FROM当前应用镜像：每轮COPY会继续叠加，即使单轮很小也最终出现max depth exceeded。
 

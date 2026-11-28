@@ -791,5 +791,5 @@
       "policy": "Counts are not memory certification; full compiled target, each theme/mode, SDK and native resources are verified separately. Original TTF bytes and complete licenses remain local."
     }
   },
-  "evidence": "Source parity and regression fixtures; SDK/device acceptance is recorded separately in docs/stage-validation.md."
+  "evidence": "Source parity and regression fixtures; SDK/device acceptance is recorded separately in docs/archive/stage-validation.md."
 }

@@ -15,7 +15,7 @@
     "id": "00000000-0000-4000-8000-000000000011",
     "name": "PulseManiac",
     "template": "pulsemaniac",
-    "source": "https://github.com/yusger/GarminFaceCreator/blob/main/docs/pulsemaniac.md",
+    "source": "https://github.com/yusger/GarminFaceCreator/blob/main/docs/guides/pulsemaniac.md",
     "status": "Owned user-provided PulseManiac design; Creator implementation GPL-3.0-or-later; generated artwork origin separately documented; no external upstream imported",
     "summary": "自有 PulseManiac 设计；四态静态人物与独立数据控件；代码 GPLv3+，人物素材来源及提示词另行保留",
     "upstreamCommit": null,

@@ -1,6 +1,6 @@
 # 规范文档
 
-本目录集中维护设计与资源交付规范。操作说明、部署文档和验收记录保留在 docs 根目录。
+本目录集中维护设计与资源交付规范。操作说明见[使用指南](../guides/README.md)，部署见[部署维护](../deployment/README.md)，当前结论见[验收状态](../development/acceptance-status.md)，测试证据见[研究索引](../research/README.md)。
 
 | 规范 | 版本 | 用途 |
 | --- | --- | --- |
@@ -22,7 +22,7 @@
 - [数据源联动规则](data-source-linkage.md)：格式、静态图标、设计量程及亮屏/AOD一致性。
 
 - [主题预设及设置](theme-presets.md)：主题覆盖、稳定来源码与原生背景属性。
-- [日/小时图表](../chart-widget-design.md)：窗口、聚合、缺失和AOD缓存。
+- [日/小时图表](chart-widget-design.md)：窗口、聚合、缺失和AOD缓存。
 - [新增数据来源](additional-data-sources.md)：SpO2、连接、久坐、天气与日出日落。
 - [AOD像素分析](aod-pixel-analysis.md)：像素分母、已核验设备参照与验证边界。
 
@@ -39,3 +39,22 @@
 - [精确主题项目包 v2](theme-project-package-v2.md)：Schema50、精确双尺寸字体与组件样式；旧主题v1和发布v2保持冻结。
 
 - [AI工程资源与绘图契约](ai-engineering-resources.md)：目标图片边界、原生字体保留、文本锚点及SDK返回类型。
+
+## 专项契约与校验
+
+- [AI 创建设计响应与本地安全修正](ai-design-response.md)
+- [图表绘图固定数据夹具](chart-draw-fixtures.md)
+- [设备能力元数据与证据](device-evidence.md)
+- [可编辑几何能力（内部项目 v27）](editable-geometry.md)
+- [扩展数值来源与缓存](extended-numeric-sources.md)
+- [所需字形与字体资源检查](font-preparation.md)
+- [基础仪表复合控件](instrument-controls.md)
+- [内置单色图标的原生改色](library-icon-native.md)
+- [数据格式联动与最大读数检查](metric-formatting.md)
+- [确定性工程控件源映射](native-source-map.md)
+- [项目资源检查](resource-inspection.md)
+- [数据状态映射](state-mapping.md)
+- [主题定义升级与自定义值兼容](theme-definition-upgrade.md)
+- [简单异形面板与几何预算](vector-panels.md)
+
+旧版自定义控件、发布包及主题包契约继续冻结保留。新增能力只影响声明支持的新格式，不能由内部 Schema 版本推导外部包支持范围。

@@ -4,7 +4,7 @@
 
 ## 固定来源与核对结果
 
-感谢 [NickSteen/BYOD-Watchface](https://github.com/NickSteen/BYOD-Watchface)，固定版本 [`cd04057cc2a7780747d046f85ec2ef38d2f5f73b`](https://github.com/NickSteen/BYOD-Watchface/tree/cd04057cc2a7780747d046f85ec2ef38d2f5f73b)。保留 [原 LGPLv3](research/byod/BYOD-LICENSE.txt)、[原 README](research/byod/BYOD-README.md)，八个实际审阅文件的原始哈希和固定链接在 [来源记录](research/byod/source-review.json)。不运行上游脚本或二进制，不复制实现类或字体图片进入 Creator。
+感谢 [NickSteen/BYOD-Watchface](https://github.com/NickSteen/BYOD-Watchface)，固定版本 [`cd04057cc2a7780747d046f85ec2ef38d2f5f73b`](https://github.com/NickSteen/BYOD-Watchface/tree/cd04057cc2a7780747d046f85ec2ef38d2f5f73b)。保留 [原 LGPLv3](../research/byod/BYOD-LICENSE.txt)、[原 README](../research/byod/BYOD-README.md)，八个实际审阅文件的原始哈希和固定链接在 [来源记录](../research/byod/source-review.json)。不运行上游脚本或二进制，不复制实现类或字体图片进入 Creator。
 
 - `manifest.xml` 仅列 vivoactive / vivoactive_hr，不能据此声明支持圆屏。
 - `BYODView.getDisplayOrientation` 按宽高决定 3×2 / 2×3；`Settings.calculateFieldXY` 使用均分矩形坐标，没有圆屏边缘约束。
@@ -23,9 +23,9 @@
 
 ## 圆屏重排草案
 
-![两个圆屏分区方案](research/byod/round-layout.svg)
+![两个圆屏分区方案](../research/byod/round-layout.svg)
 
-[机器可读草案](research/byod/layout-proposal.json) 的状态是 proposal，**不是已支持的项目 JSON schema**。454 单位圆屏保留 24 单位安全边距，分区四角均在半径 203 内。这个数值是布局草案，不替代目标设备按物理像素换算的布局指导。
+[机器可读草案](../research/byod/layout-proposal.json) 的状态是 proposal，**不是已支持的项目 JSON schema**。454 单位圆屏保留 24 单位安全边距，分区四角均在半径 203 内。这个数值是布局草案，不替代目标设备按物理像素换算的布局指导。
 
 | 槽位 | x | y | 宽 | 高 |
 | --- | ---: | ---: | ---: | ---: |

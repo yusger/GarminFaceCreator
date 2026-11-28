@@ -14,7 +14,7 @@ const source = JSON.parse(
 );
 const records = [];
 for (const [input, name] of [
-  ["docs/byod-modular-layout.md", "layout-plan.md"],
+  ["docs/development/byod-modular-layout.md", "layout-plan.md"],
   ["docs/research/byod/round-layout.svg", "round-layout.svg"],
   ["docs/research/byod/layout-proposal.json", "layout-proposal.json"],
   ["docs/research/byod/BYOD-LICENSE.txt", "BYOD-LICENSE.txt"],
@@ -26,8 +26,8 @@ for (const [input, name] of [
     bytes = Buffer.from(
       bytes
         .toString("utf8")
-        .replaceAll("(research/byod/source-review.json)", "(provenance.json)")
-        .replaceAll("(research/byod/", "("),
+        .replaceAll("(../research/byod/source-review.json)", "(provenance.json)")
+        .replaceAll("(../research/byod/", "("),
     );
   const original = source.sourceFiles.find((f) => f.copiedAs === name);
   if (original && digest(bytes) !== original.sha256)

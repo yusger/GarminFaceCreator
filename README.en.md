@@ -12,7 +12,7 @@ A visual watch-face designer for Garmin Connect IQ. Start with a blank canvas, a
 
 Try editing, previews, AI creation and real PRG compilation. Default anonymous limits are 6 submission attempts per minute and 30 builds per day per IP, with 200 builds per day across the service. Daily quotas reset at midnight UTC+8; visitors sharing a public IP share its quota. Configure your own model provider; provider usage charges apply.
 
-Each task requires a separate access token for status, logs, downloads and cancellation. Tokens stay in the current browser session and are excluded from project exports. Rebuild after losing the session or for tasks created before this protection was introduced. Do not upload sensitive projects to the demo; self-host for production use. See [public demo protections and limitations](docs/public-demo-security.md).
+Each task requires a separate access token for status, logs, downloads and cancellation. Tokens stay in the current browser session and are excluded from project exports. Rebuild after losing the session or for tasks created before this protection was introduced. Do not upload sensitive projects to the demo; self-host for production use. See [public demo protections and limitations](docs/deployment/public-demo-security.md).
 
 ## Screenshots
 
@@ -22,7 +22,7 @@ Each task requires a separate access token for status, logs, downloads and cance
 
 The Watchface Projects navigation separates built-in references from projects saved in your browser. Built-ins are protected and create editable copies; self-authored references appear first.
 
-The self-authored [trail reference](docs/native454.md) contains Apex, Trail and Vital presets in one project. Its complete SDK/simulator run has passed; the full AOD/boundary matrix and hardware acceptance remain pending.
+The self-authored [trail reference](docs/guides/reference-watchfaces.md) contains Apex, Trail and Vital presets in one project. SDK builds, the fixed two-size matrix, simulator menus and Sleep have recorded evidence; exhaustive configuration and hardware acceptance remain pending. Independent AI-generated builds are evaluated separately.
 
 ### AI watch-face creation
 
@@ -32,7 +32,7 @@ Choose a device, time structure, visual style, complexity budget and metrics. Sh
 
 ![AI creation: preview and adopt an editable design](docs/screenshots/ai-create-45mm.png)
 
-These wizard screenshots use fixed test responses to demonstrate the workflow, not a real model-quality benchmark. The separate [paid engineering comparison](docs/paid-model-native454-comparison.md) records actual failures and visual differences. See also [device selection](docs/screenshots/ai-create-device.png) and the [hybrid example](docs/screenshots/ai-create-41mm.png).
+These wizard screenshots use fixed test responses to demonstrate the workflow, not a real model-quality benchmark. The separate [paid engineering comparison](docs/archive/paid-model-native454-comparison.md) records actual failures and visual differences. See also [device selection](docs/screenshots/ai-create-device.png) and the [hybrid example](docs/screenshots/ai-create-41mm.png).
 
 ### Visual editor
 
@@ -50,7 +50,7 @@ The screenshots show the current Chinese interface.
 
 ## Features
 
-- Optional [native SDK verification](docs/native-verification.md): run new Venu 4 locally generated builds in an isolated Linux worker, view full captures and download protected PNG/metadata. Disabled by default; build, browser preview, simulator and physical-device results remain separate.
+- Optional [native SDK verification](docs/deployment/native-verification.md): run new Venu 4 locally generated builds in an isolated Linux worker, view full captures and download protected PNG/metadata. Disabled by default; build, browser preview, simulator and physical-device results remain separate.
 
 - Four reusable widget packages: capsule metric, segmented battery, vitals column and stacked tiers; single composite objects, whole-object operations, per-component active/AOD visibility, internal editing, explicit decomposition and source-export license notices.
 
@@ -102,7 +102,7 @@ Design edits mark existing code as stale while preserving its history; they neve
 
 The initial wizard supports 24-hour time and integer seconds. 12-hour/AM–PM, lunar dates, solar terms, holidays, notification counts, and smooth sweeping seconds are not enabled. References can guide style/layout or serve as actual assets; only explicitly used assets enter the project. Image input requires a vision-capable model. Automatic raster-image generation is not included.
 
-Custom native effects are implemented during later AI code generation. The web editor shows a basic or static approximation; actual effects require simulator/device checks. See the [AI creation guide](docs/ai-create.md) and [basic specification v1.1](docs/standards/watchface-basic-spec.md), currently in Chinese.
+Custom native effects are implemented during later AI code generation. The web editor shows a basic or static approximation; actual effects require simulator/device checks. See the [AI creation guide](docs/guides/ai-workflow.md) and [basic specification v1.1](docs/standards/watchface-basic-spec.md), currently in Chinese.
 
 ## Supported devices
 
@@ -114,7 +114,7 @@ Custom native effects are implemented during later AI code generation. The web e
 | Forerunner | Forerunner 970 | 47 mm | 454×454 |
 | fēnix | fēnix 8 AMOLED | 43 / 47 / 51 mm | 416×416 / 454×454 / 454×454 |
 
-All listed screens are round AMOLED displays. Designs use a normalized 454×454 coordinate system. Generation prompts include the target model, actual resolution, and scaling requirements. Built-in native reference projects currently target Venu 4 45 mm; copies can add device adaptations, with separate generation, compilation, and validation required. See the [multi-device guide](docs/multi-device.md) (Chinese).
+All listed screens are round AMOLED displays. Designs use a normalized 454×454 coordinate system. Generation prompts include the target model, actual resolution, and scaling requirements. Built-in native reference projects currently target Venu 4 45 mm; copies can add device adaptations, with separate generation, compilation, and validation required. See the [multi-device guide](docs/guides/multi-device.md) (Chinese).
 
 ## Architecture and data flow
 
@@ -135,7 +135,7 @@ flowchart LR
 - The browser calls AI providers directly, so the provider must allow CORS. The backend does not proxy AI requests.
 - The build service does not execute uploaded shell or build scripts.
 - Build quotas, upload deadlines, storage budgets and audit limits are configured in [backend/appsettings.json](backend/appsettings.json). Restart the backend after editing it; usage counters persist separately.
-- Anonymous use has rate limits, daily quotas and per-task access tokens. Account login, full tenant isolation and professional DDoS protection are not implemented; see [deployment protections](docs/public-demo-security.md).
+- Anonymous use has rate limits, daily quotas and per-task access tokens. Account login, full tenant isolation and professional DDoS protection are not implemented; see [deployment protections](docs/deployment/public-demo-security.md).
 
 ## Getting started
 
@@ -151,26 +151,28 @@ dotnet build backend/GarminFaceCreator.Api.csproj -c Release
 
 For frontend-only development, run `npm run dev` and open `http://localhost:5173`. You can edit and export designs without a connected build service, but you cannot generate a PRG.
 
-See the [backend deployment guide](docs/backend-deployment.md) for deployment, SDK initialization, and volume mounts. The SDK, device packages, fonts, and private signing keys are not distributed with this repository and must be supplied separately.
+See the [backend deployment guide](docs/deployment/backend-deployment.md) for deployment, SDK initialization, and volume mounts. The SDK, device packages, fonts, and private signing keys are not distributed with this repository and must be supplied separately.
 
 ## Documentation and repository layout
 
+Start with the [documentation index](docs/README.md) and [current acceptance status](docs/development/acceptance-status.md). Most detailed guides are in Chinese.
+
 The detailed guides are currently in Chinese:
 
-- [AI creation: design, editing, engineering, and compilation](docs/ai-create.md)
+- [AI creation: design, editing, engineering, and compilation](docs/guides/ai-workflow.md)
 - [Basic watchface specification v1.1](docs/standards/watchface-basic-spec.md)
 - [Design-package specification v1.2](docs/standards/watchface-package-standard.md)
-- [SONAR sample and historical reviews](docs/sonar-package-review.md)
-- [Editor usage and feature scope](docs/frontend-running.md)
-- [Backend API and container deployment](docs/backend-deployment.md)
-- [Frontend design plan](docs/frontend-design.md)
+- [SONAR sample and historical reviews](docs/archive/sonar-package-review.md)
+- [Editor usage and feature scope](docs/guides/editor-guide.md)
+- [Backend API and container deployment](docs/deployment/backend-deployment.md)
+- [Initial frontend design (historical)](docs/archive/frontend-design.md)
 
 ```text
 frontend/         React, TypeScript, SVG editor, and reference packages
 backend/          .NET 10 build API and integration tests
 deploy/           Dockerfiles, initialization, and helper scripts
 scripts/          Reference-package generation tools
-docs/             Guides, design documents, and screenshots
+docs/             Guides, contracts, research evidence, archives, and screenshots
 compose.yaml      Container configuration
 ```
 
@@ -189,15 +191,15 @@ Thank you to both authors for sharing their watch-face source code and designs. 
 
 This project is released under [GNU GPL v3 or later](LICENSE). Third-party reference projects, fonts, and images retain their own copyrights and licenses; see [Third-party notices](THIRD_PARTY_NOTICES.md). The project license does not grant additional rights to trademarks, characters, or illustrations.
 
-License review: SkyRing upstream licensing is not verified. fine-o-clock README states GPLv3+, while its original LICENCE is LGPLv3; both are retained and the discrepancy is documented. Public source alone is not treated as complete redistribution authorization. See [third-party notices](THIRD_PARTY_NOTICES.md), [source export](docs/source-export.md), [device checklist](docs/device-self-test.md), and [stage validation](docs/stage-validation.md).
+License review: SkyRing upstream licensing is not verified. fine-o-clock README states GPLv3+, while its original LICENCE is LGPLv3; both are retained and the discrepancy is documented. Public source alone is not treated as complete redistribution authorization. See [third-party notices](THIRD_PARTY_NOTICES.md), [source export](docs/guides/source-export.md), [device checklist](docs/guides/device-self-test.md), and [stage validation](docs/archive/stage-validation.md).
 
-Preview uses browser rendering and simulated metrics. Native fonts, color depth, AOD lifecycle and refresh limits need target-device checks; no power estimate is inferred from the web preview. See [preview limitations (Chinese)](docs/preview-limitations.md). Use the bilingual [issue forms](https://github.com/yusger/GarminFaceCreator/issues/new/choose) for bug reports or feature requests, with credentials and private data removed.
+Preview uses browser rendering and simulated metrics. Native fonts, color depth, AOD lifecycle and refresh limits need target-device checks; no power estimate is inferred from the web preview. See [preview limitations (Chinese)](docs/guides/preview-limitations.md). Use the bilingual [issue forms](https://github.com/yusger/GarminFaceCreator/issues/new/choose) for bug reports or feature requests, with credentials and private data removed.
 
-An optional browser-local generator handles a supported subset of time, data, shapes, images, and other components without an AI call. Nonempty native-effect instructions require AI engineering or explicit removal; they are never silently ignored. Manual AI repair accepts selected text files and reviewed redacted logs, allows at most two requests per generation root in the current browser, and requires diff review before applying. Existing source is snapshotted and patch provenance is recorded. See [local generation](docs/local-generator.md) and [bounded repair](docs/ai-repair.md).
+An optional browser-local generator handles a supported subset of time, data, shapes, images, and other components without an AI call. Nonempty native-effect instructions require AI engineering or explicit removal; they are never silently ignored. Manual AI repair accepts selected text files and reviewed redacted logs, allows at most two requests per generation root in the current browser, and requires diff review before applying. Existing source is snapshotted and patch provenance is recorded. See [local generation](docs/development/local-generator.md) and [bounded repair](docs/guides/ai-workflow.md).
 
-The static icon gallery includes pinned Lucide and Meteocons originals with attribution. Search and insert icons, change colors and Lucide stroke width, and export only referenced raster assets with their original SVGs and full notices. Monochrome icons can bind to cached Garmin weather with manual day/night styles and a missing-data fallback; see [icon library](docs/icon-library.md).
+The static icon gallery includes pinned Lucide and Meteocons originals with attribution. Search and insert icons, change colors and Lucide stroke width, and export only referenced raster assets with their original SVGs and full notices. Monochrome icons can bind to cached Garmin weather with manual day/night styles and a missing-data fallback; see [icon library](docs/guides/icon-library.md).
 
-Reference cards and source archives preserve per-content attribution and known license uncertainties. Fixed native templates carry their repository notice and matching source-context snapshots when available; independent output is not blanket-relicensed by the editor. New reference packages require a pinned upstream commit and reviewed license. See [attribution workflow](docs/attribution.md).
+Reference cards and source archives preserve per-content attribution and known license uncertainties. Fixed native templates carry their repository notice and matching source-context snapshots when available; independent output is not blanket-relicensed by the editor. New reference packages require a pinned upstream commit and reviewed license. See [attribution workflow](docs/guides/attribution.md).
 
 **Editable Crystal reference**: thanks to [warmsound/crystal-face](https://github.com/warmsound/crystal-face). The initial Venu 4 45mm adaptation provides independent hours/minutes, date, basic live metrics and curved fixed-goal meters. The pinned source revision, full GPLv3 license and [adaptation scope](frontend/public/reference-notices/Crystal-ADAPTATION.md) are retained. It uses system fonts and curated Lucide icons.
 
@@ -217,33 +219,33 @@ AboutTime: [English editor](docs/screenshots/abouttime-editor.png) · [Chinese e
 **Editable Celestial reference**: thanks to [Zachary Smith / Cutwell](https://github.com/Cutwell/garmin-celestial-watchface). Sky, sun/night marker, landscape, clock and battery are editable. Native uses Garmin sun times and passive cached position with explicit missing-data fallback. Browser sun times are labelled preview samples; see [adaptation scope](frontend/public/reference-notices/Celestial-ADAPTATION.md).
 
 
-BYOD inspired a [round-screen modular layout proposal](docs/byod-modular-layout.md), with a pinned revision, original LGPL text and reviewed source-file records. This is architecture research, not an implemented region engine or a default reference.
+BYOD inspired a [round-screen modular layout proposal](docs/development/byod-modular-layout.md), with a pinned revision, original LGPL text and reviewed source-file records. This is architecture research, not an implemented region engine or a default reference.
 
 
 **Editable BAWF analog reference**: thanks to [Kevin Boone / BAWF](https://github.com/kevinboone/BAWF). Explicit GPLv3 source copyright headers and complete license are retained. Hands, numerals, date and battery are editable; black/white variants use the same fixed Jungle after changing design colors. See [adaptation scope](frontend/public/reference-notices/BAWF-ADAPTATION.md); upstream power claims are not inherited.
 
-Editable components also include segmented goal meters, a three-week calendar, English/Chinese word time, fixed-UTC-offset clocks, solar scenes and configurable-pivot clock hands. See [todo](todo.md) and [staged validation](docs/stage-validation.md) for scope and evidence.
+Editable components also include segmented goal meters, a three-week calendar, English/Chinese word time, fixed-UTC-offset clocks, solar scenes and configurable-pivot clock hands. See [todo](todo.md) and [staged validation](docs/archive/stage-validation.md) for scope and evidence.
 
 
-See the [PulseManiac guide](docs/pulsemaniac.md) (Chinese) for creation, configuration, selected assets, generation prompts and actual browser/native screenshots. Original local drafting references are excluded from the repository.
+See the [PulseManiac guide](docs/guides/pulsemaniac.md) (Chinese) for creation, configuration, selected assets, generation prompts and actual browser/native screenshots. Original local drafting references are excluded from the repository.
 
 
 Default watchface packages are maintained in [default-watchfaces](resources/default-watchfaces/README.md). ClownWatch, PulseManiac, and SONAR carry a self-authored badge on built-in cards; asset rights remain documented in each package’s notices.
 
 
-[SONAR reference](docs/sonar.md): 18 editable layers, 12 controls, continuous progress and packaged fonts; static scan fallback.
+[SONAR reference](docs/guides/sonar.md): 18 editable layers, 12 controls, continuous progress and packaged fonts; static scan fallback.
 
 
-- [AI design assistant: conversational editing](docs/design-chat.md) (Chinese guide)
+- [AI design assistant: conversational editing](docs/guides/ai-workflow.md) (Chinese guide)
 
-- [Precision editing: preview stress cases, circular layouts and font assets](docs/editor-quality.md) (Chinese guide)
+- [Precision editing: preview stress cases, circular layouts and font assets](docs/guides/editor-quality.md) (Chinese guide)
 
-- [Precision design and AI visual workflow: implementation and verification status](docs/plan-implementation-status.md) (Chinese report; simulation and hardware evidence remain separate).
+- [Current implementation and acceptance status](docs/development/acceptance-status.md) (Chinese report; simulation and hardware evidence remain separate).
 - [Data-source linkage rules](docs/standards/data-source-linkage.md): optional automatic formatting, explicit icon hiding/restoration, and design goals.
 
 
 ## Help and About
 
-Open Help and About from the sidebar or editor toolbar. Search getting-started guides, export and USB installation instructions, FAQs, and design tips; view credits and explicitly check the current build/native-service status. Returning to the editor preserves the current design. See the [guide](docs/help-about.md) (Chinese).
+Open Help and About from the sidebar or editor toolbar. Search getting-started guides, export and USB installation instructions, FAQs, and design tips; view credits and explicitly check the current build/native-service status. Returning to the editor preserves the current design. See the [guide](docs/guides/help-about.md) (Chinese).
 
 ![Help and About](docs/screenshots/help-about.png)

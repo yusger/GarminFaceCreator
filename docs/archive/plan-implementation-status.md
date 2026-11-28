@@ -1,5 +1,7 @@
 # 精细设计与AI视觉闭环实施状态（阶段72–107归档）
 
+> 历史归档：保留当时的设计、实施或测试结论，不作为当前功能、配额或验收状态。现行入口见[文档目录](../README.md)与[当前验收状态](../development/acceptance-status.md)。
+
 本页记录前一轮实施，不代表后续计划已经完成。当前trail混合表盘及精细编辑计划仍在实施，参见[当前状态](trail-implementation-status.md)。下列功能边界、默认库数量和付费授权结论只对应本页历史范围。
 
 2026-11-27复核：本轮可自主完成的软件实施范围已收尾，功能仅在约定测试环境验证，展示环境未更新。默认参考维持12款，Rider不入默认库。每阶段先提交推送，测试后再提交证据；具体结果见[阶段验证记录](stage-validation.md)阶段72～107。原始计划留在被忽略的临时目录，不提交。
@@ -26,7 +28,7 @@
 
 ## 尚未通过的外部验收
 
-- **Rider原稿视觉确认**：02/05可编辑几何、实时绑定与双尺寸亮屏/强制AOD对照已建立；原稿字体未提供可分发字节，许可字体替代的字形/字重差异未被接受。整组7款未逐一还原，不写成全部还原通过，详见[原稿基线](research/rider-source-baseline.md)和[可编辑验证](research/rider-editable-validation.md)。
+- **Rider原稿视觉确认**：02/05可编辑几何、实时绑定与双尺寸亮屏/强制AOD对照已建立；原稿字体未提供可分发字节，许可字体替代的字形/字重差异未被接受。整组7款未逐一还原，不写成全部还原通过，详见[原稿基线](../research/rider-source-baseline.md)和[可编辑验证](../research/rider-editable-validation.md)。
 - **第三方新版Rider样包**：新版规范、Schema、CLI和评审副本已提供；尚未收到第三方依据新版能力重制的样包。本地夹具不是第三方新发布包，也不加入默认库。
 - **真实Sleep/AOD与真机**：强制绘制分支、应用首次模式报告、模拟器截图都不能证明实际睡眠转换、真实显示或续航；这些保持未验证。
 
@@ -34,4 +36,4 @@
 
 凸多边形3～32点、曲线文字ASCII/限定设备、已登记许可字体、独立复合公开接口继续强校验。未开放任意路径/凹形/孔洞、任意字体导入或伪历史数据。自动发布API仍为既有规范草案，本轮只完成契约/离线工具；未将其描述成已运行服务。多设备商店包、远程安装等不在本轮范围。
 
-相关规则：[能力与字段清单](standards/capability-list.md)、[数据联动](standards/data-source-linkage.md)、[控件v2](standards/custom-widget-v2.md)、[发布配置v2](standards/reference-release-v2.md)、[固定浏览器基准](research/capture-baselines.md)。
+相关规则：[能力与字段清单](../standards/capability-list.md)、[数据联动](../standards/data-source-linkage.md)、[控件v2](../standards/custom-widget-v2.md)、[发布配置v2](../standards/reference-release-v2.md)、[固定浏览器基准](../research/capture-baselines.md)。

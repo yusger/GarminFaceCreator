@@ -28,4 +28,4 @@ B2小时将按实际经过的小时分桶，平均/最高/最低/末值只用有
 
 每日和小时开放折线/面积。缺失处断开；点、线宽、面积透明度可调。阈值颜色沿用已登记规则，线段使用终点读数的颜色，面积使用相应段颜色；AOD忽略活动阈值色。心电/ECG数据类型仍不开放，不能将bpm折线冒充ECG；Vital现有静态心电装饰与本图表历史独立。
 
-正值/缺失/阈值/固定轴/AOD原生绘图夹具与修复见[阶段证据](research/chart-drawing-fixture-validation.md)；强制AOD不等于实际Sleep转换。basic57为读数预留行，并用轮廓柱降低AOD亮像素。
+正值/缺失/阈值/固定轴/AOD原生绘图夹具与修复见[阶段证据](../research/chart-drawing-fixture-validation.md)；强制AOD不等于实际Sleep转换。basic57为读数预留行，并用轮廓柱降低AOD亮像素。

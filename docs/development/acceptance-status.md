@@ -1,6 +1,6 @@
 # Plan 验收状态
 
-更新：2026-11-28。结论：**尚未全部完成验收**。主要编辑器能力已经实现，不等于所有 AI 输出、配置组合、数据生命周期和真机项目全部通过。原始计划保存在本地 Temp/Plan.md，不纳入 Git。
+更新：2026-11-29（文档归类及 AI 校验范围补充；未追加原生或付费实测）。结论：**尚未全部完成验收**。主要编辑器能力已经实现，不等于所有 AI 输出、配置组合、数据生命周期和真机项目全部通过。原始计划保存在本地 Temp/Plan.md，不纳入 Git。
 
 | 范围 | 已有证据 | 当前结论 |
 | --- | --- | --- |
@@ -15,7 +15,7 @@
 ## 当前明确未通过或未覆盖的项目
 
 1. 独立13款批次的trail工程仍有字体资源ID错误及补丁不唯一拒绝；既有trail根9轮修复通过的结果不能覆盖这份失败。
-2. SkyRing审计工程已完成独立[手工显示修复](research/skyring-manual-repair.md)，正常/高值/强制AOD绘图通过；原始AI失败保留。即使修复显示，也不代表原设计中的静态太阳标签、七日均值和示例折线已变成真实数据。
+2. SkyRing审计工程已完成独立[手工显示修复](../research/skyring-manual-repair.md)，正常/高值/强制AOD绘图通过；原始AI失败保留。即使修复显示，也不代表原设计中的静态太阳标签、七日均值和示例折线已变成真实数据。
 3. 其余默认参考虽有12款通过SDK/启动，但完整AOD、每个设置选项、全部传感器语义没有逐款验证。部分字体/日期/图标仍与网页有差异，PulseManiac四态边界也未被这次HR80单帧覆盖。
 4. trail确定性工程的已测菜单/阈值/24对矩阵与AI工程分开验收；不能拿确定性截图证明任意模型生成的代码都正确。
 
@@ -25,4 +25,8 @@
 
 此前本轮临时配额已按要求恢复。2026-11-28用户随后明确要求“113环境为内网测试环境，不设置限额”，现改用独立配置关闭113的应用层API/提交频率、编译及原生日配额。三个EnforceQuotas开关默认仍为true，仅113部署配置设false；账本继续累计。身份校验、上传并发、任务队列、每工程原生尝试上限、空间、超时和容器资源限制保留。展示环境未改，不再对113执行本次结束恢复限额。
 
-相关证据：[实施记录](trail-implementation-status.md)、[默认参考审计](research/paid-reference-audit-final.md)、[trail付费原生对照](research/paid-trail-final.md)、[24对固定矩阵](research/trail-native-matrix.md)、[真实菜单与生命周期](research/trail-native-lifecycle.md)。
+相关证据：[实施记录](../archive/trail-implementation-status.md)、[默认参考审计](../research/paid-reference-audit-final.md)、[trail付费原生对照](../research/paid-trail-final.md)、[24对固定矩阵](../research/trail-native-matrix.md)、[真实菜单与生命周期](../research/trail-native-lifecycle.md)。
+
+## AI 创建设计的当前边界
+
+创建约束、本地格式修正、按报错图层的最多两轮显式模型补丁，以及普通未旋转文字的碰撞/宽度检查已经实现。字体测量失败不会放行；只覆盖当前预览读数，未覆盖所有极值、旋转和原生字体。此门槛不等于真实模型首轮成功率已经提升，也不代表任意输出都能编译或达到参考图精度。后续布局规划与成功率基准仍按本地计划执行。现行行为见[AI 工作流](../guides/ai-workflow.md)与[响应契约](../standards/ai-design-response.md)，证据见[设计成功率](../research/ai-design-success.md)、[布局质量](../research/ai-layout-quality.md)。
