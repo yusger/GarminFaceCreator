@@ -1,3 +1,6 @@
+import {bitmapFontInfo} from "./bitmapFonts";
+import {bitmapTextLayout} from "./bitmapFontLayout";
+import {generationDevice} from "./devices";
 import type {Layer,Project} from './domain';
 import type {DesignIssue} from './aiDesign';
 import {fontFamily,loadCustomFonts} from './customFonts';
@@ -27,10 +30,16 @@ export async function measuredDesignLayout(p:Project,raw:string,preview:Preview)
  const data=JSON.parse(raw.trim().replace(/^```(?:json)?\s*\n/,'').replace(/\n```$/,''));
  const layers=p.layers.map((l,i)=>({...l,id:data.layers[i]?.id||l.id}));
  const measure=(l:Layer,aod:boolean)=>{
+  const value=(l.kind==="metric"&&l.metricDecoration!==false?metricDecorations[l.source]||"":"")+reading(l,aod?{...preview,seconds:0}:preview);
+  if(l.bitmapFontId){
+   const font=p.bitmapFonts?.find(f=>f.id===l.bitmapFontId);if(!font)throw Error("?????????????");
+   const scale=generationDevice(p).screenWidth/454,layout=bitmapTextLayout(bitmapFontInfo(font),value,Math.trunc(l.x*scale),Math.trunc(l.y*scale),Math.trunc(l.w*scale),Math.trunc(l.h*scale),l.textAlign,l),b=layout.inkBounds;
+   return b?{x:b.x/scale,y:b.y/scale,w:(b.right-b.x)/scale,h:(b.bottom-b.y)/scale}:{x:l.x,y:l.y,w:0,h:0};
+  }
   const size=aod?l.aodSize||l.size:l.size;
   const custom=!!l.customFont||!!l.garminFont?.startsWith("chalk");
   ctx.font=`${custom?400:l.fontWeight||(l.kind==="time"?600:400)} ${size}px ${fontFamily(l)}`;
-  const value=(l.kind==="metric"&&l.metricDecoration!==false?metricDecorations[l.source]||"":"")+reading(l,aod?{...preview,seconds:0}:preview);
+
   const t=ctx.measureText(value);
   const w=Math.max(0,t.width+(!custom&&l.kind==="time"?-4*Math.max(0,Array.from(value).length-1):0)),h=Math.max(t.actualBoundingBoxAscent+t.actualBoundingBoxDescent,size*.72);
   return {x:l.textAlign==='left'?l.x:l.textAlign==='right'?l.x+l.w-w:l.x+(l.w-w)/2,y:l.y+(l.h-h)/2,w,h};
