@@ -666,7 +666,27 @@
         "explicit-repair-at-most-two",
         "sdk-if-full-pass",
         "manual-visual-if-full-pass"
-      ]
+      ],
+      "choices": {
+        "name": "Difficult1",
+        "layoutMode": "free",
+        "target": "venu445mm",
+        "deviceSize": "45mm",
+        "style": "DIGITAL",
+        "date": true,
+        "dateLocale": "en",
+        "seconds": false,
+        "sources": [
+          "heartRate",
+          "steps",
+          "battery",
+          "calories",
+          "distance"
+        ],
+        "instruction": "简洁清晰，时间突出，黑白配色，有太极阴阳鱼元素，保留独立可编辑的数据控件。",
+        "complexity": 3
+      },
+      "regressionResponse": "design-log-cases.json#log-1"
     },
     {
       "id": "difficult-2",
@@ -679,7 +699,27 @@
         "explicit-repair-at-most-two",
         "sdk-if-full-pass",
         "manual-visual-if-full-pass"
-      ]
+      ],
+      "choices": {
+        "name": "Difficult2",
+        "layoutMode": "free",
+        "target": "venu445mm",
+        "deviceSize": "45mm",
+        "style": "DIGITAL",
+        "date": true,
+        "dateLocale": "en",
+        "seconds": false,
+        "sources": [
+          "heartRate",
+          "steps",
+          "battery",
+          "calories",
+          "distance"
+        ],
+        "instruction": "简洁清晰，时间突出，黑白配色，有太极阴阳鱼元素，保留独立可编辑的数据控件。",
+        "complexity": 3
+      },
+      "regressionResponse": "design-log-cases.json#log-2"
     },
     {
       "id": "difficult-3",
@@ -692,7 +732,27 @@
         "explicit-repair-at-most-two",
         "sdk-if-full-pass",
         "manual-visual-if-full-pass"
-      ]
+      ],
+      "choices": {
+        "name": "Difficult3",
+        "layoutMode": "free",
+        "target": "venu445mm",
+        "deviceSize": "45mm",
+        "style": "DIGITAL",
+        "date": true,
+        "dateLocale": "en",
+        "seconds": false,
+        "sources": [
+          "heartRate",
+          "steps",
+          "battery",
+          "calories",
+          "distance"
+        ],
+        "instruction": "简洁清晰，时间突出，黑白配色，有太极阴阳鱼元素，保留独立可编辑的数据控件。",
+        "complexity": 3
+      },
+      "regressionResponse": "design-log-cases.json#log-3"
     },
     {
       "id": "difficult-4",
@@ -705,7 +765,27 @@
         "explicit-repair-at-most-two",
         "sdk-if-full-pass",
         "manual-visual-if-full-pass"
-      ]
+      ],
+      "choices": {
+        "name": "Difficult4",
+        "layoutMode": "free",
+        "target": "venu445mm",
+        "deviceSize": "45mm",
+        "style": "DIGITAL",
+        "date": true,
+        "dateLocale": "en",
+        "seconds": false,
+        "sources": [
+          "heartRate",
+          "steps",
+          "battery",
+          "calories",
+          "distance"
+        ],
+        "instruction": "简洁清晰，时间突出，黑白配色，有太极阴阳鱼元素，保留独立可编辑的数据控件。",
+        "complexity": 3
+      },
+      "regressionResponse": "design-log-cases.json#log-4"
     },
     {
       "id": "difficult-5",
@@ -718,7 +798,26 @@
         "explicit-repair-at-most-two",
         "sdk-if-full-pass",
         "manual-visual-if-full-pass"
-      ]
+      ],
+      "choices": {
+        "name": "Difficult5",
+        "layoutMode": "free",
+        "target": "venu445mm",
+        "deviceSize": "45mm",
+        "style": "DIGITAL",
+        "date": true,
+        "dateLocale": "en",
+        "seconds": false,
+        "sources": [
+          "heartRate",
+          "steps",
+          "battery",
+          "calories",
+          "distance"
+        ],
+        "instruction": "简洁清晰，时间突出，黑白配色，有太极阴阳鱼元素，保留独立可编辑的数据控件。小时和分钟分成独立区域。",
+        "complexity": 3
+      }
     },
     {
       "id": "difficult-6",
@@ -731,7 +830,26 @@
         "explicit-repair-at-most-two",
         "sdk-if-full-pass",
         "manual-visual-if-full-pass"
-      ]
+      ],
+      "choices": {
+        "name": "Difficult6",
+        "layoutMode": "free",
+        "target": "venu445mm",
+        "deviceSize": "45mm",
+        "style": "DIGITAL",
+        "date": true,
+        "dateLocale": "en",
+        "seconds": false,
+        "sources": [
+          "heartRate",
+          "steps",
+          "battery",
+          "calories",
+          "distance"
+        ],
+        "instruction": "简洁清晰，时间突出，黑白配色，有太极阴阳鱼元素，保留独立可编辑的数据控件。长读数、负值和缺失仍需清晰。",
+        "complexity": 3
+      }
     }
   ],
   "policy": "No automatic paid evaluation. Lock selected model/options, exactly 30 initial tasks, max two explicit repairs each. Report all trials/failures/tokens. Manual visual and SDK not-attempted are not passes."

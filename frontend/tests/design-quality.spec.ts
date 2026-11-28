@@ -468,7 +468,7 @@ test("113 cache restore cannot reset two consumed explicit repair attempts", asy
   await expect(
     page.getByRole("button", { name: "AI 局部修复（2/2）", exact: true }),
   ).toBeDisabled();
-  expect(calls).toBe(3);
+  await expect.poll(()=>calls).toBe(3);
   // Await the serialized cache write before closing, as the UI download does.
   const done = page.waitForEvent("download");
   await page
@@ -485,7 +485,7 @@ test("113 cache restore cannot reset two consumed explicit repair attempts", asy
   await expect(
     page.getByRole("button", { name: "AI 局部修复（2/2）", exact: true }),
   ).toBeDisabled();
-  expect(calls).toBe(3);
+  await expect.poll(()=>calls).toBe(3);
   await expect(
     page.getByRole("button", { name: "采用设计并编辑", exact: true }),
   ).toHaveCount(0);

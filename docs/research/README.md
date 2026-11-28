@@ -55,3 +55,5 @@
 - [分组位置修正验证](layout-corrections-validation.md)：完整图标读数组、有界候选、显式差异与多边形等价清理。
 
 - [多状态可读性验证](readability-validation.md)：42项113回归、字形/旋转/遮挡、基线与明确范围。
+
+- [输出、预算和缓存验证](design-quality-validation.md)：113实际复用/恢复、并发预算、固定评测口径；真实付费评测待授权。
