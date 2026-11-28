@@ -43,3 +43,10 @@ test('new wizard defaults to intent generation, previews editable groups and nev
  await expect(page.getByRole('button',{name:'采用设计并编辑',exact:true})).toBeVisible({timeout:30000});expect(calls).toBe(1);expect(builds).toBe(0);
  await page.getByRole('button',{name:'采用设计并编辑',exact:true}).click();await expect(page.locator('.ai-design-dialog')).toHaveCount(0);expect(calls).toBe(1);expect(builds).toBe(0);
 });
+
+test('all fifteen existing templates remain available as explicit bounded composition guides',async({page})=>{
+ await page.goto('/');await page.addScriptTag({content:harness});const failures=await page.evaluate(async({base,intent})=>{
+  const h=(window as any).gfcIntent,failures:any[]=[];
+  for(const t of h.layoutTemplates){const c={...base,style:t.mode,layoutTemplateId:t.id,complexity:4};try{await h.instantiateLayoutIntent(JSON.stringify({...intent,templateId:t.id,motif:'none'}),c,[]);}catch(e){failures.push({template:t.id,message:(e as Error).message});}}return failures;
+ },{base,intent});expect(failures).toEqual([]);
+});

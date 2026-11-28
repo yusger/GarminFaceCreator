@@ -47,3 +47,5 @@
 ## 上游资料与证据文件
 
 [BYOD 原始 README](byod/BYOD-README.md)、[原许可](byod/BYOD-LICENSE.txt)与[固定来源清单](byod/source-review.json)保留原始字节。分区引擎仍是[研究方案](../development/byod-modular-layout.md)。其他证据子目录保留各自截图、元数据和测试报告；不清理失败证据或重写其数值。
+
+- [程序排版阶段验证](layout-intent-validation.md)：独立意图协议、24 种固定设计、15 模板及 113 操作回归。
