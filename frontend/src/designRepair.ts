@@ -10,24 +10,25 @@ function read(raw:string){
  if(new Set(ids).size!==ids.length)throw Error('重复图层ID不能安全局部修复');
  return data as {backgroundColor:string;layers:Record<string,unknown>[]};
 }
-export function designRepairScope(raw:string,c:DesignChoices,refs:DesignReference[]):{issues:DesignIssue[];layerIds:string[]}|null{
+export function designRepairScope(raw:string,c:DesignChoices,refs:DesignReference[],extraIssues:DesignIssue[]=[]):{issues:DesignIssue[];layerIds:string[]}|null{
  try{
   const data=read(raw);let issues:DesignIssue[]=[];
-  try{parseDesign(raw,c,refs);return null;}catch(e){if(!(e instanceof DesignValidationError))return null;issues=e.issues;}
+  try{parseDesign(raw,c,refs);if(!extraIssues.length)return null;}catch(e){if(!(e instanceof DesignValidationError))return null;issues=e.issues;}
+  issues=[...issues,...extraIssues];
   if(!issues.length||issues.some(i=>!data.layers.some(l=>l.id===i.layerId)||!mutable.has(i.field)&&!['layer','bounds'].includes(i.field)))return null;
   return {issues,layerIds:[...new Set(issues.map(i=>i.layerId))]};
  }catch{return null;}
 }
-export function designRepairPayload(raw:string,c:DesignChoices,refs:DesignReference[],round:number){
+export function designRepairPayload(raw:string,c:DesignChoices,refs:DesignReference[],round:number,extraIssues:DesignIssue[]=[]){
  if(!Number.isInteger(round)||round<1||round>DESIGN_REPAIR_MAX_ROUNDS)throw Error('AI设计局部修复最多2轮');
- const scope=designRepairScope(raw,c,refs);if(!scope)throw Error('当前错误无法定位为安全局部修复，请调整设计要求后重新生成');
+ const scope=designRepairScope(raw,c,refs,extraIssues);if(!scope)throw Error('当前错误无法定位为安全局部修复，请调整设计要求后重新生成');
  return {protocol:'gfc-design-repair-v1',round,maxRounds:DESIGN_REPAIR_MAX_ROUNDS,designContract:designPayload(c,refs),design:read(raw),issues:scope.issues,
   repairContract:{allowedLayerIds:scope.layerIds,allowedFields:[...mutable],output:{patches:[{id:'an allowed existing layer id',set:{},unset:[]}]},maxPatches:scope.layerIds.length,
   policy:'Only repair the listed failing layers. Preserve IDs, names, kinds, order and all other layers exactly. No new layers, deletions, source files, images, URLs or scripts. Do not hide required data or enable allowClip to bypass geometry. Choose explicit selected sources only; missing source is not inferred by the client. Geometry changes are proposals reviewed in preview; avoid moving unrelated content. Omit all fields that do not need a change.'}};
 }
 export type DesignRepairChange={layerId:string;fields:string[]};
-export function mergeDesignRepair(raw:string,reply:string,c:DesignChoices,refs:DesignReference[]){
- const scope=designRepairScope(raw,c,refs);if(!scope)throw Error('当前设计无法局部修复');
+export function mergeDesignRepair(raw:string,reply:string,c:DesignChoices,refs:DesignReference[],extraIssues:DesignIssue[]=[]){
+ const scope=designRepairScope(raw,c,refs,extraIssues);if(!scope)throw Error('当前设计无法局部修复');
  if(reply.length>100000)throw Error('局部补丁过大，设计未修改');
  const fenced=/^```(?:json)?\s*\n([\s\S]*?)\n```$/.exec(reply.trim());
  const data=read(raw),patch=JSON.parse(fenced?fenced[1]:reply);

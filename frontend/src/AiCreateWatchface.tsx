@@ -1,3 +1,5 @@
+import {measuredDesignLayout} from "./designLayout";
+import {DesignValidationError,type DesignIssue} from "./aiDesign";
 import {designRepairScope,mergeDesignRepair,DESIGN_REPAIR_MAX_ROUNDS,type DesignRepairChange} from "./designRepair";
 import {prepareVisualKit} from "./visualKits";
 import TemplatePicker from "./TemplatePicker";
@@ -47,6 +49,7 @@ export default function AiCreateWatchface({
     sources: ["heartRate", "steps", "battery"],
     instruction: "简洁清晰，时间突出，青色点缀，保留独立可编辑的数据控件。",
   });
+  const [layoutProblems,setLayoutProblems]=useState<DesignIssue[]>([]);
   const [workingRaw,setWorkingRaw]=useState("");
   const [repairRounds,setRepairRounds]=useState(0);
   const [repairChanges,setRepairChanges]=useState<DesignRepairChange[]>([]);
@@ -83,12 +86,12 @@ export default function AiCreateWatchface({
     setChoices((c) => ({ ...c, ...patch }));
     setResult(null);
     setError("");
-    setRaw("");setWorkingRaw("");setRepairRounds(0);setRepairChanges([]);setRepairResponses([]);setNormalizations([]);
+    setRaw("");setLayoutProblems([]);setWorkingRaw("");setRepairRounds(0);setRepairChanges([]);setRepairResponses([]);setNormalizations([]);
   }
   function changeRefs(next: DesignReference[]) {
     setRefs(next);
     setResult(null);
-    setRaw("");setWorkingRaw("");setRepairRounds(0);setRepairChanges([]);setRepairResponses([]);setNormalizations([]);
+    setRaw("");setLayoutProblems([]);setWorkingRaw("");setRepairRounds(0);setRepairChanges([]);setRepairResponses([]);setNormalizations([]);
     setError("");
   }
   async function addImages(files: FileList | null) {
@@ -124,7 +127,7 @@ export default function AiCreateWatchface({
     controller.current = c;
     setBusy(true);
     setError("");
-    setRaw("");setWorkingRaw("");setRepairRounds(0);setRepairChanges([]);setRepairResponses([]);setNormalizations([]);
+    setRaw("");setLayoutProblems([]);setWorkingRaw("");setRepairRounds(0);setRepairChanges([]);setRepairResponses([]);setNormalizations([]);
     try {
       const text = await requestDesign(profile, choices, refs, c.signal);
       if (!alive.current || c.signal.aborted) return;
@@ -137,10 +140,12 @@ export default function AiCreateWatchface({
       };
       setPreparingFonts(!!choices.layoutTemplateId);
       const candidate = await prepareVisualKit(parseDesign(text, safe, refs),choices.layoutTemplateId);
+      const layout=await measuredDesignLayout(candidate,text,preview);if(layout.length)throw new DesignValidationError(layout);
       if(!alive.current||c.signal.aborted)return;
       setResult(applyBackground(candidate,background));
     } catch (e) {
       if (!alive.current) return;
+      if(e instanceof DesignValidationError)setLayoutProblems(e.issues);
       if (e instanceof GenerationFailure) setRaw(e.raw);
       setError(
         c.signal.aborted
@@ -160,30 +165,32 @@ export default function AiCreateWatchface({
     try{
       const safe={...choices,instruction:profile?.key?choices.instruction.replaceAll(profile.key,"[REDACTED]"):choices.instruction};
       const p=await prepareVisualKit(parseDesign(proposal.raw,safe,refs),choices.layoutTemplateId);
+      const layout=await measuredDesignLayout(p,proposal.raw,preview);if(layout.length)throw new DesignValidationError(layout);setLayoutProblems([]);
       if(!alive.current||c.signal.aborted)return;
       p.designBrief=JSON.stringify({...JSON.parse(p.designBrief||"{}"),normalizations:[...normalizations,...proposal.edits],designRepair:{rounds:repairRounds,changes:repairChanges}});setResult(applyBackground(p,background));setError("");
-    }catch(e){if(alive.current&&!c.signal.aborted)setError("格式修正后仍未通过校验：\n"+(e as Error).message);}
+    }catch(e){if(e instanceof DesignValidationError)setLayoutProblems(e.issues);if(alive.current&&!c.signal.aborted)setError("格式修正后仍未通过校验：\n"+(e as Error).message);}
     finally{if(alive.current){setBusy(false);setPreparingFonts(false);controller.current=null;}}
   }
   const currentRaw=workingRaw||raw;
   const localProposal=error&&currentRaw?normalizeDesignResponse(currentRaw):{raw:currentRaw,edits:[]};
-  const repairScope=error&&currentRaw&&!result?designRepairScope(currentRaw,choices,refs):null;
+  const repairScope=error&&currentRaw&&!result?designRepairScope(currentRaw,choices,refs,layoutProblems):null;
   async function repairDesign(){
     if(!profile||busy||saving||controller.current||!repairScope||repairRounds>=DESIGN_REPAIR_MAX_ROUNDS)return;
     const c=new AbortController();controller.current=c;setBusy(true);setResult(null);
     const round=repairRounds+1;setRepairRounds(round);
     try{
-      const reply=await requestDesignRepair(profile,currentRaw,choices,refs,round,c.signal);
+      const reply=await requestDesignRepair(profile,currentRaw,choices,refs,round,c.signal,layoutProblems);
       if(!alive.current||c.signal.aborted)return;
       setRepairResponses(previous=>[...previous,reply]);
-      const proposal=mergeDesignRepair(currentRaw,reply,choices,refs);
+      const proposal=mergeDesignRepair(currentRaw,reply,choices,refs,layoutProblems);
       setWorkingRaw(proposal.raw);setRepairChanges(previous=>[...previous,...proposal.changes]);
       setPreparingFonts(!!choices.layoutTemplateId);
       const candidate=await prepareVisualKit(parseDesign(proposal.raw,choices,refs),choices.layoutTemplateId);
+      const layout=await measuredDesignLayout(candidate,proposal.raw,preview);if(layout.length)throw new DesignValidationError(layout);setLayoutProblems([]);
       if(!alive.current||c.signal.aborted)return;
       candidate.designBrief=JSON.stringify({...JSON.parse(candidate.designBrief||"{}"),designRepair:{rounds:round,changes:[...repairChanges,...proposal.changes]},normalizations});
       setResult(applyBackground(candidate,background));setError("");
-    }catch(e){if(alive.current)setError(c.signal.aborted?"已取消局部修复，原始响应和已定位问题保留。":"局部修复尚未通过：\n"+(e as Error).message);}
+    }catch(e){if(e instanceof DesignValidationError)setLayoutProblems(e.issues);if(alive.current)setError(c.signal.aborted?"已取消局部修复，原始响应和已定位问题保留。":"局部修复尚未通过：\n"+(e as Error).message);}
     finally{if(alive.current){setBusy(false);setPreparingFonts(false);controller.current=null;}}
   }
   function downloadRepairRecord(){

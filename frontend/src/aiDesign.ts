@@ -1,3 +1,4 @@
+import {designLayoutIssues} from "./designLayout";
 import iconCatalog from "../../resources/default-imgs/icons/catalog.json" with {type:"json"};
 export const approvedDesignIcons=iconCatalog.icons.filter(i=>i.provider==="lucide").map(({id,name,provider,license})=>({id,name,provider,license}));
 import {libraryFonts,fontPatch} from "./fontLibrary";
@@ -293,6 +294,7 @@ export function designPayload(c: DesignChoices, refs: DesignReference[]) {
       rectangleRule:"All four corners must satisfy (x-227)^2+(y-227)^2 <= 215^2 for a 12-unit safe inset. Staying in the 454-square alone is not enough. Avoid three wide columns in the bottom band.",
       safeRectangleBands:circularDesignBands(),
     },
+    layoutQuality:{policy:"Do not overlap visible time/date/data/text. Give each readout a distinct information region, including its unit. Hours/minutes/colon must not share a centered rectangle. Backgrounds, motifs, rings and hands may overlap intentionally; critical text may not overlap other text. Use two columns or multiple rows for five data sources instead of three wide bottom columns.",motifPolicy:"For taiji/yin-yang prefer a white circle, a background-colored half rectangle, two equal offset circles and two small contrasting dots. Do not approximate curved yin-yang fish with arbitrary polygons. Keep the motif clear of the clock and data rows."},
     choices: c,
     layoutTemplate: c.layoutTemplateId ? (()=>{const t=layoutTemplate(c.layoutTemplateId)!;return {id:t.id,version:t.version,mode:t.mode,backgroundColor:t.backgroundColor,visualKit:t.visualKit,layers:t.layers.map(l=>{const {customFont,libraryIcon,...fields}=l;return {...fields,...(customFont?{fontId:customFont.id}:{}),...(libraryIcon?{iconId:libraryIcon.id}:{})};}),policy:"Use as editable composition guidance; current selected sources/time style override template defaults. Only keep selected data; fontId/iconId select approved resources. For visual kits use at most8 distinct fontId and physical-size groups; fonts are rasterized locally for exact layout. Use an independent AOD layer for any different sleep font size. activeVisible:false with aod:true is a valid independent sleep-only layer; do not require it visible in active mode. Do not add unselected data."};})() : undefined,
     dataSources: c.sources.map((source) => ({
@@ -549,6 +551,7 @@ export function parseDesign(
     return item;
    }catch(e){issues.push({index,layerId:identity,field:"layer",code:"SEMANTIC_INVALID",message:(e as Error).message});return null;}
   });
+  issues.push(...designLayoutIssues(parsed));
   if(issues.length)throw new DesignValidationError(issues);
   result.layers=parsed as Layer[];
   const budget=designBudget(c);
