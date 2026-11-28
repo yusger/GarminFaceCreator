@@ -53,3 +53,5 @@
 - [待修复草稿验证](design-draft-validation.md)：隔离预览、身份映射、浏览器恢复、缩放/撤销、显式内容损失与存储上限。
 
 - [分组位置修正验证](layout-corrections-validation.md)：完整图标读数组、有界候选、显式差异与多边形等价清理。
+
+- [多状态可读性验证](readability-validation.md)：42项113回归、字形/旋转/遮挡、基线与明确范围。
