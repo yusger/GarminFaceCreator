@@ -31,3 +31,7 @@
 [HR=110](../screenshots/pulsemaniac-test-ready-native.png) · [HR=130](../screenshots/pulsemaniac-test-twist-native.png) · [HR=158](../screenshots/pulsemaniac-test-maniac-native.png) · [缺失心率](../screenshots/pulsemaniac-test-missing-native.png) 为专门测试工程：仅替换缓存输入，其余使用相同生产资源；正式代码没有固定心率值。
 
 支持独立预览四态快捷选择和手动边界测试，设备适配仍需逐型号验证。网页和模拟器不保证所有真机逐像素一致；缓存时效、AOD 功耗及烧屏保护需继续实测。阶段记录见 [stage-validation.md](../archive/stage-validation.md)。
+
+2026-12-01 外圈调整验证：45mm（454×454）修改前后和41mm（390×390）共3次真实SDK编译、原生首帧截图及隔离容器清理均通过。45mm圆环主笔画半径由约192px增至222px，距屏幕边缘约4–5px；41mm同样约4–5px。重新从默认参考创建副本后，四态预览、息屏隐藏圆环及源码导出均通过；未调用模型。
+
+[45mm 调整后原生截图](../screenshots/pulsemaniac-full-rim-45mm-native.png) · [41mm 调整后原生截图](../screenshots/pulsemaniac-full-rim-41mm-native.png)
