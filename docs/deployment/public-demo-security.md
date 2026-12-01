@@ -10,6 +10,7 @@ Compose mounts `./backend/appsettings.json` read-only into `/app/appsettings.jso
 
 | Setting | Default | Meaning |
 |---|---:|---|
+| `BuildLimits:EnforceQuotas` | `true` | Enforce submission frequency, per-IP/global daily build quotas and API rate limits; `false` disables those quota checks |
 | `BuildLimits:SubmissionsPerMinutePerIp` | 6 | Submission attempts/IP/minute, including invalid submissions |
 | `BuildLimits:BuildsPerDayPerIp` | 30 | Validated compilation submissions/IP/Beijing calendar day |
 | `BuildLimits:BuildsPerDayGlobal` | 200 | All validated compilation submissions/day |
@@ -31,6 +32,30 @@ Existing job TTL cleanup is retained. Admission reserves space for queued/runnin
 The HTTPS overlay keeps only the proxy public. The backend has a read-only root filesystem, a 128 MB /tmp tmpfs, read-only SDK/device/key mounts and an internal Docker network without Internet egress. Caddy alone has the separate egress network and DNS credentials. Trusted forwarding is limited to the fixed proxy IP, preventing client X-Forwarded-For from changing quota identity. Cross-origin browser POST requests are rejected; command-line clients remain supported. Shared/NAT IPs share quota.
 
 This is defense against ordinary anonymous-service misuse, not a claim of complete security, full multi-user isolation, a per-build VM sandbox or DDoS protection. Code is compiled in a common restricted container and is not run on the server. An SDK vulnerability remains a risk. Do not upload confidential projects to a public demo; use a private deployment for sensitive work. Keep backups and monitor host capacity and available SDK/runtime updates.
+
+## Temporarily disabling build quotas
+
+Use the existing `BuildLimits.EnforceQuotas` switch in the deployment host's `backend/appsettings.json`. Set it to `false` to disable submission frequency limits, per-IP/global daily build quotas and the API request rate limit. Keep the numeric thresholds in place so setting it back to `true` restores the configured limits. Repository defaults stay enabled; the showcase or staging deployment can select its own value independently.
+
+Change only the switch within the existing section; retain all other settings:
+
+```json
+{
+  "BuildLimits": {
+    "EnforceQuotas": false
+  }
+}
+```
+
+For the HTTPS deployment, apply the saved configuration from the deployment root with:
+
+```sh
+sh deploy/manage-https.sh up -d --no-build --no-deps --force-recreate app
+```
+
+Set `EnforceQuotas` back to `true` and run the same command to re-enable quotas. A standard `BuildLimits__EnforceQuotas` environment override takes precedence over JSON, so remove a conflicting override if present. Usage continues to be recorded in `runtime/jobs/quota.json` while quotas are disabled; re-enabling uses the retained counters and can reject builds immediately if that day's thresholds have already been reached.
+
+This switch leaves upload/task concurrency, the build queue, timeouts, task authentication, origin checks, storage budgets, logging, TLS and Docker CPU/memory/process limits in place. Native simulator verification has a separate setting and is not enabled by this change.
 
 ## Staging validation (2026-11-26)
 
