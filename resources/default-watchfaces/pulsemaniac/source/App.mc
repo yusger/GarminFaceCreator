@@ -51,7 +51,7 @@ if(true){drawStaticImage(dc,Rez.Drawables.GfcImage_pulse_layer_1,px(0),px(0));}
 
 
 // GFC_LAYER_BEGIN %7B%22layerId%22%3A%22pulse-chalk-ring%22%2C%22partId%22%3A%22pulse-chalk-ring%22%2C%22capabilityId%22%3A%22core.image%22%2C%22mode%22%3A%22active%22%7D
-if(true){drawStaticImage(dc,Rez.Drawables.GfcImage_pulse_chalk_ring,px(11),px(11));}
+if(true){drawStaticImage(dc,Rez.Drawables.GfcImage_pulse_chalk_ring,px(-23),px(-23));}
 // GFC_LAYER_END
 
 
