@@ -14,6 +14,7 @@ export function loadReferencePackage(
   if (cached) return cached;
   const promise = (async () => {
     const response = await fetch(descriptor.bundlePath, {
+      cache: "no-cache",
       signal: AbortSignal.timeout(15000),
     });
     if (!response.ok) throw Error(descriptor.name + " 参考项目加载失败");
