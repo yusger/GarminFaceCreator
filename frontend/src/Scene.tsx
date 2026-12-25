@@ -1,3 +1,4 @@
+import NativeClownTongue, {nativeClownTongue} from "./nativeClownPreview";
 import {libraryIconPreviewLayer} from "./libraryIconMasks";
 import {generationDevice} from "./devices.ts";
 import MoonIcon from "./MoonIcon";
@@ -139,7 +140,9 @@ export default function Scene({
                 cursor: l.locked ? "not-allowed" : onDown ? "move" : "default",
               }}
             >
-              {l.kind === "arcText" ? (
+              {!aod && nativeClownTongue(project, l) ? (
+                <NativeClownTongue project={project} layer={l} />
+              ) : l.kind === "arcText" ? (
                 <CurvedText layer={l} aod={aod} />
               ) : l.kind === "hand" ? (
                 <Hand layer={l} preview={preview} aod={aod} />
