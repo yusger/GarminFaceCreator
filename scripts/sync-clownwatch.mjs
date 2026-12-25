@@ -140,8 +140,16 @@ for (let i = 0; i < 2; i++) {
   centered("rect", `十字眼睛 ${i + 1} 横`, x, 86, 53, 12, "#ffffff");
   centered("rect", `十字眼睛 ${i + 1} 竖`, x, 86, 12, 53, "#ffffff");
 }
-centered("circle", "小丑舌头", 227, 145, 56, 55, "#55aaff");
-centered("rect", "舌头上缘", 227, 132, 56, 17, "#55aaff");
+// Match drawFace: flat top at y=127, straight sides to y=145,
+// followed by the lower semicircle (r=27). A full ellipse bulges above the mouth.
+const tonguePoints = [[0, 0], [1, 0], ...Array.from({length: 29}, (_, i) => {
+  const angle = i * Math.PI / 28;
+  return [0.5 + 0.5 * Math.cos(angle), (18 + 27 * Math.sin(angle)) / 45];
+})];
+add("polygon", "小丑舌头", pos(200), pos(127), 54 * scale, 45 * scale, "#55aaff", 20, "", {
+  polygonPoints: tonguePoints, fillEnabled: true, strokeEnabled: false,
+});
+add("rect", "舌头上缘", pos(200), pos(127), 54 * scale, 18 * scale, "#55aaff", 20, "", {cornerRadius: 0});
 centered("rect", "嘴部横线", 227, 126, 132, 2, "#a5d6ef");
 centered("rect", "舌头中线", 227, 138, 2, 25, "#e0efff");
 for (const [x1, y, x2] of [
