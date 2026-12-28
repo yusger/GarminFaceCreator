@@ -24,6 +24,18 @@ The Watchface Projects navigation separates built-in references from projects sa
 
 The self-authored [trail reference](docs/guides/reference-watchfaces.md) contains Apex, Trail and Vital presets in one project. SDK builds, the fixed two-size matrix, simulator menus and Sleep have recorded evidence; exhaustive configuration and hardware acceptance remain pending. Independent AI-generated builds are evaluated separately.
 
+### FaceCopy
+
+Open **FaceCopy** on the projects page. Select a main photo and up to two supplementary images. Adjust the four corners around the display, check the circular crop and select a device, size and vision model. For a poster with several watches, select one face.
+
+Choose a close reconstruction, editable controls only, a mix of controls and small static artwork crops, or a new layout inspired by the image. Review uncertain bindings and related labels before saving. Compare the two faces side by side, with a blend, a slider or a difference view.
+
+Local refinement samples text colors and positions and compares the time digits against bundled fonts. Check the reference time first. The percentages describe glyph similarity only. Apply detected dial ticks separately or adjust their count manually. Refinement and collision adjustment work offline after the fonts have loaded. You can undo the last correction.
+
+Optionally keep the corrected crop in this browser. Press **R** in the editor to compare it, change opacity, view differences or remove the overlay. This local overlay stays separate from project backups, generated sources and build requests.
+
+Each analysis sends the selected crops to the configured model. Each optional correction also sends the current rendering and can be undone. Provider charges may apply. Adoption creates a local editable project. The original photos stay out of the saved project. Kept artwork crops are submitted as assets when compiling. One photo cannot establish all states, targets or data sources.
+
 ### AI watch-face creation
 
 Choose a device, time structure, visual style, complexity budget and metrics. Shared schema constraints and layer-specific diagnostics guide creation; review safe local formatting corrections without an extra model call. See the [response contract](docs/standards/ai-design-response.md).

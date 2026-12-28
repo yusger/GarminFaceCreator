@@ -42,7 +42,7 @@ test("atomic conflict protects equal revisions without BroadcastChannel and offe
   await second
     .getByRole("button", { name: "打开 存储测试", exact: true })
     .click();
-  await second.getByText("初始图层", { exact: true }).click();
+  await second.locator(".layer-row").getByText("初始图层", { exact: true }).click();
   await page.getByLabel("图层名称").fill("页面A的修改");
   await expect(page.getByText("已保存到本机", { exact: true })).toBeVisible();
   await second.getByLabel("图层名称").fill("页面B的修改");
@@ -76,7 +76,7 @@ test("atomic conflict protects equal revisions without BroadcastChannel and offe
   await second
     .getByRole("button", { name: "打开 存储测试", exact: true })
     .click();
-  await second.getByText("页面A的修改", { exact: true }).click();
+  await second.locator(".layer-row").getByText("页面A的修改", { exact: true }).click();
   await page.getByLabel("图层名称").fill("页面A的新版本");
   await expect(page.getByText("已保存到本机", { exact: true })).toBeVisible();
   await second.getByLabel("图层名称").fill("待放弃的修改");
@@ -85,7 +85,7 @@ test("atomic conflict protects equal revisions without BroadcastChannel and offe
     .getByRole("button", { name: "加载已保存的最新版本", exact: true })
     .click();
   await expect(
-    second.getByText("页面A的新版本", { exact: true }),
+    second.locator(".layer-row").getByText("页面A的新版本", { exact: true }),
   ).toBeVisible();
   await expect(second.getByRole("alert")).toHaveCount(0);
 });

@@ -30,6 +30,9 @@ import { handStyles,handStylePatch } from "./handStyles";
 import TemplatePicker from "./TemplatePicker";
 import { buildFetch, downloadBuild } from "./buildAccess";
 import AiCreateWatchface from "./AiCreateWatchface";
+import FaceCopy from "./faceCopy/FaceCopy";
+import {referenceImage,useReference} from "./faceCopy/reference";
+import { ScanLine } from "lucide-react";
 import {resolvedLayerEdits,themeLayers} from "./themes";
 import WatchfaceControls from "./WatchfaceControls";
 import { resolveControls, setControl } from "./projectControls";
@@ -167,7 +170,8 @@ export default function App() {
     templateId?: string;
   } | null>(null);
   const [page, setPage] = useState("projects");
-  const [aiCreating, setAiCreating] = useState(false);
+  const [aiCreating, setAiCreating] = useState<false|"ai"|"copy">(false);
+  const CreateDialog=aiCreating==="copy"?FaceCopy:AiCreateWatchface;
   const [chatOpen,setChatOpen]=useState(false);
   const [fontsOpen,setFontsOpen]=useState(false);
   const [projects, setProjects] = useState<Project[]>([]);
@@ -615,6 +619,7 @@ export default function App() {
       updated: Date.now(),
     });
   }
+  const tracing = useReference(page === "editor" ? p?.id : undefined, setNotice);
   function open(item: Project) {
     if (batchBusy) {
       setNotice("请等待设备编译队列结束后切换项目。");
@@ -1736,13 +1741,18 @@ export default function App() {
               <button
                 disabled={!ready}
                 className="new-project ai-project-card"
-                onClick={() => setAiCreating(true)}
+                onClick={() => setAiCreating("ai")}
               >
                 <div>
                   <Sparkles size={30} />
                 </div>
                 <b>AI 创建表盘</b>
                 <span>选择设备和数据，用参考图与描述生成设计</span>
+              </button>
+              <button disabled={!ready} className="new-project fc-card" onClick={()=>setAiCreating("copy")}>
+                <div><ScanLine size={30}/></div>
+                <b>FaceCopy</b>
+                <span>从照片识别表盘，重建可编辑控件</span>
               </button>
               {visibleProjects.map((item) => (
                 <article
@@ -1802,6 +1812,7 @@ export default function App() {
                           ) {
                             try {
                               await removeProject(item.id);
+                              await referenceImage(item.id,null).catch(()=>setNotice("项目已删除，本机底图清理失败"));
                               setProjects(
                                 projects.filter((x) => x.id !== item.id),
                               );
@@ -2028,6 +2039,7 @@ export default function App() {
                 </button>
               </aside>
               <main className="canvas-panel">
+                {tracing.controls}
                 <div className="canvas-toolbar">
                   <button disabled={selection.length < 2 || p.multiDevice?.scope === "device"} onClick={()=>{try{const next=combineLayers(p,selection);editLayers(next.layers,true,next);selectOne(next.layers.find(l=>!p.layers.some(old=>old.id===l.id))!.id);}catch(e){setNotice((e as Error).message);}}}>合为复合控件</button>
                   <select aria-label="数据状态预设" value={statePreset} onChange={e=>setStatePreset(e.target.value as "heartRate"|"battery")}><option value="heartRate">心率四态</option><option value="battery">电量三态</option></select><button disabled={!current || current.kind==="widget" || !!p.multiDevice} onClick={()=>{try{const next=createStateGroup(p,current!.id,statePreset);editLayers(next.layers,true,next);selectOne(next.layers.find(l=>!p.layers.some(old=>old.id===l.id))!.id);}catch(e){setNotice((e as Error).message);}}}>生成数据状态组</button>
@@ -2126,6 +2138,7 @@ export default function App() {
                       aod={aod}
                       onDown={pointer}
                     />
+                    {tracing.image}
                   </div>
                   <span className="canvas-badge">
                     {deviceFor(p).pixels} × {deviceFor(p).pixels} 屏幕 · 454 ×
@@ -4073,20 +4086,24 @@ export default function App() {
         />
       )}
       {aiCreating && (
-        <AiCreateWatchface
+        <CreateDialog
           profiles={profiles}
           onProfiles={setProfiles}
           preview={preview}
           onClose={() => setAiCreating(false)}
-          onCreate={async (item) => {
+          onCreate={async (item: Project, trace?:string) => {
             if (batchBusy) throw Error("请等待设备编译队列结束");
             if (p && persisted.current !== p)
               throw Error("当前项目尚有未保存修改，请先保存或导出备份");
             item.storageVersion = await saveProject(item);
+            let noTrace=false;
+            if(aiCreating==="copy" && trace) {
+              try{await referenceImage(item.id,trace)}catch{noTrace=true}
+            }
             setProjects((items) => [item, ...items]);
             open(item);
             setAiCreating(false);
-            setNotice("AI设计已保存，可继续调整；满意后再生成工程并编译。");
+            setNotice(noTrace ? "项目已保存，但本机参考底图存储失败" : trace ? "项目已保存。按 R 对照本机参考底图。" : "AI设计已保存，可继续调整；满意后再生成工程并编译。");
           }}
         />
       )}
