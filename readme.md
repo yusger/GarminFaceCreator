@@ -2,7 +2,7 @@
 
 **简体中文** | [English](README.en.md)
 
-面向 Garmin Connect IQ 的可视化表盘设计器。可以从空白画布、内置参考或 AI 创建开始，先得到可编辑的表盘设计；调整满意后，选择本地确定性生成或自行配置的大模型生成 Monkey C 工程，再交给 .NET 后端编译为 PRG。
+GarminFaceCreator 是面向 Garmin Connect IQ 的可视化表盘设计器。你可以从空白画布、布局模板或内置表盘开始，也可以让 AI 按描述创作，或用 **FaceCopy** 从照片重建可编辑的表盘。调整满意后，使用本地生成器或自选模型生成 Monkey C 工程，再由 .NET 后端编译为 PRG。
 
 > 项目仍在开发中。网页预览采用模拟数据，编译成功不代表已完成真机验证。
 
@@ -10,7 +10,7 @@
 
 [打开 GarminFaceCreator 公开体验站](https://ddd.yusg.xyz:61888)
 
-支持设计、预览、AI 创建及真实 PRG 编译。匿名体验默认每个 IP 每分钟最多提交 6 次、每天编译 30 次，全站每天 200 次；配额按北京时间重置，同一公网 IP 的访问者共享配额。模型需自行配置，调用费用由相应模型服务商收取。
+体验站支持编辑、预览、AI 创建、FaceCopy 和 PRG 编译。空白设计和使用内置表盘无需模型。AI 功能需自行配置模型，调用可能产生费用。编译配额由部署者配置，当前体验站暂未启用编译配额限制。
 
 任务查询、日志、下载和取消均使用独立访问凭证；凭证保存在当前浏览器会话，不随项目导出。丢失会话或升级前的旧任务需要重新编译。公开站不适合上传敏感项目；生产使用建议自行部署。详见[公开体验站防护与限制](docs/deployment/public-demo-security.md)。
 
@@ -18,9 +18,13 @@
 
 ### 项目与默认参考
 
-![内置表盘、自主参考与AI创建入口](docs/screenshots/projects-builtins.png)
+![表盘项目首页，第一排提供空白画布、AI 创建表盘和 FaceCopy 三个入口](docs/screenshots/projects-builtins.png)
 
-“表盘项目”分为“内置表盘”和“我的表盘”：默认参考不可删除，使用时创建本地副本；自主参考优先排列。
+首次使用可点击任意内置表盘封面创建副本，再到「我的表盘」继续编辑。自主设计排在前面，内置原件不可删除。
+
+宽屏每行最多 5 张卡片，首批显示两排，包含 3 个创建入口。向下滚动会自动追加两排，也可点击「加载更多表盘」。搜索覆盖当前分类的全部项目，无需先翻到底。
+
+首页只加载内置表盘的 WebP 封面，点击使用或导出时才下载对应工程。若下载中断，在该卡片点击重试即可，其他表盘仍可浏览。
 
 内置自主参考 [trail](docs/guides/reference-watchfaces.md) 包含 Apex、Trail、Vital 三套主题，使用标准默认参考标签。整包 SDK、双尺寸固定矩阵、模拟器菜单与 Sleep 已有证据；全部配置组合和真机验收仍待完成，独立 AI 工程另行验收。
 
@@ -28,11 +32,23 @@
 
 在表盘项目页打开 **FaceCopy**，选择一张主图和最多两张辅助图。拖动选框的四角使其贴合屏幕外接框，核对圆形预览，再选择系列、型号、尺寸和支持图片理解的模型。多款表盘在同一张图中时，请只框选一款。
 
+![FaceCopy 选取盘面、核对选区并指定目标设备](docs/screenshots/facecopy-crop.png)
+
 - 精准还原优先保留布局。全控件使用可编辑图形和库内图标。混合还原还可截取局部静态装饰。风格借鉴允许重新排版。
 - 点击「识别并重建」后，浏览器将所有选区发送给所选模型。检查时间、数据绑定、装饰切片和低置信度项。无法识别的项目可重新绑定或跳过。跳过读数时请同时检查相关标签。
 - 通过并排、叠加、滑动或差异视图检查效果。「AI 校正一次」会额外发送当前预览，可撤销该轮调整。每次识别或校正会单独调用模型，可能产生费用。
 - 在「本地精调」中勾选文字定位、原图取色或时间字体，确认对比时间与原图一致，再点「按原图校准」。字形分数只衡量预览数字的轮廓相似度。可在控件的「微调」里改选字体。检测到整圈刻度后，可单独应用或调整刻度数。局部校准与「本地避让」均不调用模型，可以撤回最近一次校正。
-- 采用前可勾选保留参考底图。矫正后的主图选区按项目单独存放在当前浏览器。编辑时按 R 或点击「参考底图」对照，调整透明度、查看差异或移除底图。底图不随设计备份、工程或编译请求发送。
+
+![FaceCopy 并排对比、文字定位、字体候选和刻度识别](docs/screenshots/facecopy-review.png)
+
+*图中使用示例盘面和模拟识别结果演示校准流程。字形相似度仅针对时间数字。*
+
+**在编辑器对照原图**
+
+采用前勾选「保留选区为编辑器参考底图」。编辑时按 **R** 或点击「参考底图」切换显示，可调节透明度、查看差异或移除底图。矫正后的选区仅保存在当前浏览器，不进入项目备份、源码或编译请求。
+
+![编辑器参考底图工具栏与表盘对照](docs/screenshots/facecopy-overlay.png)
+
 - 「采用设计并编辑」创建本地项目。原始照片不随项目保存，保留的装饰切片会在编译时随工程提交。图中数值只用作对比。单张图无法确定隐藏状态、进度目标或原始数据算法，需在编辑器中复核。
 
 ### AI 创建表盘
@@ -64,6 +80,8 @@
 ![帮助与关于](docs/screenshots/help-about.png)
 
 ## 已实现功能
+
+- FaceCopy 将表盘照片拆解为可编辑控件，支持透视矫正、数据绑定核对、字体匹配、刻度识别和本地避让。
 
 - 可选 [SDK 原生验证](docs/deployment/native-verification.md)：新版 Venu 4 本地工程可在独立 Linux worker 中运行，查看与下载受凭证保护的原生截图及报告；默认关闭，与编译结果、网页模拟和真机验收分别记录。
 
@@ -108,7 +126,7 @@
 
 | 步骤 | 操作 | 是否调用模型 |
 | --- | --- | --- |
-| 1. 创建设计 | 点击空白画布旁的“AI 创建表盘”，选择设备、时间风格、数据、参考图和提示词，再点击“生成表盘项目” | 明确生成时调用一次，不自动重试 |
+| 1. 创建设计 | 选择空白画布、模板或内置表盘，或使用 AI 创建、FaceCopy | AI 创建和 FaceCopy 识别各请求一次，其他入口不调用 |
 | 2. 调整设计 | 检查预览，点击“采用设计并编辑”；移动控件、修改颜色/字号/来源、替换素材并保存 | 不调用 |
 | 3. 生成工程 | 满意后点击“AI 生成代码”→“生成完整工程”，审阅并应用结果；支持范围内也可选择“本地生成（试验）” | AI生成调用；本地生成不调用 |
 | 4. 编译下载 | 点击“编译”，检查日志并下载PRG | 不调用 |
@@ -136,7 +154,7 @@ AI创建首版提供24小时制和整数秒；12h/AMPM、农历、节气、节�
 ```mermaid
 flowchart LR
     Browser[React 网页编辑器] <--> Local[浏览器本地存储]
-    Browser -->|AI创建：需求与可选参考图| AI[用户配置的模型服务]
+    Browser -->|AI 创建需求与参考图，或 FaceCopy 选区及可选校正预览| AI[用户配置的模型服务]
     AI -->|可编辑设计 JSON| Browser
     Browser -->|手动生成工程：当前设计与资源清单| AI
     AI -->|Monkey C 工程文件| Browser
@@ -169,6 +187,8 @@ dotnet build backend/GarminFaceCreator.Api.csproj -c Release
 完整部署、SDK 初始化与目录挂载见 [后端部署说明](docs/deployment/backend-deployment.md)。SDK、设备包、字体和私钥不随仓库分发，需要自行准备。
 
 ## 文档与目录
+
+更新内置表盘后，依次运行 `npm run prebuild` 和 `node scripts/render-covers.mjs`，再构建前端。封面脚本需要 Playwright Chromium，已安装 Edge 时也可设置 `PLAYWRIGHT_CHANNEL=msedge`。生成的封面和设备标签位于 `frontend/src/covers/`。
 
 完整分类入口见[文档目录](docs/README.md)，当前结论见[验收状态](docs/development/acceptance-status.md)。
 
@@ -228,32 +248,23 @@ TimelyFenix：[编辑器](docs/screenshots/timelyfenix-editor.png) · [原生亮
 
 AboutTime：[英文编辑器](docs/screenshots/abouttime-editor.png) · [中文编辑器](docs/screenshots/abouttime-zh-editor.png) · [原生英文](docs/screenshots/abouttime-en-native.png) · [原生中文](docs/screenshots/abouttime-zh-native.png) · [息屏](docs/screenshots/abouttime-aod.png)。
 
-
 新增 **KISSFace 彩色时间参考**：感谢 [Delfim Machado / KISSFace](https://github.com/dbcm/KISSFace)。四个时间数字独立配色，缓存心率和电量支持阈值，步数/电量使用动态分段目标条。原版液面字形与外圈弧线采用明确降级，详见[适配范围](frontend/public/reference-notices/KISSFace-ADAPTATION.md)。
-
 
 新增 **YetAnother 综合数据参考**：感谢 [Laverlin / Yet-Another-WatchFace](https://github.com/Laverlin/Yet-Another-WatchFace)。分列 HH/MM、实际活动数据与可选第二时区均可编辑；第二时区采用固定 UTC 偏移，不自动调整目标地区夏令时。见[精简范围](frontend/public/reference-notices/YetAnother-ADAPTATION.md)。
 
-
 新增 **Celestial 昼夜场景参考**：感谢 [Zachary Smith / Cutwell](https://github.com/Cutwell/garmin-celestial-watchface)。天空、日月标记、地景、时间与电量可独立编辑；原生使用 Garmin 日出/日落和被动缓存位置，无位置时明确回退。网页天文时间是预览样本，见[适配范围](frontend/public/reference-notices/Celestial-ADAPTATION.md)。
 
-
 BYOD 的六分区/跨区思路已形成[圆屏组合控件研究方案](docs/development/byod-modular-layout.md)，保留固定版本、原 LGPL 许可和来源文件记录；目前是设计草案，不加入默认参考，也未实现分区引擎。
-
 
 新增 **BAWF 黑白指针参考**：感谢 [Kevin Boone / BAWF](https://github.com/kevinboone/BAWF)。保留原源码明确的 GPLv3 版权头并补齐许可原文；时针、分针、时标、日期与电量均可编辑，支持同一 Jungle 下的黑白设计变体。见[适配范围](frontend/public/reference-notices/BAWF-ADAPTATION.md)，不直接继承原省电结论。
 
 可编辑控件还包括分段目标仪表、三周日历、中英文文字报时、固定 UTC 偏移时间、昼夜场景及可配置转轴的动态指针。范围与验证记录见 [todo](todo.md) 和 [分阶段验收](docs/archive/stage-validation.md)。
 
-
 PulseManiac 的[创建、配置与素材说明](docs/guides/pulsemaniac.md)包含实际网页/原生截图；人物 PNG 及生成提示词随项目保存，原始草稿仍留在不提交的本地临时目录。
-
 
 默认参考表盘的独立目录与统一描述格式见 [default-watchfaces](resources/default-watchfaces/README.md)。ClownWatch、PulseManiac 与 SONAR 在内置卡片上标记“自主”；具体素材权利仍以各包 notices 为准。
 
-
 [SONAR默认参考](docs/guides/sonar.md)：18个独立图层、12项配置、连续进度与包内字体；扫描首版静态。
-
 
 - [AI 设计助手：对话调整表盘](docs/guides/ai-workflow.md)
 

@@ -15,7 +15,7 @@ export function loadReferencePackage(
   const promise = (async () => {
     const response = await fetch(descriptor.bundlePath, {
       cache: "no-cache",
-      signal: AbortSignal.timeout(15000),
+      signal: AbortSignal.timeout(90000),
     });
     if (!response.ok) throw Error(descriptor.name + " 参考项目加载失败");
     const bundle = await response.json();
@@ -36,7 +36,7 @@ export function loadReferencePackage(
       )
         throw Error("素材路径无效");
       const response = await fetch(path, {
-        signal: AbortSignal.timeout(15000),
+        signal: AbortSignal.timeout(90000),
       });
       if (!response.ok) throw Error("素材加载失败");
       const bytes = await response.arrayBuffer();

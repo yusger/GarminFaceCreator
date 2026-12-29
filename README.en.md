@@ -2,7 +2,7 @@
 
 [简体中文](readme.md) | **English**
 
-A visual watch-face designer for Garmin Connect IQ. Start with a blank canvas, a built-in reference, or an AI-created editable design. Refine the design first, then explicitly generate a Monkey C project with the deterministic local generator or your own AI provider and compile it into a PRG with the .NET backend.
+GarminFaceCreator is a visual designer for Garmin Connect IQ watch faces. Start with a blank canvas, a template or a built-in design. You can also describe a design to AI or use **FaceCopy** to rebuild a watch face from a photo. Edit the layers, generate a Monkey C project locally or with your own model, then compile it into a PRG with the .NET backend.
 
 > This project is under development. Web previews use simulated data. A successful build does not mean the watch face has been validated on a physical device.
 
@@ -10,7 +10,7 @@ A visual watch-face designer for Garmin Connect IQ. Start with a blank canvas, a
 
 [Open the GarminFaceCreator public demo](https://ddd.yusg.xyz:61888)
 
-Try editing, previews, AI creation and real PRG compilation. Default anonymous limits are 6 submission attempts per minute and 30 builds per day per IP, with 200 builds per day across the service. Daily quotas reset at midnight UTC+8; visitors sharing a public IP share its quota. Configure your own model provider; provider usage charges apply.
+Try editing, previews, AI creation, FaceCopy and PRG compilation. Blank designs and built-in faces need no model. AI features use your configured provider and may incur charges. Build quotas are configurable and currently disabled on the public demo.
 
 Each task requires a separate access token for status, logs, downloads and cancellation. Tokens stay in the current browser session and are excluded from project exports. Rebuild after losing the session or for tasks created before this protection was introduced. Do not upload sensitive projects to the demo; self-host for production use. See [public demo protections and limitations](docs/deployment/public-demo-security.md).
 
@@ -18,9 +18,13 @@ Each task requires a separate access token for status, logs, downloads and cance
 
 ### Projects and reference watch faces
 
-![Built-in watch faces, self-authored references, and AI creation](docs/screenshots/projects-builtins.png)
+![Projects with blank canvas, AI creation and FaceCopy cards](docs/screenshots/projects-builtins.png)
 
-The Watchface Projects navigation separates built-in references from projects saved in your browser. Built-ins are protected and create editable copies; self-authored references appear first.
+Select a built-in face to create an editable copy under My Watch Faces. Original projects appear first. Built-in originals are protected from deletion.
+
+Wide screens show up to five cards per row. The first two rows include three creation shortcuts. Scroll down or click Load more to see two more rows. Search covers the entire selected category, including cards you have not loaded yet.
+
+The gallery loads lightweight WebP covers. Opening or exporting a built-in face fetches its project on demand. If a download fails, retry on that card while the rest of the gallery remains available.
 
 The self-authored [trail reference](docs/guides/reference-watchfaces.md) contains Apex, Trail and Vital presets in one project. SDK builds, the fixed two-size matrix, simulator menus and Sleep have recorded evidence; exhaustive configuration and hardware acceptance remain pending. Independent AI-generated builds are evaluated separately.
 
@@ -28,11 +32,21 @@ The self-authored [trail reference](docs/guides/reference-watchfaces.md) contain
 
 Open **FaceCopy** on the projects page. Select a main photo and up to two supplementary images. Adjust the four corners around the display, check the circular crop and select a device, size and vision model. For a poster with several watches, select one face.
 
+![Select a dial and target device in FaceCopy](docs/screenshots/facecopy-crop.png)
+
 Choose a close reconstruction, editable controls only, a mix of controls and small static artwork crops, or a new layout inspired by the image. Review uncertain bindings and related labels before saving. Compare the two faces side by side, with a blend, a slider or a difference view.
 
 Local refinement samples text colors and positions and compares the time digits against bundled fonts. Check the reference time first. The percentages describe glyph similarity only. Apply detected dial ticks separately or adjust their count manually. Refinement and collision adjustment work offline after the fonts have loaded. You can undo the last correction.
 
-Optionally keep the corrected crop in this browser. Press **R** in the editor to compare it, change opacity, view differences or remove the overlay. This local overlay stays separate from project backups, generated sources and build requests.
+![Compare the reference and reconstruction, match fonts and detect ticks](docs/screenshots/facecopy-review.png)
+
+*The illustrations use a sample dial and a simulated model response. Glyph scores apply only to the time digits.*
+
+**Trace the reference in the editor**
+
+Optionally keep the corrected crop in this browser before adopting the design. Press **R** to toggle the reference. Adjust opacity, view differences or remove the overlay. The overlay stays separate from project backups, generated sources and build requests.
+
+![Local reference overlay in the editor](docs/screenshots/facecopy-overlay.png)
 
 Each analysis sends the selected crops to the configured model. Each optional correction also sends the current rendering and can be undone. Provider charges may apply. Adoption creates a local editable project. The original photos stay out of the saved project. Kept artwork crops are submitted as assets when compiling. One photo cannot establish all states, targets or data sources.
 
@@ -61,6 +75,8 @@ These wizard screenshots use fixed test responses to demonstrate the workflow, n
 The screenshots show the current Chinese interface.
 
 ## Features
+
+- FaceCopy reconstructs editable controls from photos with perspective correction, binding review, font matching, tick detection and local collision adjustment.
 
 - Optional [native SDK verification](docs/deployment/native-verification.md): run new Venu 4 locally generated builds in an isolated Linux worker, view full captures and download protected PNG/metadata. Disabled by default; build, browser preview, simulator and physical-device results remain separate.
 
@@ -105,7 +121,7 @@ See the [control package contract](docs/standards/custom-widget-standard.md), [l
 
 | Step | Action | Model request |
 | --- | --- | --- |
-| 1. Create a design | Choose AI creation beside the blank canvas; select a device, time style, metrics, references, and a prompt, then generate the design | One explicit request; no automatic retries |
+| 1. Create a design | Start with a blank canvas, a template, a built-in face, AI creation or FaceCopy | AI creation and FaceCopy recognition make one request each. Other options require none. |
 | 2. Refine it | Preview, adopt, then move components, change colors/fonts/sources, replace assets, and save | None |
 | 3. Generate engineering files | Use the existing AI code generation action, review the files, and apply them; alternatively use local generation within its supported subset | AI generation makes a request; local generation does not |
 | 4. Compile and download | Start the build, inspect logs, and download the PRG | None |
@@ -133,7 +149,7 @@ All listed screens are round AMOLED displays. Designs use a normalized 454×454 
 ```mermaid
 flowchart LR
     Browser[React web editor] <--> Local[Browser storage]
-    Browser -->|AI creation: requirements and optional references| AI[User-configured AI service]
+    Browser -->|AI design inputs or FaceCopy crops and optional correction preview| AI[User-configured AI service]
     AI -->|Editable design JSON| Browser
     Browser -->|Explicit engineering: current design and asset inventory| AI
     AI -->|Monkey C project files| Browser
@@ -147,7 +163,7 @@ flowchart LR
 - The browser calls AI providers directly, so the provider must allow CORS. The backend does not proxy AI requests.
 - The build service does not execute uploaded shell or build scripts.
 - Build quotas, upload deadlines, storage budgets and audit limits are configured in [backend/appsettings.json](backend/appsettings.json). Restart the backend after editing it; usage counters persist separately.
-- Anonymous use has rate limits, daily quotas and per-task access tokens. Account login, full tenant isolation and professional DDoS protection are not implemented; see [deployment protections](docs/deployment/public-demo-security.md).
+- Anonymous tasks use per-task access tokens. Rate limits and daily quotas are configurable. Account login, full tenant isolation and professional DDoS protection are not implemented. See [deployment protections](docs/deployment/public-demo-security.md).
 
 ## Getting started
 
@@ -166,6 +182,8 @@ For frontend-only development, run `npm run dev` and open `http://localhost:5173
 See the [backend deployment guide](docs/deployment/backend-deployment.md) for deployment, SDK initialization, and volume mounts. The SDK, device packages, fonts, and private signing keys are not distributed with this repository and must be supplied separately.
 
 ## Documentation and repository layout
+
+After updating built-in faces, run `npm run prebuild` and `node scripts/render-covers.mjs` before building the frontend. Use Playwright Chromium or set `PLAYWRIGHT_CHANNEL=msedge` to use an installed Edge browser. The script writes covers and device labels to `frontend/src/covers/`.
 
 Start with the [documentation index](docs/README.md) and [current acceptance status](docs/development/acceptance-status.md). Most detailed guides are in Chinese.
 
@@ -221,32 +239,23 @@ Reference cards and source archives preserve per-content attribution and known l
 
 AboutTime: [English editor](docs/screenshots/abouttime-editor.png) · [Chinese editor](docs/screenshots/abouttime-zh-editor.png) · [native English](docs/screenshots/abouttime-en-native.png) · [native Chinese](docs/screenshots/abouttime-zh-native.png) · [AOD](docs/screenshots/abouttime-aod.png).
 
-
 **Editable KISSFace reference**: thanks to [Delfim Machado / KISSFace](https://github.com/dbcm/KISSFace). Four independent time digits, cached HR/battery thresholds and dynamic segmented steps/battery meters. Original liquid digits and battery arc use an explicit downgrade; see [adaptation scope](frontend/public/reference-notices/KISSFace-ADAPTATION.md).
-
 
 **Editable YetAnother reference**: thanks to [Laverlin / Yet-Another-WatchFace](https://github.com/Laverlin/Yet-Another-WatchFace). Split HH/MM, real activity data and an optional secondary clock are editable. Secondary time uses a fixed UTC offset without automatic destination DST; see [trimmed scope](frontend/public/reference-notices/YetAnother-ADAPTATION.md).
 
-
 **Editable Celestial reference**: thanks to [Zachary Smith / Cutwell](https://github.com/Cutwell/garmin-celestial-watchface). Sky, sun/night marker, landscape, clock and battery are editable. Native uses Garmin sun times and passive cached position with explicit missing-data fallback. Browser sun times are labelled preview samples; see [adaptation scope](frontend/public/reference-notices/Celestial-ADAPTATION.md).
 
-
 BYOD inspired a [round-screen modular layout proposal](docs/development/byod-modular-layout.md), with a pinned revision, original LGPL text and reviewed source-file records. This is architecture research, not an implemented region engine or a default reference.
-
 
 **Editable BAWF analog reference**: thanks to [Kevin Boone / BAWF](https://github.com/kevinboone/BAWF). Explicit GPLv3 source copyright headers and complete license are retained. Hands, numerals, date and battery are editable; black/white variants use the same fixed Jungle after changing design colors. See [adaptation scope](frontend/public/reference-notices/BAWF-ADAPTATION.md); upstream power claims are not inherited.
 
 Editable components also include segmented goal meters, a three-week calendar, English/Chinese word time, fixed-UTC-offset clocks, solar scenes and configurable-pivot clock hands. See [todo](todo.md) and [staged validation](docs/archive/stage-validation.md) for scope and evidence.
 
-
 See the [PulseManiac guide](docs/guides/pulsemaniac.md) (Chinese) for creation, configuration, selected assets, generation prompts and actual browser/native screenshots. Original local drafting references are excluded from the repository.
-
 
 Default watchface packages are maintained in [default-watchfaces](resources/default-watchfaces/README.md). ClownWatch, PulseManiac, and SONAR carry a self-authored badge on built-in cards; asset rights remain documented in each package’s notices.
 
-
 [SONAR reference](docs/guides/sonar.md): 18 editable layers, 12 controls, continuous progress and packaged fonts; static scan fallback.
-
 
 - [AI design assistant: conversational editing](docs/guides/ai-workflow.md) (Chinese guide)
 
@@ -254,7 +263,6 @@ Default watchface packages are maintained in [default-watchfaces](resources/defa
 
 - [Current implementation and acceptance status](docs/development/acceptance-status.md) (Chinese report; simulation and hardware evidence remain separate).
 - [Data-source linkage rules](docs/standards/data-source-linkage.md): optional automatic formatting, explicit icon hiding/restoration, and design goals.
-
 
 ## Help and About
 

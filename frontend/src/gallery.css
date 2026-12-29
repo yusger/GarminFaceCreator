@@ -1,0 +1,36 @@
+.projects .project-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+}
+.projects {
+  min-width: 0;
+  container-type: inline-size;
+}
+@container (min-width: 1220px) {
+  .projects .project-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+.projects .project-thumbnail {
+  position: relative;
+}
+.projects .project-thumbnail img {
+  max-width: 100%;
+  object-fit: contain;
+  border-radius: 50%;
+}
+.projects .project-thumbnail [role="status"] {
+  position: absolute;
+  padding: 8px 14px;
+  background: #101820ec;
+  border-radius: 6px;
+}
+.gallery-retry {
+  display: block;
+  margin: 6px auto;
+  color: #ffbb88;
+}
+.gallery-more {
+  display: block;
+  margin: 20px auto;
+  color: #52d9c4;
+}

@@ -37,7 +37,7 @@ import {resolvedLayerEdits,themeLayers} from "./themes";
 import WatchfaceControls from "./WatchfaceControls";
 import { resolveControls, setControl } from "./projectControls";
 import { preparedCodeFiles } from "./chalkFonts";
-import { referenceAttribution } from "./attribution";
+import { catalog, ProjectGrid, ReferenceCard } from "./ProjectGrid";
 import VisibilityEditor from "./VisibilityEditor";
 import AdaptationAssistant from "./AdaptationAssistant";
 import { adaptationFingerprint, applyAdaptation } from "./adaptation";
@@ -137,7 +137,7 @@ import {
 } from "./storage";
 import { generate, GenerationFailure } from "./api";
 import Models from "./Models";
-import { loadReferences, isReference, copyReference } from "./builtins";
+import { isReference, copyReference } from "./builtins";
 import Scene, { reading, type Preview } from "./Scene";
 const HelpAbout=lazy(()=>import("./HelpAbout"));
 const tools = [
@@ -328,15 +328,8 @@ export default function App() {
   });
   useEffect(() => {
     loadProjects()
-      .then(async (items) => {
-        try {
-          const references = await loadReferences();
-          items = [...references, ...items.filter((x) => !isReference(x))];
-        } catch (error) {
-          setNotice((error as Error).message);
-        }
+      .then((items) => {
         setProjects((current) => [
-          ...items.filter(isReference),
           ...current.filter((x) => !isReference(x)),
           ...items.filter(
             (x) => !isReference(x) && !current.some((c) => c.id === x.id),
@@ -1428,16 +1421,11 @@ export default function App() {
       0,
     );
   }
-  const builtinCount = projects.filter(isReference).length;
-  const personalCount = projects.length - builtinCount;
-  const visibleProjects = projects
-    .filter((item) => isReference(item) === (projectSection === "builtins"))
-    .filter((item) => item.name.toLowerCase().includes(search.toLowerCase()))
-    .sort(
-      (a, b) =>
-        Number(referenceAttribution(b.id)?.authorship === "self") -
-        Number(referenceAttribution(a.id)?.authorship === "self"),
-    );
+  const builtinCount = catalog.length;
+  const personalCount = projects.length;
+  const matches = (item:{name:string})=>item.name.toLowerCase().includes(search.trim().toLowerCase());
+  const references=projectSection==="builtins"?catalog.filter(matches):[];
+  const visibleProjects=projectSection==="mine"?projects.filter(matches):[];
   return (
     <>
       <input
@@ -1726,7 +1714,7 @@ export default function App() {
                 onChange={(e) => setSearch(e.target.value)}
               />
             </div>
-            <div className="project-grid">
+            <ProjectGrid key={projectSection+":"+search}>
               <button
                 disabled={!ready}
                 className="new-project"
@@ -1754,18 +1742,16 @@ export default function App() {
                 <b>FaceCopy</b>
                 <span>从照片识别表盘，重建可编辑控件</span>
               </button>
+              {references.map(item=><ReferenceCard key={item.id} item={item} ready={ready} onOpen={open} onExport={project=>download(project.name+".json",project)}/>)}
               {visibleProjects.map((item) => (
                 <article
-                  className={
-                    "project-card" +
-                    (isReference(item) ? " reference-card" : "")
-                  }
+                  className="project-card"
                   key={item.id}
                 >
                   <button
                     className="project-thumbnail"
                     aria-label={
-                      (isReference(item) ? "使用 " : "打开 ") + item.name
+                      "打开 " + item.name
                     }
                     onClick={() => open(item)}
                   >
@@ -1775,23 +1761,7 @@ export default function App() {
                   <div className="project-card-info">
                     <div>
                       <b>{item.name}</b>
-                      {isReference(item) && (
-                        <span className="project-badges">
-                          <span className="reference-badge">
-                            默认参考 · 不可删除
-                          </span>
-                          {referenceAttribution(item.id)?.authorship ===
-                            "self" && (
-                            <span className="authorship-badge">自主</span>
-                          )}
-                        </span>
-                      )}
-                      <p>
-                        {deviceLabel(item)} ·{" "}
-                        {isReference(item)
-                          ? "完整工程 · 点击创建副本"
-                          : new Date(item.updated).toLocaleDateString()}
-                      </p>
+                      <p>{deviceLabel(item)} · {new Date(item.updated).toLocaleDateString()}</p>
                     </div>
                     <button
                       aria-label={"导出 " + item.name}
@@ -1829,7 +1799,7 @@ export default function App() {
                   </div>
                 </article>
               ))}
-            </div>
+            </ProjectGrid>
             {ready &&
               projectSection === "mine" &&
               personalCount === 0 &&
@@ -1847,7 +1817,7 @@ export default function App() {
                   </button>
                 </div>
               )}
-            {ready && search && !visibleProjects.length && (
+            {ready && search && !references.length && !visibleProjects.length && (
               <p className="hint">当前分类中没有匹配的表盘。</p>
             )}
             <p className="hint">
